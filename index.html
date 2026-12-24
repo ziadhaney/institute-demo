@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B4F52">
+<title>المعهد الفني الصحي — قسم الطوارئ والرعاية الحرجة (نسخة تجريبية)</title>
+<style>
+/* =========================================================
+   المعهد الفني الصحي — قسم الطوارئ والرعاية الحرجة
+   نسخة تجريبية — ورقة أنماط واحدة لكل الصفحات
+   ========================================================= */
+
+:root{
+  --bg:#F4F8F7;
+  --surface:#FFFFFF;
+  --ink:#0E2326;
+  --muted:#5C7276;
+  --line:#E2EBE9;
+  --brand:#0B4F52;
+  --brand-2:#0F8A8A;
+  --brand-soft:#E7F4F2;
+  --accent:#F5B544;
+  --accent-soft:#FDF1DA;
+  --accent-ink:#7A4E00;
+  --ok:#17795B;
+  --ok-soft:#E6F4EE;
+  --bad:#C2413B;
+  --bad-soft:#FBECEA;
+  --radius:20px;
+  --radius-sm:13px;
+  --shadow:0 14px 34px -22px rgba(11,79,82,.55);
+  --wrap:1120px;
+}
+
+*{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Kufi Arabic","Geeza Pro","Helvetica Neue",sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+svg{display:block}
+
+.wrap{width:min(var(--wrap),100% - 2rem);margin-inline:auto}
+
+.skip-link{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:60;
+  background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:0 0 12px 0;
+}
+.skip-link:focus{inset-inline-start:0}
+
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* ---------- Header ---------- */
+
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(244,248,247,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  min-height:64px;padding-block:.5rem;
+}
+
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.brand-mark{
+  flex:none;width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(150deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;
+  box-shadow:0 8px 18px -10px rgba(11,79,82,.9);
+}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-text strong{font-size:.98rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text span{font-size:.72rem;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.nav-toggle{
+  flex:none;width:44px;height:44px;display:grid;place-items:center;gap:5px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;cursor:pointer;
+}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+.site-header.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.site-header.nav-open .nav-toggle span:nth-child(2){opacity:0}
+.site-header.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.site-nav{
+  display:none;
+  position:absolute;inset-inline:0;top:100%;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  padding:.6rem 1rem 1rem;
+  box-shadow:var(--shadow);
+}
+.site-header.nav-open .site-nav{display:block}
+.site-nav a{
+  display:block;padding:.7rem .8rem;border-radius:11px;font-weight:700;font-size:.95rem;
+}
+.site-nav a:hover{background:var(--brand-soft)}
+.site-nav a[aria-current="page"]{background:var(--brand-soft);color:var(--brand)}
+
+@media (min-width:1000px){
+  .nav-toggle{display:none}
+  .site-nav{
+    display:flex;flex-wrap:wrap;justify-content:flex-end;
+    position:static;background:none;border:0;box-shadow:none;padding:0;gap:.15rem;
+  }
+  .site-nav a{padding:.45rem .7rem;font-size:.9rem}
+}
+
+/* ---------- Hero ---------- */
+
+.hero{padding-top:1.1rem}
+
+.hero-card{
+  position:relative;overflow:hidden;
+  border-radius:26px;
+  padding:clamp(1.3rem,5vw,3rem);
+  color:#fff;
+  background:linear-gradient(155deg,#0B4F52 0%,#0F7C7F 55%,#12A0A0 100%);
+  box-shadow:0 30px 60px -40px rgba(11,79,82,.9);
+}
+.hero-card::before,
+.hero-card::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
+}
+.hero-card::before{
+  width:320px;height:320px;inset-inline-start:-120px;top:-140px;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);
+}
+.hero-card::after{
+  width:260px;height:260px;inset-inline-end:-90px;bottom:-140px;
+  background:radial-gradient(circle,rgba(245,181,68,.35),transparent 70%);
+}
+.hero-inner{position:relative;z-index:1;max-width:60ch}
+
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.75rem;font-weight:700;
+  padding:.3rem .7rem;border-radius:999px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.24);
+  color:#EAFBF9;
+}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+.hero h1{font-size:clamp(1.55rem,6.6vw,2.9rem);margin:.75rem 0 .55rem}
+.hero h1 em{font-style:normal;color:#FFD68A}
+.hero .lead{color:#D3EFED;font-size:clamp(.95rem,3.6vw,1.08rem);max-width:52ch}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+
+.hero-stats{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;
+  margin-top:1.5rem;
+}
+.hero-stats div{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:.65rem .4rem;text-align:center;
+}
+.hero-stats b{display:block;font-size:clamp(1.05rem,4.5vw,1.35rem);line-height:1.2}
+.hero-stats small{font-size:.7rem;color:#CFEDEA;line-height:1.4;display:block}
+
+/* ---------- Buttons ---------- */
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.1rem;border-radius:12px;
+  border:1px solid transparent;cursor:pointer;
+  font-weight:800;font-size:.95rem;line-height:1.2;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#083F42}
+.btn-light{background:#fff;color:var(--brand)}
+.btn-light:hover{background:#EFFBF9}
+.btn-outline{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:#BCDCD8;background:#F7FCFB}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ---------- Sections ---------- */
+
+.section{padding-block:clamp(1.8rem,5vw,3rem)}
+
+.section-head{margin-bottom:1.1rem;max-width:62ch}
+.section-head h2{font-size:clamp(1.25rem,4.6vw,1.7rem)}
+.section-head p{color:var(--muted);margin-top:.35rem;font-size:.95rem}
+
+.eyebrow{
+  display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-2);margin-bottom:.35rem;
+}
+
+.grid{display:grid;gap:.85rem;grid-template-columns:1fr}
+@media (min-width:640px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:1.1rem;
+  box-shadow:var(--shadow);
+}
+
+.feature-card{display:flex;flex-direction:column;gap:.4rem}
+.feature-icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);margin-bottom:.2rem;
+}
+.feature-card h3{font-size:1.02rem}
+.feature-card p{color:var(--muted);font-size:.9rem}
+
+/* ---------- Subject cards ---------- */
+
+.subject-card{display:flex;flex-direction:column;gap:.55rem;height:100%}
+.subject-top{display:flex;align-items:center;gap:.7rem}
+.subject-icon{
+  flex:none;width:44px;height:44px;border-radius:13px;
+  display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);
+}
+.subject-card h3{font-size:1rem}
+.subject-card .en{
+  font-size:.78rem;color:var(--muted);
+  direction:ltr;unicode-bidi:isolate;text-align:right;
+}
+.subject-card p{color:var(--muted);font-size:.88rem;flex:1}
+
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.3rem;
+  font-size:.72rem;font-weight:800;
+  padding:.22rem .55rem;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand);
+}
+.chip-muted{background:#EEF2F1;color:var(--muted)}
+.chip-accent{background:var(--accent-soft);color:var(--accent-ink)}
+.chip-ok{background:var(--ok-soft);color:var(--ok)}
+
+/* ---------- CTA band ---------- */
+
+.cta{
+  display:flex;flex-direction:column;gap:.9rem;
+  background:linear-gradient(140deg,#083F42,#0F8A8A);
+  color:#fff;border-radius:22px;padding:clamp(1.2rem,5vw,2rem);
+}
+.cta h2{font-size:clamp(1.15rem,4.4vw,1.5rem)}
+.cta p{color:#CFEDEA;font-size:.93rem;margin-top:.3rem}
+@media (min-width:760px){
+  .cta{flex-direction:row;align-items:center;justify-content:space-between}
+  .cta .btn{flex:none}
+}
+
+/* ---------- Quiz ---------- */
+
+.quiz-shell{max-width:760px;margin-inline:auto;scroll-margin-top:84px}
+
+.quiz-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:clamp(1rem,4.5vw,1.7rem);
+  box-shadow:var(--shadow);
+}
+
+.quiz-intro h2{font-size:clamp(1.2rem,4.6vw,1.55rem)}
+.quiz-intro p{color:var(--muted);margin-top:.5rem;font-size:.93rem}
+.quiz-facts{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.15rem}
+
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:var(--muted);font-weight:700}
+.quiz-top .count{color:var(--brand)}
+
+.progress{height:8px;background:#E9F0EF;border-radius:999px;overflow:hidden;margin:.55rem 0 1.15rem}
+.progress > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .25s ease}
+
+.q-badge{
+  display:inline-block;font-size:.72rem;font-weight:800;
+  color:var(--brand);background:var(--brand-soft);
+  padding:.1rem .5rem;border-radius:999px;margin-bottom:.35rem;
+}
+
+.q-text{
+  direction:ltr;unicode-bidi:isolate;text-align:left;
+  font-size:1.02rem;font-weight:700;line-height:1.6;
+  margin:.15rem 0 .9rem;
+}
+
+.options{display:grid;gap:.5rem}
+.option{
+  display:flex;align-items:center;gap:.65rem;
+  direction:ltr;text-align:left;
+  width:100%;padding:.7rem .8rem;
+  background:#FBFDFC;border:1.5px solid var(--line);border-radius:14px;
+  cursor:pointer;transition:.15s ease;
+}
+.option:hover{border-color:#BBDCD8;background:#F5FBFA}
+.option .key{
+  flex:none;width:26px;height:26px;border-radius:8px;
+  background:#EAF2F1;color:var(--muted);
+  display:grid;place-items:center;font-weight:800;font-size:.78rem;
+}
+.option .txt{flex:1;font-size:.92rem;line-height:1.5}
+.option[aria-pressed="true"]{border-color:var(--brand-2);background:var(--brand-soft)}
+.option[aria-pressed="true"] .key{background:var(--brand-2);color:#fff}
+
+.quiz-actions{display:flex;gap:.6rem;margin-top:1.15rem;flex-wrap:wrap}
+.quiz-actions .btn{flex:1;min-width:130px}
+.quiz-hint{font-size:.78rem;color:var(--muted);margin-top:.6rem}
+
+/* ---------- Result ---------- */
+
+.result-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.5rem}
+.score-ring{
+  flex:none;width:96px;height:96px;border-radius:50%;
+  display:grid;place-items:center;
+  background:
+    radial-gradient(closest-side,var(--surface) 72%,transparent 73%),
+    conic-gradient(var(--brand-2) calc(var(--pct,0) * 1%),#E9F0EF 0);
+}
+.score-ring b{font-size:1.35rem;line-height:1}
+.score-ring small{display:block;font-size:.66rem;color:var(--muted);text-align:center;font-weight:700}
+.result-head h2{font-size:clamp(1.1rem,4.4vw,1.4rem)}
+.result-head p{color:var(--muted);font-size:.9rem;margin-top:.25rem}
+
+.review{margin-top:1.4rem}
+.review h3{font-size:1rem;margin-bottom:.6rem}
+.review-item{
+  border:1px solid var(--line);border-radius:14px;
+  padding:.85rem .9rem;background:#FCFDFD;
+}
+.review-item + .review-item{margin-top:.6rem}
+.review-item .q-text{font-size:.92rem;margin-bottom:.55rem}
+.review-line{display:flex;gap:.45rem;align-items:flex-start;font-size:.85rem;margin-top:.25rem}
+.review-line .tag{
+  flex:none;font-size:.7rem;font-weight:800;padding:.1rem .45rem;border-radius:999px;
+  background:var(--bad-soft);color:var(--bad);
+}
+.review-line.ok .tag{background:var(--ok-soft);color:var(--ok)}
+.review-line .val{direction:ltr;unicode-bidi:isolate;text-align:left}
+.reason{
+  margin-top:.55rem;font-size:.84rem;color:var(--muted);
+  background:#F4F8F7;border-radius:10px;padding:.5rem .65rem;
+}
+.reason b{color:var(--ink)}
+
+/* ---------- About ---------- */
+
+.about-grid{display:grid;gap:.9rem}
+@media (min-width:860px){.about-grid{grid-template-columns:1.4fr 1fr;align-items:start}}
+
+.about-card h2{font-size:1.15rem;margin-bottom:.5rem}
+.about-card p + p{margin-top:.6rem}
+.about-card p{color:#31474B;font-size:.94rem}
+
+.check-list li{
+  display:flex;gap:.55rem;align-items:flex-start;
+  font-size:.92rem;color:#31474B;padding-block:.32rem;
+}
+.check-list svg{flex:none;margin-top:.35rem;color:var(--brand-2)}
+
+/* ---------- Footer ---------- */
+
+.site-footer{
+  margin-top:2rem;padding-block:1.6rem;
+  border-top:1px solid var(--line);
+  background:#EFF5F4;
+}
+.footer-inner{display:flex;flex-direction:column;gap:.6rem}
+.footer-inner strong{font-size:.95rem}
+.footer-inner p{font-size:.82rem;color:var(--muted)}
+.footer-note{font-size:.76rem;color:#7A8E92}
+@media (min-width:760px){
+  .footer-inner{flex-direction:row;align-items:center;justify-content:space-between}
+  .footer-note{max-width:34ch;text-align:end}
+}
+
+main{display:block}
+.page-head{padding-top:1.4rem}
+.page-head h1{font-size:clamp(1.45rem,5.6vw,2.1rem)}
+.page-head p{color:var(--muted);margin-top:.4rem;max-width:60ch;font-size:.95rem}
+
+.visually-hidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* ========== صفحات إضافية: امتحانات سابقة / ملخصات / شات ========== */
+
+.page-note{
+  margin-top:1rem;font-size:.85rem;color:var(--muted);
+  background:#EEF4F3;border:1px solid var(--line);border-radius:14px;
+  padding:.7rem .85rem;
+}
+
+/* كروت الامتحانات السابقة */
+.past-card{display:flex;flex-direction:column;gap:.55rem;height:100%}
+.past-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+.past-top > div{min-width:0}
+.past-card h3{font-size:.98rem}
+.past-card .en{
+  display:block;font-size:.75rem;color:var(--muted);
+  direction:ltr;unicode-bidi:isolate;text-align:right;margin-top:.1rem;
+}
+.past-card p{color:var(--muted);font-size:.85rem;flex:1}
+.past-card .btn{align-self:flex-start;font-size:.85rem;padding:.5rem .8rem}
+
+/* الشات */
+.chat-card{
+  display:flex;flex-direction:column;
+  height:min(70vh,600px);min-height:430px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  max-width:820px;margin-inline:auto;
+}
+.chat-top{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.7rem .9rem;border-bottom:1px solid var(--line);background:#FBFDFC;
+}
+.chat-avatar{
+  flex:none;width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(150deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem;
+}
+.chat-top strong{display:block;font-size:.92rem;line-height:1.3}
+.chat-top span{font-size:.72rem;color:var(--muted)}
+
+.chat-log{
+  flex:1;overflow-y:auto;padding:1rem;
+  display:flex;flex-direction:column;gap:.5rem;
+  background:linear-gradient(180deg,#F7FBFA,#F2F7F6);
+}
+.msg{
+  max-width:86%;padding:.6rem .8rem;border-radius:16px;
+  font-size:.9rem;line-height:1.65;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.msg.bot{
+  align-self:flex-start;background:#fff;border:1px solid var(--line);
+  border-start-start-radius:6px;
+}
+.msg.user{
+  align-self:flex-end;background:var(--brand);color:#fff;
+  border-end-end-radius:6px;
+}
+.msg.typing{color:var(--muted);font-size:.82rem;font-style:italic;background:#fff;border:1px dashed var(--line)}
+
+.chat-suggest{display:flex;gap:.4rem;flex-wrap:wrap;padding:.55rem .7rem 0;background:#fff}
+.chat-suggest button{
+  font:inherit;font-size:.75rem;font-weight:700;
+  padding:.3rem .65rem;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand);
+  border:1px solid transparent;cursor:pointer;
+}
+.chat-suggest button:hover{border-color:#BBDCD8}
+
+.chat-form{display:flex;gap:.5rem;padding:.6rem .7rem;border-top:1px solid var(--line);background:#fff}
+.chat-form input{
+  flex:1;min-width:0;font:inherit;font-size:.9rem;
+  padding:.62rem .8rem;border-radius:12px;
+  border:1px solid var(--line);background:#FBFDFC;color:var(--ink);
+}
+.chat-form input::placeholder{color:#90A5A8}
+.chat-form .btn{padding:.6rem .95rem;font-size:.9rem}
+.chat-note{font-size:.72rem;color:var(--muted);padding:.5rem .8rem .65rem;background:#fff}
+
+@media (max-width:420px){
+  .chat-form .btn{padding:.6rem .8rem}
+  .chat-card{height:min(74vh,620px)}
+}
+
+/* روابط على شكل كروت */
+a.card{transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+a.card:hover{border-color:#BCDCD8;transform:translateY(-2px)}
+.card-more{
+  display:inline-flex;align-items:center;gap:.3rem;
+  font-size:.8rem;font-weight:800;color:var(--brand-2);
+  margin-top:auto;padding-top:.35rem;
+}
+
+/* جدول بيانات المعهد */
+.info-list{display:grid;gap:.1rem}
+.info-list li{
+  display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;
+  font-size:.88rem;padding:.42rem 0;border-bottom:1px dashed var(--line);
+}
+.info-list li:last-child{border-bottom:0}
+.info-list span{color:var(--muted);flex:none}
+.info-list b{font-weight:700;text-align:end}
+
+/* ========== بوابة الباسورد ========== */
+
+html.gate-locked, html.gate-locked body{overflow:hidden}
+
+.gate{
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1.2rem;
+  background:radial-gradient(circle at 30% 15%,#0F8A8A,#0B4F52 55%,#06282A 100%);
+}
+.gate-card{
+  width:min(400px,100%);background:#fff;border-radius:22px;
+  padding:1.6rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;
+  text-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.65);
+}
+.gate-mark{
+  width:52px;height:52px;border-radius:16px;margin:0 auto .25rem;
+  background:linear-gradient(150deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;
+}
+.gate-card h1{font-size:1.12rem}
+.gate-card p{font-size:.86rem;color:var(--muted)}
+.gate-card input{
+  font:inherit;font-size:1rem;letter-spacing:.06em;
+  padding:.7rem .9rem;border-radius:12px;
+  border:1.5px solid var(--line);background:#FBFDFC;text-align:center;
+}
+.gate-card input:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--brand-2)}
+.gate-card .btn{width:100%;margin-top:.2rem}
+.gate-card small{font-size:.68rem;color:#8AA0A3;line-height:1.5}
+.gate-error{color:var(--bad)!important;font-weight:700;font-size:.82rem!important}
+.gate.shake .gate-card{animation:gate-shake .32s ease}
+@keyframes gate-shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+
+/* ========== فلاش كاردز ========== */
+
+.btn-sm{padding:.42rem .75rem;font-size:.82rem}
+
+.flash{max-width:620px;margin-inline:auto}
+.flash-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.7rem}
+.flash-card{position:relative;height:280px;perspective:1200px;cursor:pointer;border-radius:22px}
+.flash-inner{position:relative;width:100%;height:100%;transition:transform .45s ease;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;border-radius:22px;border:1px solid var(--line);
+  background:#fff;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.45rem;padding:1.2rem;text-align:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto;
+}
+.face-front{background:linear-gradient(160deg,#fff,#F0F9F8)}
+.face-back{transform:rotateY(180deg);gap:.6rem}
+.flash-term{font-size:clamp(1.3rem,6vw,1.85rem);font-weight:800;color:var(--brand);direction:ltr;unicode-bidi:isolate}
+.flash-ar{font-size:1rem;font-weight:700}
+.flash-hint{font-size:.74rem;color:var(--muted);margin-top:.4rem}
+.flash-def{direction:ltr;unicode-bidi:isolate;text-align:left;font-size:.88rem;line-height:1.55;color:#31474B}
+.flash-gloss{font-size:.84rem;color:var(--muted);background:#F4F8F7;border-radius:10px;padding:.45rem .6rem}
+.flash-actions{display:flex;gap:.6rem;margin-top:.8rem}
+.flash-actions .btn{flex:1}
+
+/* ========== قاموس المصطلحات ========== */
+
+.glossary-shell{max-width:760px;margin-inline:auto}
+.glossary-search{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;flex-wrap:wrap}
+.glossary-search input{
+  flex:1;min-width:0;font:inherit;font-size:.92rem;
+  padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line);background:#fff;
+}
+.glossary-search input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.glossary-count{font-size:.8rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.term-row{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.85rem 1rem;box-shadow:var(--shadow)}
+.term-row + .term-row{margin-top:.55rem}
+.term-head{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.term-head b{direction:ltr;unicode-bidi:isolate;font-size:.98rem;color:var(--brand)}
+.term-ar{font-size:.85rem;color:var(--muted);font-weight:700}
+.term-def{direction:ltr;unicode-bidi:isolate;text-align:left;font-size:.86rem;color:#31474B;margin-top:.25rem;line-height:1.55}
+.term-gloss{font-size:.82rem;color:var(--muted);margin-top:.3rem}
+
+/* ========== تقدمي ========== */
+
+.progress-card{max-width:760px;margin-inline:auto}
+.progress-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:1rem}
+@media (min-width:560px){.progress-stats{grid-template-columns:repeat(4,1fr)}}
+.progress-stats div{background:var(--brand-soft);border-radius:14px;padding:.7rem .4rem;text-align:center}
+.progress-stats b{display:block;font-size:1.15rem;color:var(--brand)}
+.progress-stats span{font-size:.72rem;color:var(--muted)}
+.progress-card h3{font-size:.95rem;margin-bottom:.5rem}
+.attempt-list{display:grid;gap:.45rem}
+.attempt{display:flex;align-items:center;gap:.6rem;font-size:.8rem}
+.attempt-date{color:var(--muted);white-space:nowrap;min-width:100px}
+.attempt-bar{flex:1;height:8px;background:#E9F0EF;border-radius:999px;overflow:hidden}
+.attempt-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.attempt-score{font-weight:800;white-space:nowrap}
+
+.empty-state{max-width:560px;margin-inline:auto;text-align:center;display:flex;flex-direction:column;gap:.7rem;align-items:center}
+.empty-state h2{font-size:1.05rem}
+.empty-state p{color:var(--muted);font-size:.9rem}
+
+/* ========== أسئلة متكررة ========== */
+
+.faq{max-width:760px;margin-inline:auto;display:grid;gap:.55rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.15rem 1rem;box-shadow:var(--shadow)}
+.faq-item summary{
+  cursor:pointer;font-weight:700;font-size:.93rem;padding:.8rem 0;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:1.2rem;color:var(--brand-2);line-height:1}
+.faq-item[open] summary::after{content:"–"}
+.faq-body{padding-bottom:.85rem}
+.faq-body p{font-size:.88rem;color:#31474B}
+
+.page[hidden]{display:none}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h4l2-5 3 10 2-5h7"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>المعهد الفني الصحي</strong>
+        <span>قسم الطوارئ والرعاية الحرجة</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
+      <a href="#home" data-page-link="home" aria-current="page">الرئيسية</a>
+      <a href="#subjects" data-page-link="subjects">المواد</a>
+      <a href="#bank" data-page-link="bank">امتحانات</a>
+      <a href="#past" data-page-link="past">امتحانات سابقة</a>
+      <a href="#summaries" data-page-link="summaries">ملخصات</a>
+      <a href="#tools" data-page-link="tools">أدوات</a>
+      <a href="#chat" data-page-link="chat">الشات</a>
+      <a href="#about" data-page-link="about">عن المعهد</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="page" data-page="home">
+<section class="hero wrap">
+    <div class="hero-card">
+      <div class="hero-inner">
+        <span class="badge"><span class="dot"></span> السنة الثانية · الترم الأول</span>
+        <h1>قسم <em>الطوارئ والرعاية الحرجة</em></h1>
+        <p class="lead">
+          المواد الستة، امتحانات تدريبية، امتحانات سابقة، ملخصات، وشات تسأل فيه عن المنهج —
+          كله في مكان واحد، وبيفتح من الموبايل من غير نت.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#bank">
+            ابدأ الكويز
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#subjects">اتفرج على المواد</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><b>٦</b><small>مواد دراسية</small></div>
+        <div><b>١٠</b><small>أسئلة في الكويز</small></div>
+        <div><b>١٠٠٪</b><small>شغال أوفلاين</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <span class="eyebrow">الموقع</span>
+      <h2>إيه اللي في الموقع؟</h2>
+      <p>خمس خانات بتغطي اللي بتحتاجه: امتحانات تدريبية، امتحانات سابقة، ملخصات، بيانات المعهد، وشات — وكمان أدوات مراجعة.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <a class="card feature-card" href="#bank">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <h3>بنك أسئلة شغال</h3>
+        <p>امتحانات تدريبية: ١٠ أسئلة اختيار من متعدد من تقييم المريض، بدرجة ومراجعة في الآخر.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card feature-card" href="#past">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
+        </span>
+        <h3>امتحانات سابقة</h3>
+        <p>نماذج الامتحانات القديمة لكل مادة، مرتبة بالسنة — عشان تتدرب على شكل الامتحان الحقيقي.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card feature-card" href="#summaries">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <h3>ملخصات</h3>
+        <p>ملخصات المعهد والدكاترة، خرائط ذهنية، وبنك مصطلحات — كل حاجة تراجع منها قبل الامتحان.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card feature-card" href="#about">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </span>
+        <h3>بيانات المعهد</h3>
+        <p>القسم والسنة، ومعلومات المعهد الرسمية لما تتوفر — في صفحة واحدة واضحة.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card feature-card" href="#chat">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <h3>الشات</h3>
+        <p>تسأل عن المنهج وتاخد رد — الواجهة جاهزة للتجربة، والذكاء الاصطناعي بيتوصل في النسخة النهائية.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card feature-card" href="#tools">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>
+        </span>
+        <h3>أدوات</h3>
+        <p>فلاش كاردز للمصطلحات، قاموس تدوّر فيه، ومتابعة لنتايج الكويزات.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <span class="eyebrow">المواد</span>
+      <h2>مواد السنة الثانية</h2>
+      <p>اضغط على أي مادة عشان تشوف صفحتها.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </span>
+          <div>
+            <h3>تقييم المريض</h3>
+            <span class="en">Patient Assessment</span>
+          </div>
+        </div>
+        <p>التاريخ المرضي، الفحص الجسمي، وفحص الأجهزة.</p>
+        <div class="chips"><span class="chip chip-ok">بنك أسئلة جاهز</span></div>
+      </article>
+
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 3 12 2.5-6H22"/></svg>
+          </span>
+          <div>
+            <h3>تقنيات الطوارئ والرعاية الحرجة</h3>
+            <span class="en">Critical Care &amp; Emergency Techniques</span>
+          </div>
+        </div>
+        <p>الإنعاش، الأكسجين، والتدخلات الأساسية في الطوارئ.</p>
+        <div class="chips"><span class="chip chip-muted">قريبًا</span></div>
+      </article>
+
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20" opacity=".35"/><path d="M7 21V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12"/><path d="M12 7V3"/></svg>
+          </span>
+          <div>
+            <h3>مبادئ الرعاية المركزة</h3>
+            <span class="en">Principles of Intensive Care</span>
+          </div>
+        </div>
+        <p>مفاهيم العناية المركزة ومتابعة المريض الحرج.</p>
+        <div class="chips"><span class="chip chip-muted">قريبًا</span></div>
+      </article>
+    </div>
+
+    <p style="margin-top:1rem"><a class="btn btn-outline" href="#subjects">كل المواد الستة</a></p>
+  </section>
+
+  <section class="section wrap">
+    <div class="cta">
+      <div>
+        <h2>جرّب بنك الأسئلة</h2>
+        <p>١٠ أسئلة من تقييم المريض — دقيقتين وتشوف مستواك.</p>
+      </div>
+      <a class="btn btn-light" href="#bank">ابدأ الكويز</a>
+    </div>
+  </section>
+</div>
+
+<div class="page" data-page="subjects" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">السنة الثانية · الترم الأول</span>
+    <h1>المواد الدراسية</h1>
+    <p>ست مواد في الترم الأول. كل مادة ليها كارت فيه وصف قصير وحالة بنك الأسئلة.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="grid grid-3">
+
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </span>
+          <div>
+            <h3>تقييم المريض</h3>
+            <span class="en">Patient Assessment</span>
+          </div>
+        </div>
+        <p>التاريخ المرضي، أسلوب المقابلة، الفحص الجسمي بالطرق الأربعة، وفحص كل جهاز في الجسم.</p>
+        <div class="chips">
+          <span class="chip chip-ok">بنك أسئلة جاهز</span>
+          <span class="chip chip-muted">١٠ أسئلة تجريبية</span>
+        </div>
+        <a class="btn btn-primary" href="#bank" style="margin-top:.4rem">افتح بنك الأسئلة</a>
+      </article>
+
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 3 12 2.5-6H22"/></svg>
+          </span>
+          <div>
+            <h3>تقنيات الطوارئ والرعاية الحرجة</h3>
+            <span class="en">Critical Care &amp; Emergency Techniques</span>
+          </div>
+        </div>
+        <p>الإنعاش القلبي الرئوي، إدارة مجرى الهواء، الأكسجين، والتدخلات الأساسية في الطوارئ.</p>
+        <div class="chips"><span class="chip chip-muted">بنك الأسئلة قريبًا</span></div>
+      </article>
+
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12"/><path d="M12 7V3M12 13v4M2 21h20"/></svg>
+          </span>
+          <div>
+            <h3>مبادئ الرعاية المركزة</h3>
+            <span class="en">Principles of Intensive Care</span>
+          </div>
+        </div>
+        <p>مفاهيم العناية المركزة، متابعة المريض الحرج، والتوازن المائي والكهربائي.</p>
+        <div class="chips"><span class="chip chip-muted">بنك الأسئلة قريبًا</span></div>
+      </article>
+
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 11h2l1.5-3 2 6 1.5-3h3"/></svg>
+          </span>
+          <div>
+            <h3>تكنولوجيا أجهزة الطوارئ والرعاية الحرجة</h3>
+            <span class="en">Emergency &amp; Critical Care Equipment Technology</span>
+          </div>
+        </div>
+        <p>أجهزة التنفس، المراقبة، الشفط، وأجهزة الصدمات — مبدأ العمل والاستخدام الآمن.</p>
+        <div class="chips"><span class="chip chip-muted">بنك الأسئلة قريبًا</span></div>
+      </article>
+
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+          </span>
+          <div>
+            <h3>توثيق وكتابة التقرير الطبي</h3>
+            <span class="en">Documentation &amp; Emergency Report Writing</span>
+          </div>
+        </div>
+        <p>التوثيق في الملف الطبي، تقرير الطوارئ، ومعلومات المريض اللي لازم تتسجل.</p>
+        <div class="chips"><span class="chip chip-muted">بنك الأسئلة قريبًا</span></div>
+      </article>
+
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
+          </span>
+          <div>
+            <h3>إنجليزي</h3>
+            <span class="en">English Language II</span>
+          </div>
+        </div>
+        <p>الكتابة وعلامات الترقيم، قواعد الترم الأول، وقطع القراءة الطبية.</p>
+        <div class="chips"><span class="chip chip-muted">بنك الأسئلة قريبًا</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="cta">
+      <div>
+        <h2>بنك الأسئلة جاهز لتقييم المريض</h2>
+        <p>١٠ أسئلة تجريبية بدرجة ومراجعة — تقدر تجربها دلوقتي.</p>
+      </div>
+      <a class="btn btn-light" href="#bank">افتح بنك الأسئلة</a>
+    </div>
+  </section>
+</div>
+
+<div class="page" data-page="bank" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">بنك الأسئلة</span>
+    <h1>تقييم المريض</h1>
+    <p>عشرة أسئلة اختيار من متعدد من بنك أسئلة المادة. اختار إجابة لكل سؤال، وفي الآخر الدرجة والمراجعة.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="quiz-shell" id="quiz-root">
+      <!-- الكويز بيتبني هنا بالجافاسكريبت -->
+    </div>
+    <noscript>
+      <div class="card" style="margin-top:1rem">
+        <p>الكويز محتاج جافاسكريبت شغال في المتصفح عشان يظهر.</p>
+      </div>
+    </noscript>
+  </section>
+
+  <section class="section wrap">
+    <div class="card">
+      <h2 style="font-size:1.05rem">عن الأسئلة دي</h2>
+      <p style="color:#5C7276;font-size:.9rem;margin-top:.4rem">
+        الأسئلة والإجابات مأخوذة من بنك أسئلة مادة تقييم المريض ومفتاح الإجابات المرافق له،
+        ودي عيّنة صغيرة (١٠ من ٤٣٥ سؤال) عشان تجرب شكل الكويز.
+      </p>
+    </div>
+  </section>
+</div>
+
+<div class="page" data-page="about" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">عن المعهد</span>
+    <h1>قسم الطوارئ والرعاية الحرجة</h1>
+    <p>برنامج فني الطوارئ والرعاية الحرجة، السنة الثانية — الترم الأول.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="about-grid">
+
+      <div class="card about-card">
+        <h2>إيه ده؟</h2>
+        <p>
+          الموقع ده بوابة للقسم: بيجمع المواد الدراسية في مكان واحد، وبيوفّر بنك أسئلة تفاعلي
+          يساعد الطالب يراجع قبل الامتحان بدل ما يفتح عشر ملفات.
+        </p>
+        <p>
+          اللي بتشوفه دلوقتي نسخة تجريبية صغيرة: أربع صفحات، مادة واحدة فيها كويز شغال،
+          وتصميم واحد بيتكرر في كل الصفحات. الهدف منها إننا نتفق على الشكل والفكرة الأول.
+        </p>
+        <p>
+          الموقع كله ملفات ثابتة (HTML و CSS و JavaScript) — بيفتح من الموبايل أو الكمبيوتر
+          من غير ما يحتاج نت، ومش محتاج أي اشتراك.
+        </p>
+      </div>
+
+      <div class="card about-card">
+        <h2>الخطوة الجاية</h2>
+        <ul class="check-list">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            بنوك أسئلة لكل المواد الستة
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            امتحانات سابقة وملخصات مرفوعة وتتفتح من الموقع
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            شات ذكاء اصطناعي حقيقي يجاوب من مواد القسم
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            اختيار عدد الأسئلة والفصل قبل ما تبدأ
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            نتيجة بتتحفظ ومتابعة للتقدم
+          </li>
+        </ul>
+      </div>
+
+      <div class="card about-card">
+        <h2>بيانات المعهد</h2>
+        <ul class="info-list">
+          <li><span>الاسم الرسمي</span><b>يُستكمل</b></li>
+          <li><span>القسم</span><b>الطوارئ والرعاية الحرجة</b></li>
+          <li><span>السنة الدراسية</span><b>الثانية · الترم الأول</b></li>
+          <li><span>مدة البرنامج</span><b>يُستكمل</b></li>
+          <li><span>العنوان</span><b>يُستكمل</b></li>
+          <li><span>التواصل</span><b>يُستكمل</b></li>
+        </ul>
+        <p style="font-size:.82rem;color:#5C7276;margin-top:.7rem">
+          الخانات المكتوب فيها «يُستكمل» مستنية البيانات الرسمية من المعهد عشان ما نكتبش حاجة مش مؤكدة.
+        </p>
+        <div class="chips" style="margin-top:.7rem">
+          <span class="chip chip-accent">نسخة تجريبية</span>
+          <span class="chip chip-muted">الترم الأول ٢٠٢٦ / ٢٠٢٧</span>
+        </div>
+      </div>
+
+      <div class="card about-card">
+        <h2>ملاحظة</h2>
+        <p style="font-size:.9rem">
+          المحتوى التعليمي هنا للتدريب والمراجعة، ومش بديل عن محاضرات القسم أو كتب المعهد.
+          لو لقيت سؤال إجابته مش واضحة، راجعها مع الدكتور.
+        </p>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<div class="page" data-page="past" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">امتحانات سابقة</span>
+    <h1>امتحانات سنين سابقة</h1>
+    <p>نماذج الامتحانات القديمة لكل مادة، مرتبة مادة مادة. دي نسخة تجريبية — الملفات نفسها هتترفع وتتفتح من هنا في النسخة الكاملة.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="grid grid-3">
+      <article class="card past-card">
+        <div class="past-top">
+          <div>
+            <h3>تقييم المريض</h3>
+            <span class="en">Patient Assessment</span>
+          </div>
+          <span class="chip chip-ok">جاهز</span>
+        </div>
+        <p>١٠ نماذج · من ٢٠٢٠ لـ ٢٠٢٦</p>
+        <button class="btn btn-primary" type="button" disabled>افتح النماذج (قريبًا)</button>
+      </article>
+      <article class="card past-card">
+        <div class="past-top">
+          <div>
+            <h3>تكنولوجيا أجهزة الطوارئ</h3>
+            <span class="en">Equipment Technology</span>
+          </div>
+          <span class="chip chip-accent">بيتجمّع</span>
+        </div>
+        <p>بنوك ونماذج موجودة — بتتجمّع</p>
+        <button class="btn btn-outline" type="button" disabled>هيترفع قريبًا</button>
+      </article>
+      <article class="card past-card">
+        <div class="past-top">
+          <div>
+            <h3>مبادئ الرعاية المركزة</h3>
+            <span class="en">Principles of Intensive Care</span>
+          </div>
+          <span class="chip chip-accent">بيتجمّع</span>
+        </div>
+        <p>بنوك ونماذج موجودة — بتتجمّع</p>
+        <button class="btn btn-outline" type="button" disabled>هيترفع قريبًا</button>
+      </article>
+      <article class="card past-card">
+        <div class="past-top">
+          <div>
+            <h3>تقنيات الطوارئ والرعاية الحرجة</h3>
+            <span class="en">Critical Care &amp; Emergency Techniques</span>
+          </div>
+          <span class="chip chip-accent">بيتجمّع</span>
+        </div>
+        <p>بنوك ونماذج موجودة — بتتجمّع</p>
+        <button class="btn btn-outline" type="button" disabled>هيترفع قريبًا</button>
+      </article>
+      <article class="card past-card">
+        <div class="past-top">
+          <div>
+            <h3>توثيق وكتابة التقرير الطبي</h3>
+            <span class="en">Documentation &amp; Report Writing</span>
+          </div>
+          <span class="chip chip-accent">بيتجمّع</span>
+        </div>
+        <p>بنوك ونماذج موجودة — بتتجمّع</p>
+        <button class="btn btn-outline" type="button" disabled>هيترفع قريبًا</button>
+      </article>
+      <article class="card past-card">
+        <div class="past-top">
+          <div>
+            <h3>إنجليزي</h3>
+            <span class="en">English Language II</span>
+          </div>
+          <span class="chip chip-muted">مفيش نماذج</span>
+        </div>
+        <p>مفيش نماذج — كتاب المادة بس</p>
+        <button class="btn btn-outline" type="button" disabled>هيترفع قريبًا</button>
+      </article>
+    </div>
+    <p class="page-note">
+      الأعداد والسنين هتتظبط لكل مادة أول ما نرفع الملفات. مادة تقييم المريض عندك فيها ١٠ نماذج من ٢٠٢٠ لـ ٢٠٢٦.
+    </p>
+  </section>
+
+  <section class="section wrap">
+    <div class="cta">
+      <div>
+        <h2>عايز تتدرب بدل ما تقرا؟</h2>
+        <p>بنك الأسئلة فيه كويز شغال على تقييم المريض — ١٠ أسئلة ونتيجة في الآخر.</p>
+      </div>
+      <a class="btn btn-light" href="#bank">افتح الامتحانات</a>
+    </div>
+  </section>
+</div>
+
+<div class="page" data-page="summaries" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">ملخصات</span>
+    <h1>الملخصات</h1>
+    <p>كل اللي بتذاكر منه في مكان واحد: ملخصات المعهد، ملخصات الدكاترة، وخرائط ذهنية — عشان توصل للمعلومة قبل الامتحان بسرعة.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="grid grid-3">
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <div>
+            <h3>ملخصات المعهد</h3>
+            <span class="en">المعهد</span>
+          </div>
+        </div>
+        <p>ملخصات المواد اللي جمعتها من المعهد، مرتبة مادة مادة.</p>
+        <div class="chips"><span class="chip chip-muted">قريبًا</span></div>
+      </article>
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <div>
+            <h3>ملخصات الدكاترة</h3>
+            <span class="en">المحاضرات</span>
+          </div>
+        </div>
+        <p>الملخصات اللي الدكاترة بيوزّعوها في المحاضرات.</p>
+        <div class="chips"><span class="chip chip-muted">قريبًا</span></div>
+      </article>
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <div>
+            <h3>خرائط ذهنية</h3>
+            <span class="en">Mind maps</span>
+          </div>
+        </div>
+        <p>خريطة لكل فصل تربط التعريفات والخطوات ببعضها.</p>
+        <div class="chips"><span class="chip chip-muted">قريبًا</span></div>
+      </article>
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <div>
+            <h3>بنك مصطلحات</h3>
+            <span class="en">Terminology</span>
+          </div>
+        </div>
+        <p>المصطلحات الإنجليزية اللي بتتكرر في الامتحانات مع معناها بالعربي.</p>
+        <div class="chips"><span class="chip chip-muted">قريبًا</span></div>
+      </article>
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <div>
+            <h3>ملخصات سريعة قبل الامتحان</h3>
+            <span class="en">Quick review</span>
+          </div>
+        </div>
+        <p>ورقة أو اتنين لكل مادة للمراجعة قبل الامتحان بساعة.</p>
+        <div class="chips"><span class="chip chip-muted">قريبًا</span></div>
+      </article>
+      <article class="card subject-card">
+        <div class="subject-top">
+          <span class="subject-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <div>
+            <h3>ملخصات الإنجليزي</h3>
+            <span class="en">English</span>
+          </div>
+        </div>
+        <p>قواعد وترقيم وقطع القراءة في ورقة واحدة.</p>
+        <div class="chips"><span class="chip chip-muted">قريبًا</span></div>
+      </article>
+    </div>
+    <p class="page-note">
+      دي واجهة تجريبية للشكل بس. الملفات هتترفع وتتقسم مادة مادة في النسخة الكاملة، وتقدر تفتحها من الموبايل على طول.
+    </p>
+  </section>
+</div>
+
+<div class="page" data-page="chat" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">الشات</span>
+    <h1>اسأل مساعد القسم</h1>
+    <p>خانة شات تسأل فيها عن المنهج والامتحانات. اللي بتشوفه دلوقتي واجهة تجريبية — الردود جاهزة، والذكاء الاصطناعي الحقيقي هيتوصل في النسخة النهائية.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="chat-card">
+      <div class="chat-top">
+        <span class="chat-avatar" aria-hidden="true">ن</span>
+        <div>
+          <strong>مساعد القسم</strong>
+          <span>تجريبي · ردود جاهزة</span>
+        </div>
+      </div>
+
+      <div class="chat-log" id="chat-log" aria-live="polite" aria-label="المحادثة">
+        <div class="msg bot">أهلاً، أنا مساعد القسم. اسألني عن أي مادة أو امتحان أو ملخص.</div>
+      </div>
+
+      <div class="chat-suggest" id="chat-suggest">
+        <button type="button" data-say="فيه امتحانات سابقة إيه؟">فيه امتحانات سابقة إيه؟</button>
+        <button type="button" data-say="الملخصات فين؟">الملخصات فين؟</button>
+        <button type="button" data-say="بيانات المعهد">بيانات المعهد</button>
+      </div>
+
+      <form class="chat-form" id="chat-form">
+        <input id="chat-input" type="text" placeholder="اكتب سؤالك…" aria-label="رسالتك" autocomplete="off">
+        <button class="btn btn-primary" type="submit">إرسال</button>
+      </form>
+
+      <p class="chat-note">واجهة تجريبية: مفيش اتصال بأي خدمة ذكاء اصطناعي، والردود دي ثابتة للعرض بس.</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="grid grid-3">
+      <article class="card feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <h3>هيسأل عن المنهج</h3>
+        <p>في النسخة النهائية: تسأل عن تعريف أو خطوات إجراء، ويجاوبك من مواد القسم.</p>
+      </article>
+      <article class="card feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>
+        </span>
+        <h3>يشرح ويبسّط</h3>
+        <p>مش بس إجابة: يقولك السبب، ويقارن بين المصطلحات اللي بتتلخبط فيها.</p>
+      </article>
+      <article class="card feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        </span>
+        <h3>مفتوح للكل</h3>
+        <p>المعهد هيتشيّر لشخص واحد بس، فالشات هيكون بسيط ومظبوط على المنهج بتاعك.</p>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="page" data-page="tools" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">أدوات</span>
+    <h1>أدوات المراجعة</h1>
+    <p>حاجات صغيرة بتفرق قبل الامتحان: بطاقات للمصطلحات، قاموس تدوّر فيه، ومتابعة لنتايجك.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="grid grid-3">
+      <a class="card feature-card" href="#cards">
+        <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></span>
+        <h3>فلاش كاردز</h3>
+        <p>بطاقات مصطلحات تقلبها بإيدك: المصطلح قدام، والتعريف والمعنى ورا.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card feature-card" href="#glossary">
+        <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <h3>قاموس مصطلحات</h3>
+        <p>كل مصطلحات المادة إنجليزي–عربي مع التعريف، وبتدوّر فيها بالكتابة.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card feature-card" href="#progress">
+        <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+        <h3>تقدمي</h3>
+        <p>نتايج الكويزات اللي عملتها، وأحسن نتيجة، ومتوسطك — محفوظة على جهازك.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card feature-card" href="#faq">
+        <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg></span>
+        <h3>أسئلة متكررة</h3>
+        <p>إجابات سريعة عن الموقع والامتحانات والباسورد والبيانات.</p>
+        <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="cta">
+      <div>
+        <h2>لسه ما جربتش الكويز؟</h2>
+        <p>١٠ أسئلة من تقييم المريض — أول ما تخلص، نتيجتك بتظهر هنا في «تقدمي».</p>
+      </div>
+      <a class="btn btn-light" href="#bank">افتح الامتحانات</a>
+    </div>
+  </section>
+</div>
+
+<div class="page" data-page="cards" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">أدوات · فلاش كاردز</span>
+    <h1>فلاش كاردز</h1>
+    <p>اقرا المصطلح، فكّر في التعريف، وبعدين اقلب البطاقة تتأكد. ١٨ مصطلح من مادة تقييم المريض.</p>
+  </section>
+
+  <section class="section wrap">
+    <div id="cards-root"></div>
+  </section>
+
+  <section class="section wrap">
+    <div class="card">
+      <h2 style="font-size:1.05rem">المصطلحات من فين؟</h2>
+      <p style="color:#5C7276;font-size:.9rem;margin-top:.4rem">
+        كلها من بنك أسئلة مادة تقييم المريض ومفتاح الإجابات المرافق له. لو لقيت مصطلح ناقص، قولي وأنا أضيفه.
+      </p>
+    </div>
+  </section>
+</div>
+
+<div class="page" data-page="glossary" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">أدوات · قاموس</span>
+    <h1>قاموس المصطلحات</h1>
+    <p>١٨ مصطلح إنجليزي–عربي بتعريفه. اكتب أي جزء من الكلمة بالإنجليزي أو بالعربي.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="glossary-shell">
+      <div class="glossary-search">
+        <label class="visually-hidden" for="gloss-q">ابحث في المصطلحات</label>
+        <input id="gloss-q" type="search" placeholder="ابحث… مثال: auscultation أو فحص" autocomplete="off">
+        <span class="glossary-count" id="gloss-count"></span>
+      </div>
+      <div id="glossary-root"></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" data-page="progress" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">أدوات · تقدمي</span>
+    <h1>تقدمي في الكويزات</h1>
+    <p>كل مرة تخلص كويز، النتيجة بتتحفظ هنا على جهازك — عشان تشوف إذا كنت بتتحسن.</p>
+  </section>
+
+  <section class="section wrap">
+    <div id="progress-root"></div>
+  </section>
+
+  <section class="section wrap">
+    <p class="page-note">
+      النتايج محفوظة في المتصفح على الجهاز ده بس، ومش مرفوعة على أي سيرفر. لو مسحت بيانات المتصفح هتتمسح معاها.
+    </p>
+  </section>
+</div>
+
+<div class="page" data-page="faq" hidden>
+<section class="wrap page-head">
+    <span class="eyebrow">أدوات · أسئلة متكررة</span>
+    <h1>أسئلة متكررة</h1>
+    <p>أسرع إجابات عن الموقع والامتحانات والباسورد.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="faq">
+      <details class="faq-item">
+        <summary>الموقع ده إيه؟</summary>
+        <div class="faq-body"><p>نسخة تجريبية لبوابة قسم الطوارئ والرعاية الحرجة: المواد الستة، امتحانات تدريبية، امتحانات سابقة، ملخصات، أدوات مراجعة، وشات. الهدف إننا نتفق على الشكل والمحتوى قبل النسخة النهائية.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>أسئلة الكويز من فين؟</summary>
+        <div class="faq-body"><p>من بنك أسئلة مادة تقييم المريض ومفتاح الإجابات المرافق له. الكويز التجريبي فيه ١٠ أسئلة من أصل ٤٣٥.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>الموقع محتاج نت؟</summary>
+        <div class="faq-body"><p>الملفات نفسها شغالة من غير نت. النسخة اللي بتتفتح من لينك على المتصفح بتحتاج نت عادي أول مرة.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>الشات بيرد بالذكاء الاصطناعي؟</summary>
+        <div class="faq-body"><p>لأ، دلوقتي واجهة تجريبية بردود جاهزة عشان تشوف الشكل بس. الربط بذكاء اصطناعي حقيقي هيبقى في النسخة النهائية.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>إيه الباسورد ده؟</summary>
+        <div class="faq-body"><p>بوابة بسيطة قبل المحتوى. هي حماية خفيفة — أي حد يعرف الباسورد بيفتح الموقع، والحماية الحقيقية تبقى بحساب ودخول في النسخة النهائية.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>نتايجي بتتحفظ فين؟</summary>
+        <div class="faq-body"><p>في المتصفح على جهازك بس. مفيش سيرفر بياخد بياناتك، ولو مسحت بيانات المتصفح النتايج بتتمسح.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>مين اللي بيشوف الموقع؟</summary>
+        <div class="faq-body"><p>هيتشيّر لشخص واحد بس، فالتصميم بسيط ومظبوط على مواد السنة الثانية.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>أقدر أضيف مادة أو أسئلة؟</summary>
+        <div class="faq-body"><p>أيوه — ابعت الملف أو الأسئلة وأنا أضيفها للمادة، وأعملها كويز لو تحب.</p></div>
+      </details>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>المعهد الفني الصحي — قسم الطوارئ والرعاية الحرجة</strong>
+      <p>السنة الثانية · الترم الأول</p>
+    </div>
+    <p class="footer-note">نسخة تجريبية للعرض. اسم المعهد وشعاره وبيانات التواصل هيتحدثوا في النسخة النهائية.</p>
+  </div>
+</footer>
+
+<script>
+/* مصطلحات مادة تقييم المريض — من بنك الأسئلة ومفتاح الإجابات */
+
+window.TERMS = [
+  {
+    en: "Assessment",
+    ar: "التقييم",
+    def: "A dynamic and continuous process of collecting, verifying and organizing information about a person within a particular context.",
+    gloss: "عملية مستمرة لجمع المعلومات عن المريض والتأكد منها وتنظيمها."
+  },
+  {
+    en: "Subjective data",
+    ar: "بيانات ذاتية (أعراض)",
+    def: "The verbal statements stated to the assessor by the patient: symptoms, which are covert data.",
+    gloss: "كل اللي المريض بيقوله بنفسه عن حالته — الأعراض."
+  },
+  {
+    en: "Objective data",
+    ar: "بيانات موضوعية (علامات)",
+    def: "The evident, measurable and verifiable observations such as vital signs: signs, which are overt data.",
+    gloss: "حاجات تتشاف وتتقاس زي العلامات الحيوية — العلامات."
+  },
+  {
+    en: "Initial assessment",
+    ar: "التقييم الأولي",
+    def: "The assessment performed to evaluate the client's health status on admission, which provides the baseline for later comparison.",
+    gloss: "تقييم حالة المريض أول ما يدخل، وبيبقى الأساس للمقارنة بعد كده."
+  },
+  {
+    en: "Focused assessment",
+    ar: "تقييم موجّه للمشكلة",
+    def: "A detailed assessment of specific body system(s) relating to the presenting problem of the patient.",
+    gloss: "تقييم مفصّل للجهاز أو الأجهزة المرتبطة بالشكوى الأساسية."
+  },
+  {
+    en: "Emergency assessment",
+    ar: "تقييم طارئ",
+    def: "A very rapid assessment performed in a life-threatening situation, in which the preservation of life is the top priority.",
+    gloss: "تقييم سريع جدًا في موقف يهدد الحياة، والهدف الأول إنقاذ الحياة."
+  },
+  {
+    en: "Inspection",
+    ar: "الفحص بالنظر",
+    def: "A systematic visual examination of the patient, done in a deliberate manner; the use of sight to gather data.",
+    gloss: "فحص منظّم بالعين لجمع المعلومات."
+  },
+  {
+    en: "Palpation",
+    ar: "الفحص بالجس",
+    def: "The examination using the sense of touch by hand, to feel for temperature, texture, moisture, tenderness, masses and movement.",
+    gloss: "الفحص باليد للحرارة والملمس والرطوبة والكتل والحركة."
+  },
+  {
+    en: "Percussion",
+    ar: "الفحص بالطرق",
+    def: "Striking or tapping the body surface in order to elicit characteristic sound.",
+    gloss: "الطرق على سطح الجسم لسماع صوت مميز."
+  },
+  {
+    en: "Auscultation",
+    ar: "الفحص بالسمع",
+    def: "The use of the sense of hearing to listen to sounds produced inside the body, to determine the presence and quality of heart, lung and bowel sounds.",
+    gloss: "السمع بالسماعة لأصوات القلب والرئة والأمعاء."
+  },
+  {
+    en: "Olfaction",
+    ar: "الشم",
+    def: "The use of the sense of smell to gather data, for example the smell of an infected wound or of alcohol.",
+    gloss: "استخدام حاسة الشم في جمع المعلومات، زي ريحة جرح ملوّث أو كحول."
+  },
+  {
+    en: "Tachypnea",
+    ar: "تسرّع التنفس",
+    def: "A rapid respiratory rate.",
+    gloss: "معدل تنفس سريع."
+  },
+  {
+    en: "Bradypnea",
+    ar: "تباطؤ التنفس",
+    def: "A respiratory rate slower than normal.",
+    gloss: "معدل تنفس أبطأ من الطبيعي."
+  },
+  {
+    en: "Orthopnea",
+    ar: "ضيق نفس بالاستلقاء",
+    def: "Inability to breathe in the lying position, so that the patient has to sit up to breathe.",
+    gloss: "المريض مش قادر يتنفس وهو مستلقي، فلازم يقعد."
+  },
+  {
+    en: "Dyspnea",
+    ar: "ضيق النفس",
+    def: "Difficult or laboured breathing, which the patient is aware of.",
+    gloss: "صعوبة في التنفس المريض حاسس بيها."
+  },
+  {
+    en: "Pulse deficit",
+    ar: "عجز النبض",
+    def: "The difference between the apical and the peripheral rate.",
+    gloss: "الفرق بين النبض القمي والنبض الطرفي."
+  },
+  {
+    en: "Paresthesia",
+    ar: "تنميل",
+    def: "Pins-and-needles sensation as a result of compromised sensory nerves.",
+    gloss: "إحساس بالتنميل بسبب تأثر الأعصاب الحسية."
+  },
+  {
+    en: "Subluxation",
+    ar: "خلع جزئي",
+    def: "Partial dislocation of a joint as a result of instability of the joint capsule.",
+    gloss: "خلع جزئي للمفصل بسبب عدم ثبات المحفظة."
+  }
+];
+
+</script>
+<script>
+/* بنك أسئلة تجريبي — مادة تقييم المريض (Patient Assessment)
+   الأسئلة والإجابات من بنك أسئلة المادة ومفتاح الإجابات بتاعه. */
+
+window.QUIZ = {
+  subject: "تقييم المريض — Patient Assessment",
+  passMark: 6,
+  questions: [
+    {
+      q: "All of the following are steps of the assessment process except:",
+      options: ["Collecting data", "Analyzing data", "Olfaction", "Documenting data"],
+      answer: 2,
+      why: "الشم (Olfaction) أسلوب من أساليب الفحص الجسمي، مش خطوة من خطوات عملية التقييم. الخطوات: جمع البيانات، تحليلها، وتوثيقها."
+    },
+    {
+      q: "A non-modifiable risk factor is:",
+      options: ["Diet", "Smoking", "Stress", "Age"],
+      answer: 3,
+      why: "العمر عامل خطر غير قابل للتعديل، إنما الأكل والتدخين والضغط النفسي عوامل ممكن تتعدّل."
+    },
+    {
+      q: "A lighted instrument used to examine the eardrum:",
+      options: ["Ophthalmoscope", "Tuning fork", "Otoscope", "Flashlight"],
+      answer: 2,
+      why: "الأوتوسكوب (Otoscope) هو اللي بيُستخدم لفحص طبلة الأذن، أما الأوفثالموسكوب فللعبن."
+    },
+    {
+      q: "Bronchovesicular sounds are heard between:",
+      options: [
+        "The 1st and 2nd interspaces on the anterior chest",
+        "The 2nd and 3rd interspaces on the anterior chest",
+        "The 3rd and 1st interspaces on the anterior chest",
+        "The 3rd and 4th interspaces on the anterior chest"
+      ],
+      answer: 0,
+      why: "الصوت البرونكوفيزيكولار بيتسمع في المسافة بين الضلع الأول والتاني في الصدر من قدام."
+    },
+    {
+      q: "Tachypnea is:",
+      options: [
+        "Dry cough",
+        "Rapid and shallow breathing",
+        "Cessation of airflow",
+        "Slow respiratory rate than normal"
+      ],
+      answer: 1,
+      why: "التاشيبنيا (Tachypnea) تنفس سريع وضحل. وقف سريان الهوا هو الـ Apnea، والتنفس البطيء هو الـ Bradypnea."
+    },
+    {
+      q: "Depression of the lower portion of the sternum:",
+      options: ["Scoliosis", "Kyphosis", "Barrel chest", "Funnel chest"],
+      answer: 3,
+      why: "انخماص الجزء السفلي من عظمة القص اسمه Funnel chest. السكوليوز انحراف جانبي، والكايفوزيس تحدب للخلف، والبرميل صدر واسع منتفخ."
+    },
+    {
+      q: "______ is associated with closure of the tricuspid and mitral valves:",
+      options: ["S1", "S2", "S3", "S4"],
+      answer: 0,
+      why: "الصوت الأول (S1) ناتج عن غلق الصمام الميترالي والثلاثي الشرف في بداية الانقباض. S2 غلق الأورطي والرئوي في نهاية الانقباض."
+    },
+    {
+      q: "______ is the difference between the apical and peripheral rate:",
+      options: ["Pulse pressure", "Murmurs", "Atrial gallop", "Pulse deficit"],
+      answer: 3,
+      why: "الـ Pulse deficit هو الفرق بين النبض القمي (بالسماعة على القلب) والنبض الطرفي (على الرسغ)، وبيظهر في حالات زي الرجفان الأذيني."
+    },
+    {
+      q: "Jugular venous distension indicates:",
+      options: [
+        "Left-sided heart failure",
+        "Right-sided heart failure",
+        "Right and left side heart failure",
+        "Valvular vibration"
+      ],
+      answer: 1,
+      why: "انتفاخ الوريد الوداجي علامة على فشل القلب الأيمن، لأن الدم بيرجع للوريد الأجوف ومنه للوداجي."
+    },
+    {
+      q: "Central nervous system manifestations include all except:",
+      options: ["Restlessness", "Agitation", "Confusion", "Hypotension"],
+      answer: 3,
+      why: "انخفاض ضغط الدم علامة دورية (circulatory) مش عصبية. العصبية زي الهياج، عدم الراحة، والتشوش."
+    }
+  ]
+};
+
+</script>
+<script>
+/* المعهد الفني الصحي — نسخة تجريبية
+   قائمة الموبايل + محرّك كويز بسيط (من غير أي مكتبات) */
+
+(function () {
+  "use strict";
+
+  /* ---------- قائمة الموبايل ---------- */
+
+  var header = document.querySelector(".site-header");
+  var toggle = document.querySelector(".nav-toggle");
+
+  if (header && toggle) {
+    toggle.addEventListener("click", function () {
+      var open = header.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && header.classList.contains("nav-open")) {
+        header.classList.remove("nav-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+  }
+
+  /* ---------- الشات (واجهة تجريبية، من غير أي اتصال) ---------- */
+
+  var chatForm = document.getElementById("chat-form");
+  var chatLog = document.getElementById("chat-log");
+  var chatInput = document.getElementById("chat-input");
+  var chatSuggest = document.getElementById("chat-suggest");
+
+  if (chatForm && chatLog && chatInput) {
+    function answerFor(text) {
+      if (/امتحان|امتحانات|كويز|quiz/i.test(text)) {
+        return "في صفحة «امتحانات» كويز شغال على تقييم المريض، وفي صفحة «امتحانات سابقة» النماذج القديمة لكل مادة. (رد تجريبي)";
+      }
+      if (/ملخص|ملخصات|خرايط|مذاكرة/i.test(text)) {
+        return "الملخصات هتتجمّع مادة مادة على صفحة «ملخصات» — ملخصات المعهد والدكاترة والخريطة الذهنية. (رد تجريبي)";
+      }
+      if (/معهد|بيانات|عنوان|تواصل|معلومات/i.test(text)) {
+        return "بيانات المعهد الرسمية لسه مش مكتملة، وهتتحط على صفحة «عن المعهد» مع الشعار والعنوان. (رد تجريبي)";
+      }
+      return "دي نسخة تجريبية، فالذكاء الاصطناعي لسه مش متوصل. في النسخة النهائية هتسألني عن أي حاجة في المنهج وأجاوبك من مواد القسم. (رد تجريبي)";
+    }
+
+    function addMsg(text, who) {
+      var el = document.createElement("div");
+      el.className = "msg " + who;
+      el.textContent = text;
+      chatLog.appendChild(el);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      return el;
+    }
+
+    function send(text) {
+      addMsg(text, "user");
+      var typing = addMsg("بيكتب…", "bot typing");
+      window.setTimeout(function () {
+        if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+        addMsg(answerFor(text), "bot");
+      }, 650);
+    }
+
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = chatInput.value.trim();
+      if (!text) return;
+      chatInput.value = "";
+      send(text);
+    });
+
+    if (chatSuggest) {
+      Array.prototype.forEach.call(chatSuggest.querySelectorAll("button"), function (b) {
+        b.addEventListener("click", function () {
+          var text = b.getAttribute("data-say");
+          if (text) send(text);
+        });
+      });
+    }
+  }
+
+  /* ---------- مسارات الصفحات (تشتغل في النسخة متعددة الملفات وفي الملف الواحد) ---------- */
+
+  var SINGLE_PAGE = !!document.querySelector("[data-page]");
+
+  function link(page) {
+    return SINGLE_PAGE ? "#" + page : page + ".html";
+  }
+
+  /* ---------- بوابة الباسورد ---------- */
+
+  // عشان تغيّر باسورد الموقع: غيّر القيمة اللي تحت بس.
+  var SITE_PASSWORD = "ziad2007";
+  var GATE_KEY = "institute_demo_unlocked";
+
+  (function gate() {
+    var unlocked = false;
+    try { unlocked = window.localStorage.getItem(GATE_KEY) === "1"; } catch (e) {}
+    if (unlocked) return;
+
+    document.documentElement.classList.add("gate-locked");
+
+    var wrap = document.createElement("div");
+    wrap.className = "gate";
+    wrap.innerHTML =
+      '<form class="gate-card" novalidate>' +
+        '<span class="gate-mark" aria-hidden="true">' +
+          '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>' +
+          '</svg>' +
+        '</span>' +
+        '<h1>المعهد الفني الصحي</h1>' +
+        '<p>الموقع ده محمي. اكتب الباسورد عشان تفتح.</p>' +
+        '<label class="visually-hidden" for="gate-pass">الباسورد</label>' +
+        '<input id="gate-pass" type="password" autocomplete="current-password" placeholder="الباسورد" dir="ltr">' +
+        '<p class="gate-error" role="alert" hidden>الباسورد غلط، جرب تاني.</p>' +
+        '<button class="btn btn-primary" type="submit">افتح الموقع</button>' +
+        '<small>نسخة تجريبية — التأكد من الباسورد بيحصل في المتصفح.</small>' +
+      "</form>";
+
+    document.body.appendChild(wrap);
+
+    var form = wrap.querySelector("form");
+    var input = wrap.querySelector("#gate-pass");
+    var error = wrap.querySelector(".gate-error");
+
+    function open() {
+      try { window.localStorage.setItem(GATE_KEY, "1"); } catch (e) {}
+      document.documentElement.classList.remove("gate-locked");
+      wrap.parentNode.removeChild(wrap);
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (input.value.trim() === SITE_PASSWORD) {
+        open();
+      } else {
+        error.hidden = false;
+        input.value = "";
+        input.focus();
+        wrap.classList.remove("shake");
+        void wrap.offsetWidth;
+        wrap.classList.add("shake");
+      }
+    });
+
+    window.setTimeout(function () { input.focus(); }, 120);
+  })();
+
+  /* ---------- فلاش كاردز ---------- */
+
+  var cardsRoot = document.getElementById("cards-root");
+  var terms = window.TERMS;
+
+  if (cardsRoot && terms && terms.length) {
+    var cIndex = 0;
+    var flipped = false;
+
+    function renderCard() {
+      var t = terms[cIndex];
+      cardsRoot.innerHTML =
+        '<div class="flash' + (flipped ? " flipped" : "") + '">' +
+          '<div class="flash-top">' +
+            '<span class="chip">بطاقة ' + ar(cIndex + 1) + " من " + ar(terms.length) + "</span>" +
+            '<button class="btn btn-outline btn-sm" type="button" data-flip>اقلب البطاقة</button>' +
+          "</div>" +
+          '<div class="flash-card" data-flip role="button" tabindex="0" aria-label="اقلب البطاقة">' +
+            '<div class="flash-inner">' +
+              '<div class="face face-front">' +
+                '<span class="flash-term">' + esc(t.en) + "</span>" +
+                '<span class="flash-ar">' + esc(t.ar) + "</span>" +
+                '<span class="flash-hint">دوس على البطاقة تشوف التعريف</span>' +
+              "</div>" +
+              '<div class="face face-back">' +
+                '<span class="flash-ar">' + esc(t.ar) + "</span>" +
+                '<span class="flash-def">' + esc(t.def) + "</span>" +
+                '<span class="flash-gloss">' + esc(t.gloss) + "</span>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="flash-actions">' +
+            '<button class="btn btn-outline" type="button" data-prev' + (cIndex === 0 ? " disabled" : "") + ">السابق</button>" +
+            '<button class="btn btn-primary" type="button" data-next' + (cIndex === terms.length - 1 ? " disabled" : "") + ">التالي</button>" +
+          "</div>" +
+        "</div>";
+    }
+
+    cardsRoot.addEventListener("click", function (e) {
+      if (e.target.closest("[data-flip]")) {
+        flipped = !flipped;
+        renderCard();
+      } else if (e.target.closest("[data-prev]")) {
+        cIndex--; flipped = false; renderCard();
+      } else if (e.target.closest("[data-next]")) {
+        cIndex++; flipped = false; renderCard();
+      }
+    });
+
+    cardsRoot.addEventListener("keydown", function (e) {
+      if ((e.key === " " || e.key === "Enter") && e.target.closest("[data-flip]")) {
+        e.preventDefault();
+        flipped = !flipped;
+        renderCard();
+      }
+    });
+
+    renderCard();
+  }
+
+  /* ---------- قاموس المصطلحات ---------- */
+
+  var glossRoot = document.getElementById("glossary-root");
+  var glossInput = document.getElementById("gloss-q");
+  var glossCount = document.getElementById("gloss-count");
+
+  if (glossRoot && terms && terms.length) {
+    function renderGlossary() {
+      var q = (glossInput ? glossInput.value : "").trim().toLowerCase();
+      var list = terms.filter(function (t) {
+        if (!q) return true;
+        return (t.en + " " + t.ar + " " + t.def + " " + t.gloss).toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (glossCount) glossCount.textContent = ar(list.length) + " نتيجة";
+
+      if (!list.length) {
+        glossRoot.innerHTML = '<div class="card"><p style="color:#5C7276">مفيش مصطلح بالكلمة دي. جرّب كلمة تانية.</p></div>';
+        return;
+      }
+
+      glossRoot.innerHTML = list.map(function (t) {
+        return '<article class="term-row">' +
+          '<div class="term-head"><b>' + esc(t.en) + '</b><span class="term-ar">' + esc(t.ar) + "</span></div>" +
+          '<p class="term-def">' + esc(t.def) + "</p>" +
+          '<p class="term-gloss">' + esc(t.gloss) + "</p>" +
+        "</article>";
+      }).join("");
+    }
+
+    if (glossInput) glossInput.addEventListener("input", renderGlossary);
+    renderGlossary();
+  }
+
+  /* ---------- تقدمي ---------- */
+
+  var progressRoot = document.getElementById("progress-root");
+
+  if (progressRoot) {
+    var hist = [];
+    try { hist = JSON.parse(window.localStorage.getItem("institute_quiz_history") || "[]"); } catch (e) {}
+    if (!Array.isArray(hist)) hist = [];
+
+    if (!hist.length) {
+      progressRoot.innerHTML =
+        '<div class="card empty-state">' +
+          '<h2>لسه مفيش محاولات</h2>' +
+          '<p>أول ما تخلص كويز، النتيجة هتظهر هنا مع تاريخ المحاولة.</p>' +
+          '<a class="btn btn-primary" href="' + link("bank") + '">ابدأ كويز</a>' +
+        "</div>";
+    } else {
+      var pcts = hist.map(function (h) { return h.total ? h.score / h.total : 0; });
+      var best = Math.max.apply(null, pcts);
+      var last = pcts[pcts.length - 1];
+      var avg = pcts.reduce(function (a, b) { return a + b; }, 0) / pcts.length;
+
+      function pct(v) { return ar(Math.round(v * 100)) + "٪"; }
+      function when(ts) {
+        try {
+          return new Date(ts).toLocaleDateString("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+        } catch (e) { return ""; }
+      }
+
+      var rows = hist.slice(-8).reverse().map(function (h) {
+        var p = h.total ? h.score / h.total : 0;
+        return '<li class="attempt">' +
+          '<span class="attempt-date">' + when(h.ts) + "</span>" +
+          '<span class="attempt-bar"><i style="width:' + Math.round(p * 100) + '%"></i></span>' +
+          '<span class="attempt-score">' + ar(h.score) + "/" + ar(h.total) + "</span>" +
+        "</li>";
+      }).join("");
+
+      progressRoot.innerHTML =
+        '<div class="card progress-card">' +
+          '<div class="progress-stats">' +
+            '<div><b>' + ar(hist.length) + "</b><span>" + (hist.length === 1 ? "محاولة" : "محاولات") + "</span></div>" +
+            '<div><b>' + pct(best) + "</b><span>أحسن نتيجة</span></div>" +
+            '<div><b>' + pct(avg) + "</b><span>المتوسط</span></div>" +
+            '<div><b>' + pct(last) + "</b><span>آخر نتيجة</span></div>" +
+          "</div>" +
+          "<h3>آخر المحاولات</h3>" +
+          '<ul class="attempt-list">' + rows + "</ul>" +
+          '<div class="quiz-actions"><a class="btn btn-primary" href="' + link("bank") + '">أعد الكويز</a></div>' +
+        "</div>";
+    }
+  }
+
+  /* ---------- الكويز ---------- */
+
+  var root = document.getElementById("quiz-root");
+  var data = window.QUIZ;
+  if (!root || !data) return;
+
+  var LETTERS = ["a", "b", "c", "d", "e"];
+  var total = data.questions.length;
+
+  // أرقام عربية عشان تتوافق مع باقي النصوص
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; });
+  }
+  var index = 0;
+  var picks = [];        // فهرس الإجابة المختارة لكل سؤال
+  var selected = null;   // اختيار السؤال الحالي
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function renderIntro() {
+    root.innerHTML =
+      '<div class="quiz-card quiz-intro">' +
+        '<span class="chip chip-ok">بنك أسئلة شغال</span>' +
+        '<h2 style="margin-top:.6rem">' + esc(data.subject) + "</h2>" +
+        '<p>١٠ أسئلة اختيار من متعدد من بنك أسئلة المادة. اختار إجابة واحدة لكل سؤال، وفي الآخر بتشوف درجتك ومراجعة كل غلطة بالإجابة الصح والسبب.</p>' +
+        '<div class="quiz-facts">' +
+          '<span class="chip">' + ar(total) + " أسئلة</span>" +
+          '<span class="chip chip-muted">النجاح من ' + ar(data.passMark) + " من " + ar(total) + "</span>" +
+          '<span class="chip chip-muted">من غير وقت</span>' +
+        "</div>" +
+        '<button class="btn btn-primary" type="button" data-act="start">ابدأ الكويز</button>' +
+      "</div>";
+  }
+
+  function renderQuestion() {
+    var q = data.questions[index];
+    var pct = Math.round((index / total) * 100);
+
+    var options = q.options
+      .map(function (opt, i) {
+        return (
+          '<button class="option" type="button" role="radio" aria-checked="false" ' +
+          'aria-pressed="false" data-pick="' + i + '">' +
+            '<span class="key">' + LETTERS[i] + "</span>" +
+            '<span class="txt">' + esc(opt) + "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
+
+    root.innerHTML =
+      '<div class="quiz-card">' +
+        '<div class="quiz-top">' +
+          '<span class="count">سؤال ' + ar(index + 1) + " من " + ar(total) + "</span>" +
+          '<span>' + esc(data.subject.split("—")[0].trim()) + "</span>" +
+        "</div>" +
+        '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + total +
+          '" aria-valuenow="' + index + '"><i style="width:' + pct + '%"></i></div>' +
+        '<p class="q-text">' + esc(q.q) + "</p>" +
+        '<div class="options" role="radiogroup" aria-label="اختر إجابة">' + options + "</div>" +
+        '<div class="quiz-actions">' +
+          '<button class="btn btn-outline" type="button" data-act="prev"' +
+            (index === 0 ? " disabled" : "") + ">السابق</button>" +
+          '<button class="btn btn-primary" type="button" data-act="next" disabled>' +
+            (index === total - 1 ? "خلّص واعرض النتيجة" : "التالي") +
+          "</button>" +
+        "</div>" +
+        '<p class="quiz-hint">مفيش تصحيح دلوقتي — النتيجة والمراجعة في الآخر.</p>' +
+      "</div>";
+
+    selected = picks[index] === undefined ? null : picks[index];
+    if (selected !== null) markSelected(selected);
+  }
+
+  function markSelected(i) {
+    var opts = root.querySelectorAll(".option");
+    for (var k = 0; k < opts.length; k++) {
+      var on = Number(opts[k].getAttribute("data-pick")) === i;
+      opts[k].setAttribute("aria-pressed", on ? "true" : "false");
+      opts[k].setAttribute("aria-checked", on ? "true" : "false");
+    }
+    var next = root.querySelector('[data-act="next"]');
+    if (next) next.disabled = false;
+  }
+
+  function renderResult() {
+    var score = 0;
+    var review = [];
+
+    data.questions.forEach(function (q, i) {
+      var picked = picks[i];
+      if (picked === q.answer) {
+        score++;
+      } else {
+        review.push({ i: i, q: q, picked: picked });
+      }
+    });
+
+    var passed = score >= data.passMark;
+    var pct = Math.round((score / total) * 100);
+
+    // نسجل المحاولة عشان صفحة «تقدمي» تعرضها
+    try {
+      var hist = JSON.parse(window.localStorage.getItem("institute_quiz_history") || "[]");
+      if (!Array.isArray(hist)) hist = [];
+      hist.push({ subject: data.subject, score: score, total: total, ts: Date.now() });
+      window.localStorage.setItem("institute_quiz_history", JSON.stringify(hist.slice(-40)));
+    } catch (e) {}
+
+    var reviewHtml = "";
+    if (review.length) {
+      reviewHtml =
+        '<div class="review">' +
+          "<h3>مراجعة الأسئلة الغلط (" + ar(review.length) + ")</h3>" +
+          review.map(function (r) {
+            var pickedText = r.picked === undefined || r.picked === null
+              ? "مفيش إجابة"
+              : LETTERS[r.picked] + " — " + esc(r.q.options[r.picked]);
+            return (
+              '<div class="review-item">' +
+                '<span class="q-badge">سؤال ' + ar(r.i + 1) + "</span>" +
+                '<p class="q-text">' + esc(r.q.q) + "</p>" +
+                '<div class="review-line"><span class="tag">إجابتك</span>' +
+                  '<span class="val">' + pickedText + "</span></div>" +
+                '<div class="review-line ok"><span class="tag">الصح</span>' +
+                  '<span class="val">' + LETTERS[r.q.answer] + " — " + esc(r.q.options[r.q.answer]) + "</span></div>" +
+                '<div class="reason"><b>السبب:</b> ' + esc(r.q.why) + "</div>" +
+              "</div>"
+            );
+          }).join("") +
+        "</div>";
+    } else {
+      reviewHtml =
+        '<div class="review"><div class="review-item" style="background:#F3FBF7;border-color:#CDE9DC">' +
+          '<b style="color:#17795B">كله صح — مفيش حاجة تتراجع.</b>' +
+          '<p style="font-size:.85rem;color:#5C7276;margin-top:.25rem">جرّب تاني بعد شوية مراجعة، أو روح لبنك الأسئلة الكامل لما يجهز.</p>' +
+        "</div></div>";
+    }
+
+    root.innerHTML =
+      '<div class="quiz-card">' +
+        '<div class="result-head">' +
+          '<div class="score-ring" style="--pct:' + pct + '">' +
+            "<div><b>" + ar(score) + "/" + ar(total) + "</b><small>درجتك</small></div>" +
+          "</div>" +
+          "<div>" +
+            "<h2>" + (passed ? "ناجح في الكويز" : "محتاج مراجعة تانية") + "</h2>" +
+            "<p>" + (passed
+              ? "جبت " + ar(pct) + "٪ — عديت حد النجاح (" + ar(data.passMark) + " من " + ar(total) + ")."
+              : "جبت " + ar(pct) + "٪ — حد النجاح " + ar(data.passMark) + " من " + ar(total) + ". بص على الغلطات تحت وأعد المحاولة.") +
+            "</p>" +
+          "</div>" +
+        "</div>" +
+        reviewHtml +
+        '<div class="quiz-actions">' +
+          '<button class="btn btn-primary" type="button" data-act="restart">أعد المحاولة</button>' +
+          '<a class="btn btn-outline" href="' + link("subjects") + '">رجوع للمواد</a>' +
+        "</div>" +
+      "</div>";
+  }
+
+  function start() {
+    index = 0;
+    picks = [];
+    selected = null;
+    renderQuestion();
+  }
+
+  root.addEventListener("click", function (e) {
+    var pick = e.target.closest("[data-pick]");
+    if (pick) {
+      selected = Number(pick.getAttribute("data-pick"));
+      picks[index] = selected;
+      markSelected(selected);
+      return;
+    }
+
+    var act = e.target.closest("[data-act]");
+    if (!act) return;
+    var name = act.getAttribute("data-act");
+
+    if (name === "start" || name === "restart") {
+      start();
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (name === "prev" && index > 0) {
+      index--;
+      renderQuestion();
+    } else if (name === "next" && picks[index] !== undefined) {
+      if (index === total - 1) {
+        renderResult();
+        root.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        index++;
+        renderQuestion();
+      }
+    }
+  });
+
+  renderIntro();
+})();
+
+</script>
+<script>
+
+(function () {
+  var pages = [].slice.call(document.querySelectorAll("[data-page]"));
+  var links = [].slice.call(document.querySelectorAll("[data-page-link]"));
+
+  function show() {
+    var h = (location.hash || "#home").replace("#", "");
+    var ok = pages.some(function (p) { return p.getAttribute("data-page") === h; });
+    if (!ok) h = "home";
+    pages.forEach(function (p) { p.hidden = p.getAttribute("data-page") !== h; });
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", show);
+  show();
+})();
+
+</script>
+</body>
+</html>
