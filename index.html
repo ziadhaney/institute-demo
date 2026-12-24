@@ -3,6 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* تحديث تلقائي: لو فيه نسخة أحدث على السيرفر، الصفحة بتعيد تحميل نفسها مرة واحدة */
+(function () {
+  var BUILD = "20261225-3";
+  try {
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.build || d.build === BUILD) return;
+        if (sessionStorage.getItem("institute_upd") === d.build) return;
+        sessionStorage.setItem("institute_upd", d.build);
+        var u = new URL(location.href);
+        u.searchParams.set("u", d.build);
+        location.replace(u.toString());
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
 <meta name="theme-color" content="#0B4F52">
 <title>المعهد الفني الصحي — قسم الطوارئ والرعاية الحرجة (نسخة تجريبية)</title>
 <style>
@@ -820,7 +840,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         </span>
         <h3>بنك الأسئلة الكامل</h3>
-        <p>٨٧٩ سؤال من تقييم المريض بإجاباتها: تصفح بالشابتر، بحث في البنك، ووضع «اختبر نفسك» — وباقي المواد جاية.</p>
+        <p>١٩٠٩ سؤال في ٣ مواد (تقييم المريض، أجهزة طبية، تقنيات طوارئ) بإجاباتها: تصفح بالشابتر، بحث في البنك، ووضع «اختبر نفسك» — وعناية مركزة وتوثيق جايين.</p>
         <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
       </a>
       <a class="card feature-card" href="#past">
@@ -2297,10 +2317,10 @@ window.QUIZ = {
 </script>
 
 <!-- بنك الأسئلة: بيتحمّل أول ما تتفتح الصفحة -->
-<script src="qbank.js?v=20261225-1" defer></script>
+<script src="qbank.js?v=20261225-3" defer></script>
 
 <!-- Firebase Auth + Realtime Database: الحسابات والنتايج -->
-<script type="module" src="app.js?v=20261225-1"></script>
+<script type="module" src="app.js?v=20261225-3"></script>
 <script>
 /* لو الموديول ما حملش (نت مقطوع مثلًا) نقول للمستخدم بدل ما يقف يتفرج */
 window.setTimeout(function () {
