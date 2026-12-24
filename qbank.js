@@ -5,13 +5,21 @@
 (function () {
   "use strict";
 
-  var V = "20261225-1";
-  var DATA_FILES = ["bank-patient-assessment.js?v=" + V];
+  var V = "20261225-2";
+  var SUBJECTS = [
+    { id: "pa", ar: "تقييم المريض", en: "Patient Assessment", file: "bank-patient-assessment.js", ready: true },
+    { id: "tech", ar: "أجهزة طبية", en: "Technology of Emergency Devices", file: "bank-tech-devices.js", ready: true },
+    { id: "cc", ar: "تقنيات طوارئ", en: "Critical Care and Emergency Techniques", file: "bank-critical-care.js", ready: true },
+    { id: "ic", ar: "عناية مركزة", en: "Principles of Intensive Care", ready: false },
+    { id: "doc", ar: "توثيق", en: "Documentation and Emergency Report Writing", ready: false }
+  ];
+  var DATA_FILES = SUBJECTS.filter(function (x) { return x.ready; }).map(function (x) { return x.file + "?v=" + V; });
   var filesLoaded = false;
   var root = null;
 
   var state = {
     bank: null,
+    sid: "pa",
     chapter: "all",
     q: "",
     shown: 20,
@@ -70,7 +78,10 @@
         root.innerHTML = '<div class="card"><p>مفيش بنك أسئلة متحمّل.</p></div>';
         return;
       }
-      state.bank = banks[0];
+      var want = (new URLSearchParams(location.search).get("b") || "").trim();
+      var pick = banks.filter(function (b) { return b.id === want; })[0] || banks[0];
+      state.bank = pick;
+      state.sid = pick.id;
       render();
     });
   }
@@ -110,7 +121,16 @@
       ? '<div class="quiz-actions"><button class="btn btn-outline" data-more="1">شوف ' + ar(Math.min(20, list.length - state.shown)) + " كمان</button></div>"
       : "";
 
+    var picker = '<div class="qbank-chips qbank-subjects">' + SUBJECTS.map(function (x) {
+      if (!x.ready) {
+        return '<span class="chip chip-muted" title="لسه">' + esc(x.ar) + " · قريبًا</span>";
+      }
+      var on = x.id === state.sid;
+      return '<a class="chip' + (on ? " chip-ok" : "") + '" href="?b=' + x.id + '#qbank">' + esc(x.ar) + "</a>";
+    }).join("") + "</div>";
+
     root.innerHTML =
+      picker +
       '<div class="card qbank-head">' +
         "<div>" +
           '<span class="eyebrow">بنك الأسئلة</span>' +
@@ -299,9 +319,12 @@
 
   document.addEventListener("click", function (e) {
     if (!root || !root.contains(e.target)) return;
-    var el = e.target.closest("[data-ch],[data-more],[data-test],[data-n],[data-reveal],[data-pick],[data-act]");
+    var el = e.target.closest("a,[data-ch],[data-more],[data-test],[data-n],[data-reveal],[data-pick],[data-act]");
     if (!el) return;
 
+    if (el.tagName === "A" && el.closest(".qbank-subjects")) {
+      return; // اللينك نفسه بيغيّر ?b= ويعيد التحميل
+    }
     if (el.hasAttribute("data-ch")) {
       var ch = el.getAttribute("data-ch");
       state.chapter = ch === "all" ? "all" : Number(ch);
