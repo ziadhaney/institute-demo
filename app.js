@@ -133,6 +133,9 @@ function openGate(m) {
     submitEl.textContent = setup ? "إنشاء حساب المدير" : "دخول";
   }
 
+  if (passEl && !busy) passEl.value = "";
+  if (pass2El && !busy) pass2El.value = "";
+
   if (noteEl) {
     noteEl.textContent = busy
       ? "لحظة…"
@@ -326,6 +329,13 @@ function paintChrome() {
     }
   }
   if (adminLink) adminLink.hidden = !(current && current.isAdmin);
+
+  if (!current) {
+    var ar_ = document.getElementById("admin-root");
+    var ac_ = document.getElementById("account-root");
+    if (ar_) ar_.innerHTML = "";
+    if (ac_) ac_.innerHTML = "";
+  }
 }
 
 function guard() {
@@ -589,7 +599,7 @@ async function renderAdmin() {
 
         return '<article class="card acc-card">' +
           '<div class="acc-head">' +
-            "<div><b>" + esc(r.name) + "</b>" +
+            "<div><b>" + esc(r.name) + "</b> " +
               '<span class="chip chip-muted">' + (r.count ? ar(r.count) + " محاولة" : "لسه ما بدأش") + "</span>" +
             "</div>" +
             '<div class="acc-meta">آخر دخول: ' + fmt(r.lastLogin) + " · اتضاف: " + fmt(r.createdAt) + "</div>" +
