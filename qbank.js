@@ -5,13 +5,13 @@
 (function () {
   "use strict";
 
-  var V = "20261225-2";
+  var V = "20261225-4";
   var SUBJECTS = [
     { id: "pa", ar: "تقييم المريض", en: "Patient Assessment", file: "bank-patient-assessment.js", ready: true },
     { id: "tech", ar: "أجهزة طبية", en: "Technology of Emergency Devices", file: "bank-tech-devices.js", ready: true },
     { id: "cc", ar: "تقنيات طوارئ", en: "Critical Care and Emergency Techniques", file: "bank-critical-care.js", ready: true },
-    { id: "ic", ar: "عناية مركزة", en: "Principles of Intensive Care", ready: false },
-    { id: "doc", ar: "توثيق", en: "Documentation and Emergency Report Writing", ready: false }
+    { id: "ic", ar: "عناية مركزة", en: "Principles of Intensive Care", file: "bank-ic.js", ready: true },
+    { id: "doc", ar: "توثيق", en: "Documentation and Emergency Report Writing", file: "bank-doc.js", ready: true }
   ];
   var DATA_FILES = SUBJECTS.filter(function (x) { return x.ready; }).map(function (x) { return x.file + "?v=" + V; });
   var filesLoaded = false;
