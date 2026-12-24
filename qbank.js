@@ -5,7 +5,8 @@
 (function () {
   "use strict";
 
-  var DATA_FILES = ["bank-patient-assessment.js"];
+  var V = "20261225-1";
+  var DATA_FILES = ["bank-patient-assessment.js?v=" + V];
   var filesLoaded = false;
   var root = null;
 
