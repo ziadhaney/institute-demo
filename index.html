@@ -606,6 +606,31 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
   .account-chip .btn-sm{padding:.36rem .6rem;font-size:.76rem}
 }
 
+/* ========== بنك الأسئلة ========== */
+
+.qbank-head{display:flex;flex-direction:column;gap:.4rem}
+.qbank-head h2{margin-top:.1rem}
+.qbank-stats{display:flex;gap:1.3rem;flex-wrap:wrap;margin-top:.5rem}
+.qbank-stats div{display:flex;flex-direction:column}
+.qbank-stats b{font-size:1.05rem;color:var(--brand)}
+.qbank-stats span{font-size:.72rem;color:var(--muted)}
+.qbank-tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem;align-items:flex-end}
+.qbank-chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
+.qbank-chips .chip{font-size:.76rem}
+.qbank-list{display:grid;gap:.7rem}
+.qb-card{padding:.9rem}
+.qb-top{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.35rem}
+.qb-ch{font-size:.72rem;color:var(--muted)}
+.qb-q{font-weight:700;font-size:.95rem;line-height:1.6}
+.qb-opts{margin:.45rem 0 0;padding:0;list-style:none;display:grid;gap:.25rem}
+.qb-opts li{display:flex;gap:.5rem;font-size:.88rem;color:#24413f}
+.qb-key{flex:none;width:1.35rem;height:1.35rem;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.qb-tf{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.qb-answer{margin-top:.55rem;padding-top:.5rem;border-top:1px dashed var(--line)}
+.qb-ans-line{font-size:.9rem;color:var(--ok)}
+.qb-ev{margin-top:.35rem;font-size:.8rem;color:var(--muted);line-height:1.65}
+.qb-card .btn{margin-top:.55rem}
+
 /* ========== فلاش كاردز ========== */
 
 .btn-sm{padding:.42rem .75rem;font-size:.82rem}
@@ -734,6 +759,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
       <a href="#home" data-page-link="home" aria-current="page">الرئيسية</a>
       <a href="#subjects" data-page-link="subjects">المواد</a>
       <a href="#bank" data-page-link="bank">امتحانات</a>
+      <a href="#qbank" data-page-link="qbank">بنك الأسئلة</a>
       <a href="#past" data-page-link="past">امتحانات سابقة</a>
       <a href="#summaries" data-page-link="summaries">ملخصات</a>
       <a href="#tools" data-page-link="tools">أدوات</a>
@@ -1525,6 +1551,20 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
 </div>
 </main>
 
+<div class="page" data-page="qbank" hidden>
+  <section class="wrap page-head">
+    <span class="eyebrow">بنك الأسئلة</span>
+    <h1>بنك الأسئلة الكامل</h1>
+    <p>كل أسئلة المادة من بنك أسئلتها، مقسّمة بالشابتر، بإجاباتها — ووضع «اختبر نفسك».</p>
+  </section>
+
+  <section class="section wrap">
+    <div id="qbank-root">
+      <div class="card"><p class="dim">بيتحمّل بنك الأسئلة…</p></div>
+    </div>
+  </section>
+</div>
+
 <div class="page" data-page="account" hidden>
   <section class="wrap page-head">
     <span class="eyebrow">حسابي</span>
@@ -2251,6 +2291,9 @@ window.QUIZ = {
 })();
 
 </script>
+
+<!-- بنك الأسئلة: بيتحمّل أول ما تتفتح الصفحة -->
+<script src="qbank.js" defer></script>
 
 <!-- Firebase Auth + Realtime Database: الحسابات والنتايج -->
 <script type="module" src="app.js"></script>
