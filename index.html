@@ -377,6 +377,11 @@ svg{display:block}
   font-size:.92rem;color:#31474B;padding-block:.32rem;
 }
 .check-list svg{flex:none;margin-top:.35rem;color:var(--brand-2)}
+.dot-list li{
+  display:flex;gap:.55rem;align-items:flex-start;
+  font-size:.92rem;color:#31474B;padding-block:.32rem;
+}
+.dot-list li::before{content:"•";color:var(--brand-2);font-weight:900;flex:none;line-height:1.6}
 
 /* ---------- Footer ---------- */
 
@@ -797,7 +802,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
       </div>
       <div class="hero-stats">
         <div><b>٦</b><small>مواد دراسية</small></div>
-        <div><b>١٠</b><small>أسئلة في الكويز</small></div>
+        <div><b>٨٧٩</b><small>سؤال في البنك</small></div>
         <div><b>حسابك</b><small>نتايجك محفوظة</small></div>
       </div>
     </div>
@@ -811,12 +816,12 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
     </div>
 
     <div class="grid grid-3">
-      <a class="card feature-card" href="#bank">
+      <a class="card feature-card" href="#qbank">
         <span class="feature-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         </span>
-        <h3>بنك أسئلة شغال</h3>
-        <p>امتحانات تدريبية: ١٠ أسئلة اختيار من متعدد من تقييم المريض، بدرجة ومراجعة في الآخر.</p>
+        <h3>بنك الأسئلة الكامل</h3>
+        <p>٨٧٩ سؤال من تقييم المريض بإجاباتها: تصفح بالشابتر، بحث في البنك، ووضع «اختبر نفسك» — وباقي المواد جاية.</p>
         <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
       </a>
       <a class="card feature-card" href="#past">
@@ -1071,80 +1076,109 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
 <div class="page" data-page="about" hidden>
 <section class="wrap page-head">
     <span class="eyebrow">عن المعهد</span>
-    <h1>قسم الطوارئ والرعاية الحرجة</h1>
-    <p>برنامج فني الطوارئ والرعاية الحرجة، السنة الثانية — الترم الأول.</p>
+    <h1>المعهد الفني الصحي بالقاهرة (إمبابة)</h1>
+    <p>تابع لوزارة الصحة والسكان — قطاع التدريب والبحوث. الصفحة دي بيانات المعهد من دليل الطالب الرسمي ٢٠٢٣ / ٢٠٢٤.</p>
   </section>
 
   <section class="section wrap">
     <div class="about-grid">
 
       <div class="card about-card">
-        <h2>إيه ده؟</h2>
-        <p>
-          الموقع ده بوابة للقسم: بيجمع المواد الدراسية في مكان واحد، وبيوفّر بنك أسئلة تفاعلي
-          يساعد الطالب يراجع قبل الامتحان بدل ما يفتح عشر ملفات.
-        </p>
-        <p>
-          اللي بتشوفه دلوقتي نسخة تجريبية صغيرة: أربع صفحات، مادة واحدة فيها كويز شغال،
-          وتصميم واحد بيتكرر في كل الصفحات. الهدف منها إننا نتفق على الشكل والفكرة الأول.
-        </p>
-        <p>
-          الموقع كله ملفات ثابتة (HTML و CSS و JavaScript) — بيفتح من الموبايل أو الكمبيوتر
-          من غير ما يحتاج نت، ومش محتاج أي اشتراك.
-        </p>
-      </div>
-
-      <div class="card about-card">
-        <h2>الخطوة الجاية</h2>
-        <ul class="check-list">
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            بنوك أسئلة لكل المواد الستة
-          </li>
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            امتحانات سابقة وملخصات مرفوعة وتتفتح من الموقع
-          </li>
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            شات ذكاء اصطناعي حقيقي يجاوب من مواد القسم
-          </li>
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            اختيار عدد الأسئلة والفصل قبل ما تبدأ
-          </li>
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            نتيجة بتتحفظ ومتابعة للتقدم
-          </li>
-        </ul>
-      </div>
-
-      <div class="card about-card">
         <h2>بيانات المعهد</h2>
         <ul class="info-list">
-          <li><span>الاسم الرسمي</span><b>يُستكمل</b></li>
-          <li><span>القسم</span><b>الطوارئ والرعاية الحرجة</b></li>
+          <li><span>الاسم الرسمي</span><b>المعهد الفني الصحي بالقاهرة (إمبابة)</b></li>
+          <li><span>الجهة التابعة</span><b>الإدارة العامة للتعليم الفني الصحي — قطاع التدريب والبحوث — وزارة الصحة والسكان</b></li>
+          <li><span>سنة الإنشاء</span><b>١٩٢٩</b></li>
+          <li><span>العنوان</span><b>١ شارع طلعت حرب — إمبابة — كورنيش النيل</b></li>
+          <li><span>مدة الدراسة</span><b>عامان دراسيان + ٦ شهور تدريب إجباري</b></li>
+          <li><span>الشعبة</span><b>الطوارئ والرعاية الحرجة</b></li>
           <li><span>السنة الدراسية</span><b>الثانية · الترم الأول</b></li>
-          <li><span>مدة البرنامج</span><b>يُستكمل</b></li>
-          <li><span>العنوان</span><b>يُستكمل</b></li>
           <li><span>التواصل</span><b>يُستكمل</b></li>
         </ul>
         <p style="font-size:.82rem;color:#5C7276;margin-top:.7rem">
-          الخانات المكتوب فيها «يُستكمل» مستنية البيانات الرسمية من المعهد عشان ما نكتبش حاجة مش مؤكدة.
+          البيانات من دليل الطالب بالمعهد الفني الصحي بالقاهرة (إمبابة) ٢٠٢٣ / ٢٠٢٤.
+          الخانة المكتوب فيها «يُستكمل» مش موجودة في الدليل، ومستنية البيانات الرسمية.
         </p>
-        <div class="chips" style="margin-top:.7rem">
-          <span class="chip chip-accent">نسخة تجريبية</span>
-          <span class="chip chip-muted">الترم الأول ٢٠٢٦ / ٢٠٢٧</span>
-        </div>
+      </div>
+
+      <div class="card about-card">
+        <h2>نبذة</h2>
+        <p>المعاهد الفنية الصحية تتبع الإدارة العامة للتعليم الفني الصحي بقطاع التدريب والبحوث بوزارة الصحة، ويبلغ عددها ١٣ معهدًا فنيًا صحيًا على مستوى الجمهورية.</p>
+        <p>والمعهد الفني الصحي بالقاهرة أنشئ سنة ١٩٢٩، وبدأ بتخريج شعبة «فني المعاونين الصحيين» فقط حتى سنة ١٩٥٠، وبعدها اتتابع إنشاء أقسام جديدة لحد ما وصل عدد الشعب الدراسية ١٥ شعبة.</p>
+        <p>وفي كلمة عميد المعهد في الدليل: «صرح التعليم الفني الصحي الأول في مصر والشرق الأوسط».</p>
+      </div>
+
+      <div class="card about-card">
+        <h2>تاريخ المعهد</h2>
+        <ul class="dot-list">
+          <li>أنشئ المعهد سنة ١٩٢٩ في مدينة القاهرة (١ شارع فهمي أمام وزارة الداخلية)، ثم نُقل للمبنى الجديد (١ شارع طلعت حرب — إمبابة — كورنيش النيل) سنة ١٩٦٣ وحتى الآن.</li>
+          <li>مدة الدراسة كانت ٩ شهور من ١٩٢٩ لـ ١٩٤٥، وبقت سنة كاملة من ١٩٤٥ لـ ١٩٤٦.</li>
+          <li>ومن سنة ١٩٤٦ بقت الدراسة عامين للحصول على دبلوم المعاهد الفنية الصحية.</li>
+          <li>من سنة ١٩٥٠ تتابع إنشاء أقسام جديدة، ووصل عدد الشعب الدراسية ١٥ شعبة؛ وفي العام الدراسي ٢٠١٧ / ٢٠١٨ اتجمّد بعض الشعب واستمرت الدراسة بالشعب الأخرى.</li>
+          <li>من سنة ٢٠١٥ فيه تطوير اختياري باستكمال عامين إضافيين بعد فترة التكليف للحصول على بكالوريوس تقني في: المعامل والمختبرات — الأشعة والتصوير الطبي — التسجيل الطبي والإحصاء — المراقبين الصحيين — صناعة الأسنان.</li>
+        </ul>
+      </div>
+
+      <div class="card about-card">
+        <h2>الشعب الدراسية</h2>
+        <ul class="dot-list">
+          <li>شعبة المختبرات الطبية</li>
+          <li>شعبة الأشعة والتصوير الطبي</li>
+          <li>شعبة التسجيل الطبي والإحصاء</li>
+          <li>شعبة المعاونين الصحيين</li>
+          <li>شعبة الطوارئ والرعاية الحرجة</li>
+          <li>شعبة صيانة الأجهزة الطبية</li>
+          <li>شعبة صناعة الأسنان</li>
+          <li>شعبة التمريض العام (تقبل من مدارس التمريض الحكومية + بعض طلاب الثانوية العامة علمي علوم)</li>
+        </ul>
+        <p style="font-size:.82rem;color:#5C7276;margin-top:.7rem">العمل بالمعاهد الفنية الصحية منظم باللائحة رقم ٧٠٤ الصادرة سنة ٢٠١٧ والمعتمدة من وزير التعليم العالي ووزير الصحة والسكان.</p>
+      </div>
+
+      <div class="card about-card">
+        <h2>إدارة المعهد</h2>
+        <ul class="info-list">
+          <li><span>عميد المعهد</span><b>د. أحمد فتحي أبو زيد</b></li>
+          <li><span>الصفة</span><b>استشاري الجودة وإدارة المستشفيات</b></li>
+          <li><span>وحدة الجودة</span><b>أ. نجيب ناجي نجيب — مسئول وحدة الجودة</b></li>
+        </ul>
+        <p style="font-size:.82rem;color:#5C7276;margin-top:.7rem">الدليل من إعداد وحدة إعداد الجودة بالمعهد.</p>
+      </div>
+
+      <div class="card about-card">
+        <h2>حقوق الطلاب</h2>
+        <ul class="dot-list">
+          <li>بيئة دراسية مناسبة للاستيعاب والدراسة بيسر وسهولة.</li>
+          <li>الحصول على المادة العلمية المرتبطة بالمقررات الدراسية اللي بتتدرس، وفق اللوائح.</li>
+          <li>الاطلاع على الخطط الدراسية والجداول قبل بدء الدراسة.</li>
+          <li>الاستفسار والمناقشة العلمية اللائقة مع أعضاء هيئة التدريس، من غير رقابة أو عقوبة.</li>
+          <li>معرفة الإجابة النموذجية وتوزيع الدرجات قبل الاختبار النهائي للمقرر.</li>
+          <li>التظلم من نتيجة مادة للجنة الشكاوى الطلابية وفق اللوائح.</li>
+          <li>معرفة نتائج الاختبارات اللي أداها بعد تصحيحها واعتمادها.</li>
+          <li>الرعاية الاجتماعية والمشاركة في الأنشطة داخل المعهد وفق اللوائح.</li>
+        </ul>
+      </div>
+
+      <div class="card about-card">
+        <h2>نظام الدراسة</h2>
+        <ul class="dot-list">
+          <li>السنة الدراسية فصلين دراسيين (ترمين) مدة كل واحد ١٥ أسبوع، وكل ترم فيه امتحانات فصلية ونهائية، وبين الترمين عطلة نصف العام.</li>
+          <li>الدراسة باللغة الإنجليزية وفق متطلبات كل مقرر دراسي.</li>
+          <li>الطالب بيدرس المقررات الأساسية في العام الأول، والمقررات التخصصية في العام الثاني.</li>
+          <li>مرحلة الدبلوم الفني الصحي: عامين دراسيين + ٦ شهور تدريب إجباري، وبعدها التكليف بالعمل داخل مستشفيات وزارة الصحة أو المستشفيات الجامعية.</li>
+          <li>مرحلة الدبلوم الفني التخصصي: عامين دراسيين إضافيين بعد فترة التكليف.</li>
+        </ul>
+      </div>
+
+      <div class="card about-card">
+        <h2>عن الموقع</h2>
+        <p>الموقع ده بوابة القسم: بيجمع المواد وبنك الأسئلة في مكان واحد، ونتايجك بتتحفظ في حسابك وتفتحها من أي جهاز.</p>
+        <p>اللي لسه: بنوك أسئلة لباقي المواد، امتحانات سابقة وملخصات تتفتح من هنا، وشات يجاوب من المنهج.</p>
       </div>
 
       <div class="card about-card">
         <h2>ملاحظة</h2>
-        <p style="font-size:.9rem">
-          المحتوى التعليمي هنا للتدريب والمراجعة، ومش بديل عن محاضرات القسم أو كتب المعهد.
-          لو لقيت سؤال إجابته مش واضحة، راجعها مع الدكتور.
-        </p>
+        <p style="font-size:.9rem">المحتوى التعليمي هنا للتدريب والمراجعة، ومش بديل عن محاضرات القسم أو كتب المعهد. لو لقيت سؤال إجابته مش واضحة، راجعها مع الدكتور.</p>
+        <p style="font-size:.8rem;color:#5C7276;margin-top:.6rem">المصدر: دليل الطالب بالمعهد الفني الصحي بالقاهرة (إمبابة) ٢٠٢٣ / ٢٠٢٤ — إعداد وحدة إعداد الجودة بالمعهد.</p>
       </div>
 
     </div>
@@ -2293,10 +2327,10 @@ window.QUIZ = {
 </script>
 
 <!-- بنك الأسئلة: بيتحمّل أول ما تتفتح الصفحة -->
-<script src="qbank.js" defer></script>
+<script src="qbank.js?v=20261225-1" defer></script>
 
 <!-- Firebase Auth + Realtime Database: الحسابات والنتايج -->
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261225-1"></script>
 <script>
 /* لو الموديول ما حملش (نت مقطوع مثلًا) نقول للمستخدم بدل ما يقف يتفرج */
 window.setTimeout(function () {
