@@ -763,7 +763,6 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
     <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
       <a href="#home" data-page-link="home" aria-current="page">الرئيسية</a>
       <a href="#subjects" data-page-link="subjects">المواد</a>
-      <a href="#bank" data-page-link="bank">امتحانات</a>
       <a href="#qbank" data-page-link="qbank">بنك الأسئلة</a>
       <a href="#past" data-page-link="past">امتحانات سابقة</a>
       <a href="#summaries" data-page-link="summaries">ملخصات</a>
@@ -789,12 +788,12 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
         <span class="badge"><span class="dot"></span> السنة الثانية · الترم الأول</span>
         <h1>قسم <em>الطوارئ والرعاية الحرجة</em></h1>
         <p class="lead">
-          المواد الستة، امتحانات تدريبية، امتحانات سابقة، ملخصات، وشات تسأل فيه عن المنهج —
+          المواد الستة، بنك أسئلة كامل، امتحانات سابقة، ملخصات، وشات تسأل فيه عن المنهج —
           كله في مكان واحد، ونتايجك محفوظة في حسابك وتفتحها من أي جهاز.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="#bank">
-            ابدأ الكويز
+          <a class="btn btn-light" href="#qbank">
+            ابدأ من بنك الأسئلة
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
           </a>
           <a class="btn btn-ghost" href="#subjects">اتفرج على المواد</a>
@@ -812,7 +811,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
     <div class="section-head">
       <span class="eyebrow">الموقع</span>
       <h2>إيه اللي في الموقع؟</h2>
-      <p>خمس خانات بتغطي اللي بتحتاجه: امتحانات تدريبية، امتحانات سابقة، ملخصات، بيانات المعهد، وشات — وكمان أدوات مراجعة.</p>
+      <p>خانات بتغطي اللي بتحتاجه: بنك أسئلة كامل، امتحانات سابقة، ملخصات، بيانات المعهد، وشات — وكمان أدوات مراجعة.</p>
     </div>
 
     <div class="grid grid-3">
@@ -927,7 +926,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
         <h2>جرّب بنك الأسئلة</h2>
         <p>١٠ أسئلة من تقييم المريض — دقيقتين وتشوف مستواك.</p>
       </div>
-      <a class="btn btn-light" href="#bank">ابدأ الكويز</a>
+      <a class="btn btn-light" href="#qbank">ابدأ من بنك الأسئلة</a>
     </div>
   </section>
 </div>
@@ -957,7 +956,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
           <span class="chip chip-ok">بنك أسئلة جاهز</span>
           <span class="chip chip-muted">١٠ أسئلة تجريبية</span>
         </div>
-        <a class="btn btn-primary" href="#bank" style="margin-top:.4rem">افتح بنك الأسئلة</a>
+        <a class="btn btn-primary" href="#qbank" style="margin-top:.4rem">افتح بنك الأسئلة</a>
       </article>
 
       <article class="card subject-card">
@@ -1039,36 +1038,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
         <h2>بنك الأسئلة جاهز لتقييم المريض</h2>
         <p>١٠ أسئلة تجريبية بدرجة ومراجعة — تقدر تجربها دلوقتي.</p>
       </div>
-      <a class="btn btn-light" href="#bank">افتح بنك الأسئلة</a>
-    </div>
-  </section>
-</div>
-
-<div class="page" data-page="bank" hidden>
-<section class="wrap page-head">
-    <span class="eyebrow">بنك الأسئلة</span>
-    <h1>تقييم المريض</h1>
-    <p>عشرة أسئلة اختيار من متعدد من بنك أسئلة المادة. اختار إجابة لكل سؤال، وفي الآخر الدرجة والمراجعة.</p>
-  </section>
-
-  <section class="section wrap">
-    <div class="quiz-shell" id="quiz-root">
-      <!-- الكويز بيتبني هنا بالجافاسكريبت -->
-    </div>
-    <noscript>
-      <div class="card" style="margin-top:1rem">
-        <p>الكويز محتاج جافاسكريبت شغال في المتصفح عشان يظهر.</p>
-      </div>
-    </noscript>
-  </section>
-
-  <section class="section wrap">
-    <div class="card">
-      <h2 style="font-size:1.05rem">عن الأسئلة دي</h2>
-      <p style="color:#5C7276;font-size:.9rem;margin-top:.4rem">
-        الأسئلة والإجابات مأخوذة من بنك أسئلة مادة تقييم المريض ومفتاح الإجابات المرافق له،
-        ودي عيّنة صغيرة (١٠ من ٤٣٥ سؤال) عشان تجرب شكل الكويز.
-      </p>
+      <a class="btn btn-light" href="#qbank">افتح بنك الأسئلة</a>
     </div>
   </section>
 </div>
@@ -1270,9 +1240,9 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
     <div class="cta">
       <div>
         <h2>عايز تتدرب بدل ما تقرا؟</h2>
-        <p>بنك الأسئلة فيه كويز شغال على تقييم المريض — ١٠ أسئلة ونتيجة في الآخر.</p>
+        <p>بنك الأسئلة فيه بنك تقييم المريض الكامل — ٨٧٩ سؤال بالتصفح والبحث ووضع «اختبر نفسك».</p>
       </div>
-      <a class="btn btn-light" href="#bank">افتح الامتحانات</a>
+      <a class="btn btn-light" href="#qbank">افتح بنك الأسئلة</a>
     </div>
   </section>
 </div>
@@ -1473,10 +1443,10 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
   <section class="section wrap">
     <div class="cta">
       <div>
-        <h2>لسه ما جربتش الكويز؟</h2>
+        <h2>لسه ما جربتش «اختبر نفسك»؟</h2>
         <p>١٠ أسئلة من تقييم المريض — أول ما تخلص، نتيجتك بتظهر هنا في «تقدمي».</p>
       </div>
-      <a class="btn btn-light" href="#bank">افتح الامتحانات</a>
+      <a class="btn btn-light" href="#qbank">افتح بنك الأسئلة</a>
     </div>
   </section>
 </div>
@@ -1525,7 +1495,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
 <section class="wrap page-head">
     <span class="eyebrow">أدوات · تقدمي</span>
     <h1>تقدمي في الكويزات</h1>
-    <p>كل مرة تخلص كويز، النتيجة بتتحفظ هنا من حسابك — عشان تشوف إذا كنت بتتحسن.</p>
+    <p>كل مرة تخلص كويز أو «اختبر نفسك»، النتيجة بتتحفظ هنا من حسابك — عشان تشوف إذا كنت بتتحسن.</p>
   </section>
 
   <section class="section wrap">
@@ -1550,11 +1520,11 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
     <div class="faq">
       <details class="faq-item">
         <summary>الموقع ده إيه؟</summary>
-        <div class="faq-body"><p>نسخة تجريبية لبوابة قسم الطوارئ والرعاية الحرجة: المواد الستة، امتحانات تدريبية، امتحانات سابقة، ملخصات، أدوات مراجعة، وشات. الهدف إننا نتفق على الشكل والمحتوى قبل النسخة النهائية.</p></div>
+        <div class="faq-body"><p>بوابة قسم الطوارئ والرعاية الحرجة: المواد الستة، بنك أسئلة كامل بوضع «اختبر نفسك»، امتحانات سابقة، ملخصات، أدوات مراجعة، وشات — ونتايجك محفوظة في حسابك.</p></div>
       </details>
       <details class="faq-item">
-        <summary>أسئلة الكويز من فين؟</summary>
-        <div class="faq-body"><p>من بنك أسئلة مادة تقييم المريض ومفتاح الإجابات المرافق له. الكويز التجريبي فيه ١٠ أسئلة من أصل ٤٣٥.</p></div>
+        <summary>أسئلة البنك من فين؟</summary>
+        <div class="faq-body"><p>من بنك أسئلة مادة تقييم المريض ومفتاح الإجابات المرافق له: ٨٧٩ سؤال في ١٣ شابتر، وكل سؤال وراه إجابته ونص الكتاب اللي بيأكدها.</p></div>
       </details>
       <details class="faq-item">
         <summary>الموقع محتاج نت؟</summary>
@@ -1578,7 +1548,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
       </details>
       <details class="faq-item">
         <summary>أقدر أضيف مادة أو أسئلة؟</summary>
-        <div class="faq-body"><p>أيوه — ابعت الملف أو الأسئلة وأنا أضيفها للمادة، وأعملها كويز لو تحب.</p></div>
+        <div class="faq-body"><p>أيوه — ابعت الملف أو الأسئلة وأنا أضيفها للمادة، وأعملها بنك أسئلة لو تحب.</p></div>
       </details>
     </div>
   </section>
@@ -1872,7 +1842,7 @@ window.QUIZ = {
   if (chatForm && chatLog && chatInput) {
     function answerFor(text) {
       if (/امتحان|امتحانات|كويز|quiz/i.test(text)) {
-        return "في صفحة «امتحانات» كويز شغال على تقييم المريض، وفي صفحة «امتحانات سابقة» النماذج القديمة لكل مادة. (رد تجريبي)";
+        return "في خانة «بنك الأسئلة» بنك تقييم المريض الكامل (٨٧٩ سؤال) بوضع «اختبر نفسك»، وفي صفحة «امتحانات سابقة» النماذج القديمة لكل مادة. (رد تجريبي)";
       }
       if (/ملخص|ملخصات|خرايط|مذاكرة/i.test(text)) {
         return "الملخصات هتتجمّع مادة مادة على صفحة «ملخصات» — ملخصات المعهد والدكاترة والخريطة الذهنية. (رد تجريبي)";
@@ -2053,7 +2023,7 @@ window.QUIZ = {
         '<div class="card empty-state">' +
           '<h2>لسه مفيش محاولات</h2>' +
           '<p>أول ما تخلص كويز، النتيجة هتظهر هنا مع تاريخ المحاولة.</p>' +
-          '<a class="btn btn-primary" href="' + link("bank") + '">ابدأ كويز</a>' +
+          '<a class="btn btn-primary" href="' + link("qbank") + '">ابدأ كويز</a>' +
         "</div>";
     } else {
       var pcts = hist.map(function (h) { return h.total ? h.score / h.total : 0; });
@@ -2087,7 +2057,7 @@ window.QUIZ = {
           "</div>" +
           "<h3>آخر المحاولات</h3>" +
           '<ul class="attempt-list">' + rows + "</ul>" +
-          '<div class="quiz-actions"><a class="btn btn-primary" href="' + link("bank") + '">أعد الكويز</a></div>' +
+          '<div class="quiz-actions"><a class="btn btn-primary" href="' + link("qbank") + '">أعد الكويز</a></div>' +
         "</div>";
     }
   }
@@ -2133,7 +2103,7 @@ window.QUIZ = {
           '<span class="chip chip-muted">النجاح من ' + ar(data.passMark) + " من " + ar(total) + "</span>" +
           '<span class="chip chip-muted">من غير وقت</span>' +
         "</div>" +
-        '<button class="btn btn-primary" type="button" data-act="start">ابدأ الكويز</button>' +
+        '<button class="btn btn-primary" type="button" data-act="start">ابدأ من بنك الأسئلة</button>' +
       "</div>";
   }
 
