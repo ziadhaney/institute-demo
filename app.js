@@ -697,3 +697,132 @@ window.INST = {
 window.dispatchEvent(new Event("inst-ready"));
 
 boot();
+
+/* =========================================================
+   طبقة التحديث والمكتبة — بتشتغل من غير ما index.html يتغير
+   ========================================================= */
+(function () {
+  "use strict";
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  /* ١) خدمة التحديث: تسجيل السويسر + شارة النسخة + زرار تحديث */
+  function bootUpdate() {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+    }
+
+    var footer = document.querySelector(".site-footer .footer-inner") || document.querySelector(".site-footer");
+    if (!footer) return;
+
+    var box = el("div", "footer-build");
+    var badge = el("span", "build-badge", "v…");
+    badge.id = "build-badge";
+    var btn = el("button", "build-refresh", "تحديث");
+    btn.type = "button";
+    btn.id = "hard-refresh";
+    box.appendChild(badge);
+    box.appendChild(btn);
+    footer.appendChild(box);
+
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.build) badge.textContent = "v" + d.build; })
+      .catch(function () {});
+
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      btn.textContent = "بيحدّث…";
+      var jobs = [];
+      if (window.caches) {
+        jobs.push(caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }));
+      }
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+          return Promise.all(rs.map(function (r) { return r.unregister(); }));
+        }));
+      }
+      Promise.all(jobs).then(function () { location.reload(); }, function () { location.reload(); });
+    });
+  }
+
+  /* ٢) المكتبة: امتحانات سابقة + ملخصات، من library.js */
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function size(mb) {
+    if (!mb) return "";
+    return mb < 1 ? Math.round(mb * 1024) + " ك.ب" : Math.round(mb * 10) / 10 + " م.ب";
+  }
+  function card(s) {
+    var links = s.files.map(function (f) {
+      return '<li><a href="https://drive.google.com/file/d/' + f.id + '/view" target="_blank" rel="noopener">' +
+        '<span class="lib-name">' + esc(f.n.replace(/\.pdf$/i, "")) + "</span>" +
+        '<span class="lib-meta">PDF · ' + size(f.mb) + "</span></a></li>";
+    }).join("");
+    return '<article class="card lib-card">' +
+      '<div class="past-top"><div><h3>' + esc(s.ar) + '</h3><span class="en">' + esc(s.en) + "</span></div>" +
+      '<span class="chip chip-ok">' + s.files.length + " ملف</span></div>" +
+      '<ul class="lib-list">' + links + "</ul>" +
+      '<a class="lib-folder" href="https://drive.google.com/drive/folders/' + s.folder + '" target="_blank" rel="noopener">افتح مجلد المادة على درايف</a>' +
+      "</article>";
+  }
+  function fill(pageName, items) {
+    var page = document.querySelector('.page[data-page="' + pageName + '"]');
+    if (!page || !items || !items.length) return;
+    var grid = page.querySelector(".grid.grid-3");
+    if (grid) grid.style.display = "none"; /* الكروت القديمة «قريبًا» تتشال من العرض */
+    var host = el("section", "section wrap");
+    var inner = el("div", "grid grid-3");
+    inner.innerHTML = items.map(card).join("");
+    host.appendChild(inner);
+    var head = page.querySelector(".page-head");
+    if (head && head.nextSibling) page.insertBefore(host, head.nextSibling);
+    else page.appendChild(host);
+  }
+  function bootLibrary() {
+    var sc = document.createElement("script");
+    sc.src = "library.js?v=" + Date.now();
+    sc.onload = function () {
+      var lib = window.INST_LIBRARY || {};
+      fill("past", lib.exams);
+      fill("summaries", lib.summaries);
+    };
+    sc.onerror = function () {};
+    document.head.appendChild(sc);
+  }
+
+
+  /* ٣) ستايل المكتبة وشارة النسخة */
+  var CSS = ".footer-build{display:flex;align-items:center;gap:.5rem;margin-inline-start:auto}"
+    + ".build-badge{font:.75rem/1 ui-monospace,monospace;color:#5C7276;background:#EEF4F4;padding:.35rem .5rem;border-radius:8px}"
+    + ".build-refresh{font:.78rem/1 inherit;color:#0F766E;background:#fff;border:1px solid #CFE0E0;padding:.35rem .6rem;border-radius:8px;cursor:pointer}"
+    + ".build-refresh[disabled]{opacity:.6}"
+    + ".lib-card{display:flex;flex-direction:column;gap:.6rem}"
+    + ".lib-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}"
+    + ".lib-list a{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;padding:.5rem .65rem;border-radius:10px;background:#F4F8F8;text-decoration:none;color:#123B3F}"
+    + ".lib-list a:hover{background:#E4EFEF}"
+    + ".lib-name{font-size:.92rem;line-height:1.5}"
+    + ".lib-meta{font-size:.72rem;color:#5C7276;white-space:nowrap}"
+    + ".lib-folder{margin-top:auto;font-size:.82rem;color:#0F766E;text-decoration:none}";
+  function injectCss() {
+    if (document.getElementById("inst-patch-css")) return;
+    var st = document.createElement("style");
+    st.id = "inst-patch-css";
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function start() { injectCss(); bootUpdate(); bootLibrary(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
