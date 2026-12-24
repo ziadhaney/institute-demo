@@ -543,6 +543,69 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
 .gate.shake .gate-card{animation:gate-shake .32s ease}
 @keyframes gate-shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 
+.gate[hidden]{display:none!important}
+.gate-card [hidden]{display:none!important}
+
+/* ========== الحسابات ولوحة الإدارة ========== */
+
+.account-chip{display:flex;align-items:center;gap:.45rem;min-width:0}
+.account-chip[hidden]{display:none!important}
+.account-chip .who{
+  font-weight:800;font-size:.8rem;color:var(--brand);
+  background:var(--brand-soft);border:1px solid #CFE9E5;border-radius:999px;
+  padding:.32rem .7rem;max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.site-nav a[hidden]{display:none!important}
+
+.field{display:flex;flex-direction:column;gap:.3rem;font-size:.8rem;font-weight:800;color:var(--muted)}
+.field input{
+  font:inherit;font-weight:500;font-size:.95rem;padding:.6rem .8rem;border-radius:11px;
+  border:1.5px solid var(--line);background:#FBFDFC;color:var(--ink);
+}
+.field input:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--brand-2)}
+
+.admin-form{display:grid;gap:.7rem;max-width:460px;margin-top:.8rem}
+.admin-msg{font-size:.82rem;font-weight:800}
+.admin-msg.ok{color:var(--ok)}
+.admin-msg.bad{color:var(--bad)}
+.dim{color:var(--muted);font-size:.88rem}
+
+.admin-stats .stat{text-align:center;padding:.9rem}
+.admin-stats .stat b{display:block;font-size:1.15rem}
+.admin-stats .stat span{font-size:.76rem;color:var(--muted)}
+
+.acc-list{display:grid;gap:.75rem;margin-top:.75rem}
+.acc-card{padding:1rem}
+.acc-head{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:baseline}
+.acc-head b{font-size:1rem}
+.acc-head .chip{margin-inline-start:.45rem}
+.acc-meta{font-size:.74rem;color:var(--muted)}
+.acc-stats{display:flex;gap:1.3rem;margin-top:.6rem;flex-wrap:wrap}
+.acc-stats div{display:flex;flex-direction:column}
+.acc-stats b{font-size:1rem}
+.acc-stats span{font-size:.72rem;color:var(--muted)}
+.acc-results{margin-top:.7rem;border-top:1px dashed var(--line);padding-top:.6rem}
+.acc-results summary{cursor:pointer;font-size:.85rem;font-weight:800;color:var(--brand-2)}
+.res-list{display:grid;gap:.35rem;margin-top:.5rem}
+.res-list li{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.82rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.res-date{color:var(--muted);font-size:.75rem;min-width:8.5rem}
+.res-sub{flex:1;min-width:8rem}
+.res-score{font-weight:800;color:var(--brand)}
+.acc-line{display:flex;justify-content:space-between;gap:.6rem;font-size:.9rem;padding-block:.25rem}
+.acc-line span{color:var(--muted)}
+
+.toast{
+  position:fixed;inset-inline:0;bottom:1.2rem;margin-inline:auto;width:max-content;max-width:90%;
+  background:#0B4F52;color:#fff;padding:.6rem 1rem;border-radius:12px;font-size:.85rem;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.5);opacity:0;transition:opacity .2s;pointer-events:none;z-index:300;
+}
+.toast.show{opacity:1}
+
+@media (max-width:560px){
+  .account-chip .who{max-width:5.5rem;font-size:.72rem;padding:.28rem .55rem}
+  .account-chip .btn-sm{padding:.36rem .6rem;font-size:.76rem}
+}
+
 /* ========== فلاش كاردز ========== */
 
 .btn-sm{padding:.42rem .75rem;font-size:.82rem}
@@ -625,6 +688,28 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
 </style>
 </head>
 <body>
+
+<!-- بوابة الدخول: اسم + باسورد (Firebase Authentication) -->
+<div class="gate" id="auth-gate">
+  <form class="gate-card" id="auth-form" novalidate>
+    <span class="gate-mark" id="auth-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+      </svg>
+    </span>
+    <h1>المعهد الفني الصحي</h1>
+    <p id="auth-note">لحظة…</p>
+    <label class="visually-hidden" for="auth-name">الاسم</label>
+    <input id="auth-name" type="text" autocomplete="username" placeholder="الاسم" dir="rtl" hidden>
+    <label class="visually-hidden" for="auth-pass">الباسورد</label>
+    <input id="auth-pass" type="password" autocomplete="current-password" placeholder="الباسورد" dir="ltr" hidden>
+    <input id="auth-pass2" type="password" autocomplete="new-password" placeholder="الباسورد تاني" dir="ltr" hidden>
+    <p class="gate-error" id="auth-error" role="alert" hidden></p>
+    <button class="btn btn-primary" type="submit" id="auth-submit" hidden>دخول</button>
+    <small id="auth-small"></small>
+  </form>
+</div>
+
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
 <header class="site-header">
@@ -654,7 +739,14 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
       <a href="#tools" data-page-link="tools">أدوات</a>
       <a href="#chat" data-page-link="chat">الشات</a>
       <a href="#about" data-page-link="about">عن المعهد</a>
+      <a href="#account" data-page-link="account">حسابي</a>
+      <a href="#admin" data-page-link="admin" id="nav-admin" hidden>الإدارة</a>
     </nav>
+
+    <div class="account-chip" id="account-chip" hidden>
+      <a class="who" id="account-who" href="#account">—</a>
+      <button class="btn btn-outline btn-sm" type="button" id="logout-btn">خروج</button>
+    </div>
   </div>
 </header>
 
@@ -667,7 +759,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
         <h1>قسم <em>الطوارئ والرعاية الحرجة</em></h1>
         <p class="lead">
           المواد الستة، امتحانات تدريبية، امتحانات سابقة، ملخصات، وشات تسأل فيه عن المنهج —
-          كله في مكان واحد، وبيفتح من الموبايل من غير نت.
+          كله في مكان واحد، ونتايجك محفوظة في حسابك وتفتحها من أي جهاز.
         </p>
         <div class="hero-actions">
           <a class="btn btn-light" href="#bank">
@@ -680,7 +772,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
       <div class="hero-stats">
         <div><b>٦</b><small>مواد دراسية</small></div>
         <div><b>١٠</b><small>أسئلة في الكويز</small></div>
-        <div><b>١٠٠٪</b><small>شغال أوفلاين</small></div>
+        <div><b>حسابك</b><small>نتايجك محفوظة</small></div>
       </div>
     </div>
   </section>
@@ -1306,13 +1398,13 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
       <a class="card feature-card" href="#progress">
         <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
         <h3>تقدمي</h3>
-        <p>نتايج الكويزات اللي عملتها، وأحسن نتيجة، ومتوسطك — محفوظة على جهازك.</p>
+        <p>نتايج الكويزات اللي عملتها، وأحسن نتيجة، ومتوسطك — محفوظة في حسابك.</p>
         <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
       </a>
       <a class="card feature-card" href="#faq">
         <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg></span>
         <h3>أسئلة متكررة</h3>
-        <p>إجابات سريعة عن الموقع والامتحانات والباسورد والبيانات.</p>
+        <p>إجابات سريعة عن الموقع والامتحانات والحساب والبيانات.</p>
         <span class="card-more">افتح <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
       </a>
     </div>
@@ -1373,7 +1465,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
 <section class="wrap page-head">
     <span class="eyebrow">أدوات · تقدمي</span>
     <h1>تقدمي في الكويزات</h1>
-    <p>كل مرة تخلص كويز، النتيجة بتتحفظ هنا على جهازك — عشان تشوف إذا كنت بتتحسن.</p>
+    <p>كل مرة تخلص كويز، النتيجة بتتحفظ هنا من حسابك — عشان تشوف إذا كنت بتتحسن.</p>
   </section>
 
   <section class="section wrap">
@@ -1391,7 +1483,7 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
 <section class="wrap page-head">
     <span class="eyebrow">أدوات · أسئلة متكررة</span>
     <h1>أسئلة متكررة</h1>
-    <p>أسرع إجابات عن الموقع والامتحانات والباسورد.</p>
+    <p>أسرع إجابات عن الموقع والامتحانات والحساب.</p>
   </section>
 
   <section class="section wrap">
@@ -1406,23 +1498,23 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
       </details>
       <details class="faq-item">
         <summary>الموقع محتاج نت؟</summary>
-        <div class="faq-body"><p>الملفات نفسها شغالة من غير نت. النسخة اللي بتتفتح من لينك على المتصفح بتحتاج نت عادي أول مرة.</p></div>
+        <div class="faq-body"><p>الموقع بيفتح من لينك في المتصفح، فمحتاج نت. الدخول والنتايج على السيرفر.</p></div>
       </details>
       <details class="faq-item">
         <summary>الشات بيرد بالذكاء الاصطناعي؟</summary>
         <div class="faq-body"><p>لأ، دلوقتي واجهة تجريبية بردود جاهزة عشان تشوف الشكل بس. الربط بذكاء اصطناعي حقيقي هيبقى في النسخة النهائية.</p></div>
       </details>
       <details class="faq-item">
-        <summary>إيه الباسورد ده؟</summary>
-        <div class="faq-body"><p>بوابة بسيطة قبل المحتوى. هي حماية خفيفة — أي حد يعرف الباسورد بيفتح الموقع، والحماية الحقيقية تبقى بحساب ودخول في النسخة النهائية.</p></div>
+        <summary>إزاي أدخل الموقع؟</summary>
+        <div class="faq-body"><p>باسمك والباسورد اللي المدير عمله لك — من غير إيميل ومفيش تأكيد. لو نسيت الباسورد، كلم المدير.</p></div>
       </details>
       <details class="faq-item">
         <summary>نتايجي بتتحفظ فين؟</summary>
-        <div class="faq-body"><p>في المتصفح على جهازك بس. مفيش سيرفر بياخد بياناتك، ولو مسحت بيانات المتصفح النتايج بتتمسح.</p></div>
+        <div class="faq-body"><p>في حسابك على السيرفر. تدخل من أي موبايل أو لاب توب وتلاقي كل نتايجك، ولو مسحت بيانات المتصفح النتايج بتفضل موجودة.</p></div>
       </details>
       <details class="faq-item">
         <summary>مين اللي بيشوف الموقع؟</summary>
-        <div class="faq-body"><p>هيتشيّر لشخص واحد بس، فالتصميم بسيط ومظبوط على مواد السنة الثانية.</p></div>
+        <div class="faq-body"><p>الموقع للحسابات اللي المدير بيعملها بس، والتصميم مظبوط على مواد السنة الثانية.</p></div>
       </details>
       <details class="faq-item">
         <summary>أقدر أضيف مادة أو أسئلة؟</summary>
@@ -1432,6 +1524,30 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
   </section>
 </div>
 </main>
+
+<div class="page" data-page="account" hidden>
+  <section class="wrap page-head">
+    <span class="eyebrow">حسابي</span>
+    <h1>حسابي</h1>
+    <p>بياناتك، وتغيير الباسورد.</p>
+  </section>
+
+  <section class="section wrap">
+    <div id="account-root"></div>
+  </section>
+</div>
+
+<div class="page" data-page="admin" hidden>
+  <section class="wrap page-head">
+    <span class="eyebrow">الإدارة</span>
+    <h1>لوحة الإدارة</h1>
+    <p>الحسابات، مين دخل وآخر دخول، ونتايج كل واحد.</p>
+  </section>
+
+  <section class="section wrap">
+    <div id="admin-root"></div>
+  </section>
+</div>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -1737,65 +1853,14 @@ window.QUIZ = {
     return SINGLE_PAGE ? "#" + page : page + ".html";
   }
 
-  /* ---------- بوابة الباسورد ---------- */
+  /* ---------- الحساب ---------- */
+  // البوابة والدخول بقوا في app.js (Firebase Auth). هنا بس مساعد صغير
+  // يستنى الموديول يحمّل عشان الصفحات اللي بتعتمد عليه ترسم.
 
-  // عشان تغيّر باسورد الموقع: غيّر القيمة اللي تحت بس.
-  var SITE_PASSWORD = "ziad2007";
-  var GATE_KEY = "institute_demo_unlocked";
-
-  (function gate() {
-    var unlocked = false;
-    try { unlocked = window.localStorage.getItem(GATE_KEY) === "1"; } catch (e) {}
-    if (unlocked) return;
-
-    document.documentElement.classList.add("gate-locked");
-
-    var wrap = document.createElement("div");
-    wrap.className = "gate";
-    wrap.innerHTML =
-      '<form class="gate-card" novalidate>' +
-        '<span class="gate-mark" aria-hidden="true">' +
-          '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-            '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>' +
-          '</svg>' +
-        '</span>' +
-        '<h1>المعهد الفني الصحي</h1>' +
-        '<p>الموقع ده محمي. اكتب الباسورد عشان تفتح.</p>' +
-        '<label class="visually-hidden" for="gate-pass">الباسورد</label>' +
-        '<input id="gate-pass" type="password" autocomplete="current-password" placeholder="الباسورد" dir="ltr">' +
-        '<p class="gate-error" role="alert" hidden>الباسورد غلط، جرب تاني.</p>' +
-        '<button class="btn btn-primary" type="submit">افتح الموقع</button>' +
-        '<small>نسخة تجريبية — التأكد من الباسورد بيحصل في المتصفح.</small>' +
-      "</form>";
-
-    document.body.appendChild(wrap);
-
-    var form = wrap.querySelector("form");
-    var input = wrap.querySelector("#gate-pass");
-    var error = wrap.querySelector(".gate-error");
-
-    function open() {
-      try { window.localStorage.setItem(GATE_KEY, "1"); } catch (e) {}
-      document.documentElement.classList.remove("gate-locked");
-      wrap.parentNode.removeChild(wrap);
-    }
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (input.value.trim() === SITE_PASSWORD) {
-        open();
-      } else {
-        error.hidden = false;
-        input.value = "";
-        input.focus();
-        wrap.classList.remove("shake");
-        void wrap.offsetWidth;
-        wrap.classList.add("shake");
-      }
-    });
-
-    window.setTimeout(function () { input.focus(); }, 120);
-  })();
+  function whenInst(fn) {
+    if (window.INST) return fn(window.INST);
+    window.addEventListener("inst-ready", function () { fn(window.INST); }, { once: true });
+  }
 
   /* ---------- فلاش كاردز ---------- */
 
@@ -1895,10 +1960,19 @@ window.QUIZ = {
 
   var progressRoot = document.getElementById("progress-root");
 
-  if (progressRoot) {
-    var hist = [];
-    try { hist = JSON.parse(window.localStorage.getItem("institute_quiz_history") || "[]"); } catch (e) {}
-    if (!Array.isArray(hist)) hist = [];
+  // النتايج بتيجي من حساب المستخدم في Firebase — الدالة دي بترسم اللي بيوصلها
+  function paintProgress(hist, errMsg) {
+    if (!progressRoot) return;
+    hist = Array.isArray(hist) ? hist : [];
+
+    if (errMsg) {
+      progressRoot.innerHTML =
+        '<div class="card empty-state">' +
+          '<h2>مش قادر أجيب النتايج</h2>' +
+          '<p>' + errMsg + '</p>' +
+        "</div>";
+      return;
+    }
 
     if (!hist.length) {
       progressRoot.innerHTML =
@@ -1942,6 +2016,13 @@ window.QUIZ = {
           '<div class="quiz-actions"><a class="btn btn-primary" href="' + link("bank") + '">أعد الكويز</a></div>' +
         "</div>";
     }
+  }
+
+  window.INST_UI = window.INST_UI || {};
+  window.INST_UI.paintProgress = paintProgress;
+
+  if (progressRoot) {
+    progressRoot.innerHTML = '<div class="card empty-state"><p>بيتحمّل نتايجك…</p></div>';
   }
 
   /* ---------- الكويز ---------- */
@@ -2049,13 +2130,10 @@ window.QUIZ = {
     var passed = score >= data.passMark;
     var pct = Math.round((score / total) * 100);
 
-    // نسجل المحاولة عشان صفحة «تقدمي» تعرضها
-    try {
-      var hist = JSON.parse(window.localStorage.getItem("institute_quiz_history") || "[]");
-      if (!Array.isArray(hist)) hist = [];
-      hist.push({ subject: data.subject, score: score, total: total, ts: Date.now() });
-      window.localStorage.setItem("institute_quiz_history", JSON.stringify(hist.slice(-40)));
-    } catch (e) {}
+    // بنسجّل المحاولة في حساب المستخدم في Firebase (مش في المتصفح)
+    if (window.INST && window.INST.recordAttempt) {
+      window.INST.recordAttempt({ subject: data.subject, score: score, total: total, ts: Date.now() });
+    }
 
     var reviewHtml = "";
     if (review.length) {
@@ -2172,6 +2250,20 @@ window.QUIZ = {
   show();
 })();
 
+</script>
+
+<!-- Firebase Auth + Realtime Database: الحسابات والنتايج -->
+<script type="module" src="app.js"></script>
+<script>
+/* لو الموديول ما حملش (نت مقطوع مثلًا) نقول للمستخدم بدل ما يقف يتفرج */
+window.setTimeout(function () {
+  if (!window.INST) {
+    var n = document.getElementById("auth-note");
+    if (n && n.textContent.indexOf("مش قادر") === -1) {
+      n.textContent = "مش قادر أحمّل الاتصال بالسيرفر. اتأكد من النت وحدّث الصفحة.";
+    }
+  }
+}, 9000);
 </script>
 </body>
 </html>

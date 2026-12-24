@@ -1,0 +1,689 @@
+/* =========================================================
+   المعهد الفني الصحي — قسم الطوارئ والرعاية الحرجة
+   الحسابات ونتايج الكويزات: Firebase Authentication + Realtime Database
+   ---------------------------------------------------------
+   الدخول بالاسم والباسورد (من غير إيميل): بنحوّل الاسم لإيميل داخلي
+   مشتق منه، والباسورد بيتحفظ مشفّر عند Firebase Auth نفسه.
+   النتايج بتتخزن في قاعدة البيانات مربوطة بالحساب، مش في المتصفح.
+   ========================================================= */
+
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  updatePassword,
+  reauthenticateWithCredential,
+  EmailAuthProvider
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, set, get, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+var firebaseConfig = {
+  apiKey: "AIzaSyCJIyrZXbTGbaTIE0AF_YneS1GqgjePeTc",
+  authDomain: "ideas-room-9f2c1.firebaseapp.com",
+  databaseURL: "https://ideas-room-9f2c1-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "ideas-room-9f2c1",
+  storageBucket: "ideas-room-9f2c1.firebasestorage.app",
+  messagingSenderId: "222479360917",
+  appId: "1:222479360917:web:19ffe11b644ea77315cc9c"
+};
+
+var app = initializeApp(firebaseConfig);
+var auth = getAuth(app);
+var db = getDatabase(app);
+
+var current = null;          // { uid, name, isAdmin }
+var bootstrapOpen = false;   // مفيش مدير لسه
+var mode = "busy";           // busy | login | setup
+var setupInProgress = false;
+
+/* ---------------- أدوات صغيرة ---------------- */
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function ar(n) {
+  return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; });
+}
+
+function fmt(ts) {
+  if (!ts) return "—";
+  try {
+    return new Date(ts).toLocaleString("ar-EG", {
+      timeZone: "Africa/Cairo", day: "2-digit", month: "2-digit", year: "numeric",
+      hour: "2-digit", minute: "2-digit"
+    });
+  } catch (e) {
+    return new Date(ts).toLocaleString();
+  }
+}
+
+var toastEl = null;
+var toastTimer = null;
+function toast(text) {
+  if (!toastEl) {
+    toastEl = document.createElement("div");
+    toastEl.className = "toast";
+    document.body.appendChild(toastEl);
+  }
+  toastEl.textContent = text;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 4200);
+}
+
+/* ---------------- الاسم ← الإيميل الداخلي ---------------- */
+
+function normName(s) {
+  return String(s || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, "")   // تشكيل وتطويل
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[^\p{L}\p{N} ]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function emailFor(name) {
+  var n = normName(name);
+  var h = 2166136261;
+  for (var i = 0; i < n.length; i++) {
+    h ^= n.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return "u" + h.toString(36) + "@institute-demo.local";
+}
+
+/* ---------------- بوابة الدخول ---------------- */
+
+var gate = document.getElementById("auth-gate");
+var form = document.getElementById("auth-form");
+var nameEl = document.getElementById("auth-name");
+var passEl = document.getElementById("auth-pass");
+var pass2El = document.getElementById("auth-pass2");
+var errEl = document.getElementById("auth-error");
+var noteEl = document.getElementById("auth-note");
+var smallEl = document.getElementById("auth-small");
+var submitEl = document.getElementById("auth-submit");
+var gateMark = document.getElementById("auth-mark");
+
+function openGate(m) {
+  if (!gate) return;
+  mode = m;
+  gate.hidden = false;
+  document.documentElement.classList.add("gate-locked");
+  if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
+
+  var setup = m === "setup";
+  var busy = m === "busy";
+
+  if (nameEl) { nameEl.hidden = busy; nameEl.disabled = busy; }
+  if (passEl) { passEl.hidden = busy; passEl.disabled = busy; }
+  if (pass2El) { pass2El.hidden = !setup; pass2El.disabled = !setup; }
+  if (submitEl) {
+    submitEl.hidden = busy;
+    submitEl.textContent = setup ? "إنشاء حساب المدير" : "دخول";
+  }
+
+  if (noteEl) {
+    noteEl.textContent = busy
+      ? "لحظة…"
+      : setup
+        ? "أول مرة: اعمل حساب المدير (الاسم والباسورد بتوعك)."
+        : "ادخل بالاسم والباسورد بتاعك.";
+  }
+  if (smallEl) {
+    smallEl.textContent = setup
+      ? "الحساب ده هو حساب الإدارة — منه تضيف حسابات أي حد تاني."
+      : "محتاج حساب؟ كلم مدير الموقع.";
+  }
+  if (setup && pass2El) pass2El.setAttribute("placeholder", "الباسورد تاني");
+  if (!busy) {
+    setTimeout(function () {
+      if (setup && nameEl) nameEl.focus();
+      else if (nameEl && !nameEl.value) nameEl.focus();
+      else if (passEl) passEl.focus();
+    }, 120);
+  }
+}
+
+function closeGate() {
+  if (!gate) return;
+  gate.hidden = true;
+  document.documentElement.classList.remove("gate-locked");
+}
+
+function gateError(msg) {
+  if (!errEl) return;
+  errEl.textContent = msg;
+  errEl.hidden = false;
+  if (gate) {
+    gate.classList.remove("shake");
+    void gate.offsetWidth;
+    gate.classList.add("shake");
+  }
+}
+
+function errorText(e) {
+  var code = (e && (e.code || "")) + "";
+  if (/invalid-credential|wrong-password|user-not-found|invalid-login|missing-password|invalid-email/.test(code)) {
+    return "الاسم أو الباسورد غلط.";
+  }
+  if (/too-many-requests/.test(code)) return "محاولات كتير — استنى دقيقة وجرب تاني.";
+  if (/email-already-in-use/.test(code)) return "الاسم ده متسجل قبل كده. لو هو حسابك ادخل بالباسورد، ولو مش حسابك اختار اسم مختلف.";
+  if (/weak-password/.test(code)) return "الباسورد لازم ٦ حروف أو أرقام على الأقل.";
+  if (/network-request-failed/.test(code)) return "مش قادر أوصل للسيرفر — اتأكد من النت وجرب تاني.";
+  if (/permission-denied/.test(code)) return "مش مسموح بالعملية دي.";
+  return (e && e.message ? e.message : "حصل خطأ، جرب تاني.");
+}
+
+if (form) {
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var name = (nameEl && nameEl.value || "").trim();
+    var pass = passEl && passEl.value || "";
+
+    if (mode === "login") {
+      if (!name || !pass) return gateError("اكتب الاسم والباسورد.");
+      submitEl.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, emailFor(name), pass);
+        passEl.value = "";
+      } catch (e) {
+        gateError(errorText(e));
+        passEl.value = "";
+        passEl.focus();
+      } finally {
+        submitEl.disabled = false;
+      }
+      return;
+    }
+
+    if (mode === "setup") {
+      var pass2 = pass2El && pass2El.value || "";
+      if (!name) return gateError("اكتب اسمك.");
+      if (pass.length < 6) return gateError("الباسورد لازم ٦ حروف أو أرقام على الأقل.");
+      if (pass !== pass2) return gateError("الباسوردين مش زي بعض.");
+      submitEl.disabled = true;
+      setupInProgress = true;
+      try {
+        var cred = await createUserWithEmailAndPassword(auth, emailFor(name), pass);
+        var uid = cred.user.uid;
+        // بنسجّل المدير الأول: نقفل البوابة، بعدين نضيف الـ uid، بعدين البروفايل
+        await set(ref(db, "meta/bootstrap"), false);
+        await set(ref(db, "admins/" + uid), true);
+        await set(ref(db, "users/" + uid + "/profile"), {
+          name: name,
+          createdAt: Date.now(),
+          createdBy: uid
+        });
+        bootstrapOpen = false;
+      } catch (e) {
+        gateError(errorText(e));
+      } finally {
+        setupInProgress = false;
+        submitEl.disabled = false;
+      }
+    }
+  });
+}
+
+/* ---------------- حالة الدخول ---------------- */
+
+async function loadProfile(user, attempt) {
+  attempt = attempt || 0;
+  var prof = null;
+  try {
+    var snap = await get(ref(db, "users/" + user.uid + "/profile"));
+    prof = snap.val();
+  } catch (e) {
+    prof = null;
+  }
+
+  if (!prof || !prof.name) {
+    // ممكن الحساب لسه بيتسجل (أول مرة) — بنستنى شوية ونجرب تاني
+    if (setupInProgress || attempt < 3) {
+      setTimeout(function () { loadProfile(user, attempt + 1); }, 700);
+      return;
+    }
+    current = null;
+    try { await signOut(auth); } catch (e) {}
+    openGate("login");
+    gateError("الحساب ده مش متسجل. كلم مدير الموقع.");
+    return;
+  }
+
+  var isAdmin = false;
+  try {
+    var a = await get(ref(db, "admins/" + user.uid));
+    isAdmin = !!a.val();
+  } catch (e) {
+    isAdmin = false;
+  }
+
+  current = {
+    uid: user.uid,
+    name: prof.name,
+    isAdmin: isAdmin,
+    createdAt: prof.createdAt || null
+  };
+
+  closeGate();
+  paintChrome();
+
+  try { await set(ref(db, "users/" + user.uid + "/lastLogin"), Date.now()); } catch (e) {}
+
+  await flushQueue();
+  await migrateLocalHistory(user.uid);
+  await refreshProgress();
+  guard();
+
+  window.dispatchEvent(new CustomEvent("inst-user", { detail: current }));
+}
+
+async function boot() {
+  openGate("busy");
+  try {
+    var s = await get(ref(db, "meta/bootstrap"));
+    bootstrapOpen = s.val() !== false;
+  } catch (e) {
+    bootstrapOpen = true;
+  }
+
+  onAuthStateChanged(auth, function (user) {
+    if (!user) {
+      current = null;
+      paintChrome();
+      openGate(bootstrapOpen ? "setup" : "login");
+      return;
+    }
+    loadProfile(user);
+  });
+}
+
+/* ---------------- واجهة الصفحة ---------------- */
+
+function paintChrome() {
+  var chip = document.getElementById("account-chip");
+  var who = document.getElementById("account-who");
+  var adminLink = document.getElementById("nav-admin");
+
+  if (chip && who) {
+    if (current) {
+      who.textContent = current.name;
+      who.setAttribute("href", "#account");
+      chip.hidden = false;
+    } else {
+      chip.hidden = true;
+    }
+  }
+  if (adminLink) adminLink.hidden = !(current && current.isAdmin);
+}
+
+function guard() {
+  if (location.hash === "#admin" && !(current && current.isAdmin)) {
+    location.hash = "#home";
+    return;
+  }
+  if (location.hash === "#admin" && current && current.isAdmin) renderAdmin();
+  if (location.hash === "#account" && current) renderAccount();
+  if (location.hash === "#progress" && current) refreshProgress();
+}
+window.addEventListener("hashchange", guard);
+
+var logoutBtn = document.getElementById("logout-btn");
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", async function () {
+    try { await signOut(auth); } catch (e) {}
+    location.hash = "#home";
+    toast("خرجت من الحساب");
+  });
+}
+
+/* ---------------- النتايج ---------------- */
+
+var QKEY = "institute_pending_attempts";
+
+function readQueue() {
+  try {
+    var q = JSON.parse(window.localStorage.getItem(QKEY) || "[]");
+    return Array.isArray(q) ? q : [];
+  } catch (e) { return []; }
+}
+
+function writeQueue(q) {
+  try { window.localStorage.setItem(QKEY, JSON.stringify(q.slice(-50))); } catch (e) {}
+}
+
+async function recordAttempt(a) {
+  if (!current) return false;
+  var payload = {
+    subject: a.subject || "",
+    score: Number(a.score) || 0,
+    total: Number(a.total) || 0,
+    ts: a.ts || Date.now()
+  };
+  try {
+    var r = push(ref(db, "users/" + current.uid + "/results"));
+    await set(r, payload);
+    await flushQueue();
+    await refreshProgress();
+    return true;
+  } catch (e) {
+    var q = readQueue();
+    q.push(payload);
+    writeQueue(q);
+    toast("النتيجة اتحفظت على الجهاز وهتترفع لوحدها أول ما النت يرجع");
+    return false;
+  }
+}
+
+async function flushQueue() {
+  if (!current) return;
+  var q = readQueue();
+  if (!q.length) return;
+  var keep = [];
+  for (var i = 0; i < q.length; i++) {
+    try {
+      var r = push(ref(db, "users/" + current.uid + "/results"));
+      await set(r, q[i]);
+    } catch (e) {
+      keep.push(q[i]);
+    }
+  }
+  writeQueue(keep);
+}
+
+async function loadAttempts(uid) {
+  var id = uid || (current && current.uid);
+  if (!id) return [];
+  var snap = await get(ref(db, "users/" + id + "/results"));
+  var v = snap.val() || {};
+  return Object.keys(v).map(function (k) { return v[k]; })
+    .filter(function (x) { return x && typeof x === "object"; })
+    .sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+}
+
+async function refreshProgress() {
+  if (!current) return;
+  var hist = [];
+  var err = "";
+  try {
+    hist = await loadAttempts();
+  } catch (e) {
+    err = "مش قادر أجيب نتايجك دلوقتي — اتأكد من النت.";
+  }
+  if (window.INST_UI && window.INST_UI.paintProgress) {
+    window.INST_UI.paintProgress(hist, err);
+  }
+}
+
+/* نقل نتايج المتصفح القديمة لحساب المستخدم أول مرة يدخل */
+async function migrateLocalHistory(uid) {
+  var key = "institute_migrated_" + uid;
+  try {
+    if (window.localStorage.getItem(key) === "1") return;
+    var raw = window.localStorage.getItem("institute_quiz_history");
+    var hist = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(hist) || !hist.length) {
+      window.localStorage.setItem(key, "1");
+      return;
+    }
+    for (var i = 0; i < hist.length; i++) {
+      var h = hist[i];
+      if (!h || typeof h !== "object") continue;
+      var r = push(ref(db, "users/" + uid + "/results"));
+      await set(r, {
+        subject: h.subject || "",
+        score: Number(h.score) || 0,
+        total: Number(h.total) || 0,
+        ts: h.ts || Date.now()
+      });
+    }
+    window.localStorage.setItem(key, "1");
+    window.localStorage.removeItem("institute_quiz_history");
+  } catch (e) {
+    /* لو فشل، بنجرب تاني في المرة الجاية */
+  }
+}
+
+/* ---------------- صفحة حسابي ---------------- */
+
+function renderAccount() {
+  var root = document.getElementById("account-root");
+  if (!root || !current) return;
+
+  root.innerHTML =
+    '<div class="card acc-card">' +
+      '<div class="acc-line"><span>الاسم</span><b>' + esc(current.name) + "</b></div>" +
+      '<div class="acc-line"><span>نوع الحساب</span><b>' + (current.isAdmin ? "مدير" : "طالب") + "</b></div>" +
+      '<div class="acc-line"><span>تاريخ الإنشاء</span><b>' + fmt(current.createdAt) + "</b></div>" +
+    "</div>" +
+    '<div class="card acc-card" style="margin-top:.85rem">' +
+      "<h3>تغيير الباسورد</h3>" +
+      '<form id="pass-form" class="admin-form" novalidate>' +
+        '<label class="field"><span>الباسورد الحالي</span>' +
+          '<input id="pass-old" type="password" autocomplete="current-password" dir="ltr"></label>' +
+        '<label class="field"><span>الباسورد الجديد</span>' +
+          '<input id="pass-new" type="password" autocomplete="new-password" dir="ltr"></label>' +
+        '<label class="field"><span>الباسورد الجديد تاني</span>' +
+          '<input id="pass-new2" type="password" autocomplete="new-password" dir="ltr"></label>' +
+        '<button class="btn btn-primary" type="submit">حفظ الباسورد</button>' +
+        '<p class="admin-msg" id="pass-msg" hidden></p>' +
+      "</form>" +
+    "</div>" +
+    '<div class="quiz-actions" style="margin-top:1rem">' +
+      '<a class="btn btn-outline" href="#bank">ابدأ كويز</a>' +
+      '<button class="btn btn-outline" type="button" id="logout-2">خروج من الحساب</button>' +
+    "</div>";
+
+  var pf = document.getElementById("pass-form");
+  var msg = document.getElementById("pass-msg");
+
+  function say(t, ok) {
+    msg.hidden = false;
+    msg.textContent = t;
+    msg.className = "admin-msg " + (ok ? "ok" : "bad");
+  }
+
+  pf.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var oldP = document.getElementById("pass-old").value;
+    var n1 = document.getElementById("pass-new").value;
+    var n2 = document.getElementById("pass-new2").value;
+    if (n1.length < 6) return say("الباسورد الجديد لازم ٦ حروف أو أرقام على الأقل.", false);
+    if (n1 !== n2) return say("الباسوردين الجداد مش زي بعض.", false);
+    try {
+      var user = auth.currentUser;
+      var cred = EmailAuthProvider.credential(user.email, oldP);
+      await reauthenticateWithCredential(user, cred);
+      await updatePassword(user, n1);
+      say("اتغيّر. المرة الجاية ادخل بالباسورد الجديد.", true);
+      pf.reset();
+    } catch (e) {
+      say(errorText(e), false);
+    }
+  });
+
+  var lo = document.getElementById("logout-2");
+  if (lo) lo.addEventListener("click", async function () {
+    try { await signOut(auth); } catch (e) {}
+    location.hash = "#home";
+  });
+}
+
+/* ---------------- صفحة الإدارة ---------------- */
+
+function pct(a, b) {
+  if (!b) return "—";
+  return ar(Math.round((a / b) * 100)) + "٪";
+}
+
+async function renderAdmin() {
+  var root = document.getElementById("admin-root");
+  if (!root || !current || !current.isAdmin) return;
+
+  root.innerHTML = '<div class="card"><p>بيتحمّل…</p></div>';
+
+  var users = null;
+  try {
+    var snap = await get(ref(db, "users"));
+    users = snap.val() || {};
+  } catch (e) {
+    root.innerHTML = '<div class="card"><p class="gate-error">مش قادر أقرا البيانات: ' + esc(errorText(e)) + "</p></div>";
+    return;
+  }
+
+  var ids = Object.keys(users).filter(function (k) {
+    return users[k] && users[k].profile && users[k].profile.name;
+  });
+
+  var rows = ids.map(function (uid) {
+    var u = users[uid] || {};
+    var res = u.results ? Object.keys(u.results).map(function (k) { return u.results[k]; }) : [];
+    res = res.filter(function (x) { return x && typeof x === "object"; })
+             .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    var scores = res.map(function (r) { return r.total ? r.score / r.total : 0; });
+    return {
+      uid: uid,
+      name: u.profile.name,
+      createdAt: u.profile.createdAt || null,
+      lastLogin: u.lastLogin || null,
+      results: res,
+      count: res.length,
+      best: scores.length ? Math.max.apply(null, scores) : null,
+      last: scores.length ? scores[0] : null
+    };
+  }).sort(function (a, b) { return (b.lastLogin || 0) - (a.lastLogin || 0); });
+
+  var totalAttempts = rows.reduce(function (n, r) { return n + r.count; }, 0);
+  var lastAny = rows.reduce(function (m, r) { return Math.max(m, r.lastLogin || 0); }, 0);
+
+  var stats =
+    '<div class="grid grid-3 admin-stats">' +
+      '<div class="card stat"><b>' + ar(rows.length) + "</b><span>حساب</span></div>" +
+      '<div class="card stat"><b>' + ar(totalAttempts) + "</b><span>محاولة كويز</span></div>" +
+      '<div class="card stat"><b>' + (lastAny ? fmt(lastAny) : "—") + "</b><span>آخر دخول</span></div>" +
+    "</div>";
+
+  var accounts = rows.length
+    ? rows.map(function (r) {
+        var list = r.results.length
+          ? '<ul class="res-list">' + r.results.map(function (x) {
+              return "<li>" +
+                '<span class="res-date">' + fmt(x.ts) + "</span>" +
+                '<span class="res-sub">' + esc(x.subject || "") + "</span>" +
+                '<span class="res-score">' + ar(x.score) + "/" + ar(x.total) +
+                  " · " + pct(x.score, x.total) + "</span>" +
+              "</li>";
+            }).join("") + "</ul>"
+          : '<p class="dim">مفيش محاولات لسه.</p>';
+
+        return '<article class="card acc-card">' +
+          '<div class="acc-head">' +
+            "<div><b>" + esc(r.name) + "</b>" +
+              '<span class="chip chip-muted">' + (r.count ? ar(r.count) + " محاولة" : "لسه ما بدأش") + "</span>" +
+            "</div>" +
+            '<div class="acc-meta">آخر دخول: ' + fmt(r.lastLogin) + " · اتضاف: " + fmt(r.createdAt) + "</div>" +
+          "</div>" +
+          '<div class="acc-stats">' +
+            "<div><b>" + (r.count ? ar(r.count) : "٠") + "</b><span>محاولات</span></div>" +
+            "<div><b>" + (r.best == null ? "—" : pct(r.best, 1)) + "</b><span>أحسن نتيجة</span></div>" +
+            "<div><b>" + (r.last == null ? "—" : pct(r.last, 1)) + "</b><span>آخر نتيجة</span></div>" +
+          "</div>" +
+          '<details class="acc-results"><summary>النتايج بالتفصيل (' + ar(r.count) + ")</summary>" + list + "</details>" +
+        "</article>";
+      }).join("")
+    : '<div class="card"><p class="dim">مفيش حسابات لسه. ضيف أول حساب من الفورم فوق.</p></div>';
+
+  root.innerHTML =
+    stats +
+    '<div class="card admin-form-card" style="margin-top:1rem">' +
+      "<h2>إضافة حساب</h2>" +
+      '<p class="dim">اكتب الاسم والباسورد اللي هيدخل بيهم صاحب الحساب. الاسم هو اللي بيدخل بيه، فخليه زي ما هو مكتوب.</p>' +
+      '<form id="add-form" class="admin-form" novalidate>' +
+        '<label class="field"><span>الاسم</span>' +
+          '<input id="new-name" type="text" autocomplete="off" placeholder="مثال: محمد أحمد"></label>' +
+        '<label class="field"><span>الباسورد</span>' +
+          '<input id="new-pass" type="password" autocomplete="new-password" dir="ltr" placeholder="٦ حروف أو أرقام على الأقل"></label>' +
+        '<button class="btn btn-primary" type="submit" id="add-btn">إضافة الحساب</button>' +
+        '<p class="admin-msg" id="add-msg" hidden></p>' +
+      "</form>" +
+    "</div>" +
+    '<h2 style="margin-top:1.6rem">الحسابات</h2>' +
+    '<div class="acc-list">' + accounts + "</div>";
+
+  var addForm = document.getElementById("add-form");
+  var addMsg = document.getElementById("add-msg");
+  var addBtn = document.getElementById("add-btn");
+
+  function say(t, ok) {
+    addMsg.hidden = false;
+    addMsg.textContent = t;
+    addMsg.className = "admin-msg " + (ok ? "ok" : "bad");
+  }
+
+  addForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var nm = document.getElementById("new-name").value.trim();
+    var pw = document.getElementById("new-pass").value;
+    if (!nm) return say("اكتب الاسم.", false);
+    if (pw.length < 6) return say("الباسورد لازم ٦ حروف أو أرقام على الأقل.", false);
+
+    addBtn.disabled = true;
+    say("بيتعمل…", true);
+    try {
+      var uid = await createAccount(nm, pw);
+      say("اتعمل حساب «" + nm + "» — اديله الاسم والباسورد وهو يدخل.", true);
+      addForm.reset();
+      await renderAdmin();
+    } catch (e) {
+      say(errorText(e), false);
+      addBtn.disabled = false;
+    }
+  });
+}
+
+async function createAccount(name, password) {
+  if (!current || !current.isAdmin) throw { code: "permission-denied" };
+
+  var secondary = initializeApp(firebaseConfig, "add-" + Date.now());
+  var sAuth = getAuth(secondary);
+  var uid = null;
+  try {
+    var cred = await createUserWithEmailAndPassword(sAuth, emailFor(name), password);
+    uid = cred.user.uid;
+  } finally {
+    try { await signOut(sAuth); } catch (e) {}
+    try { await deleteApp(secondary); } catch (e) {}
+  }
+
+  await set(ref(db, "users/" + uid + "/profile"), {
+    name: name,
+    createdAt: Date.now(),
+    createdBy: current.uid
+  });
+  return uid;
+}
+
+/* ---------------- الواجهة العامة ---------------- */
+
+window.INST = {
+  recordAttempt: recordAttempt,
+  loadAttempts: loadAttempts,
+  refreshProgress: refreshProgress,
+  createAccount: createAccount,
+  current: function () { return current; },
+  emailFor: emailFor
+};
+window.dispatchEvent(new Event("inst-ready"));
+
+boot();
