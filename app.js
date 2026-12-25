@@ -2312,3 +2312,50 @@ window.INST_GLOSS = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* patch: الشات ينزل لوحده على آخر رسالة */
+(function () {
+  "use strict";
+  var lastForced = 0;
+  function log() { return document.getElementById("chat-log"); }
+  function atBottom(el) {
+    return el.scrollHeight - el.scrollTop - el.clientHeight < 140;
+  }
+  function toBottom(force) {
+    var el = log();
+    if (!el) return;
+    var near = atBottom(el);
+    if (force || near) {
+      el.scrollTop = el.scrollHeight;
+      if (force) {
+        var page = document.querySelector('.page[data-page="chat"]');
+        if (page && !page.hidden) {
+          var rect = el.getBoundingClientRect();
+          if (rect.bottom > window.innerHeight) window.scrollTo(0, document.body.scrollHeight);
+        }
+      }
+    }
+  }
+  function boot() {
+    var el = log();
+    if (!el) { setTimeout(boot, 700); return; }
+    // أول ما الصفحة تفتح أو المحادثة تتحمل
+    toBottom(true);
+    setTimeout(function () { toBottom(true); }, 900);
+    setTimeout(function () { toBottom(true); }, 2500);
+    // رد جديد
+    new MutationObserver(function () { toBottom(false); }).observe(el, { childList: true });
+    // لو رجع للصفحة
+    window.addEventListener("hashchange", function () {
+      if (location.hash === "#chat") { setTimeout(function () { toBottom(true); }, 250); setTimeout(function () { toBottom(true); }, 1200); }
+    });
+    var page = document.querySelector('.page[data-page="chat"]');
+    if (page) {
+      new MutationObserver(function () {
+        if (!page.hidden) { setTimeout(function () { toBottom(true); }, 200); setTimeout(function () { toBottom(true); }, 1000); }
+      }).observe(page, { attributes: true, attributeFilter: ["hidden"] });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
