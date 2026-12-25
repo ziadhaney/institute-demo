@@ -1833,6 +1833,13 @@ window.INST_GLOSS = {
       if (/المصطلحات من فين/.test(c.textContent || "")) c.remove();
     });
 
+
+    // تحديث وصف الصفحة
+    var total = 0;
+    ids.forEach(function (id) { total += ((data[id] && data[id].cards) || []).length; });
+    var head = document.querySelector('.page[data-page="cards"] .page-head p');
+    if (head) head.textContent = ar(total) + " بطاقة في " + ar(ids.length) + " مواد. اقرأ السؤال، فكّر، وبعدين اقلب البطاقة تتأكد.";
+
     var cur = ids[0], i = 0, flipped = false;
 
     root.innerHTML =
