@@ -1821,6 +1821,7 @@ window.INST_GLOSS = {
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
 
+  var CTRL = null;
   var ST = (window.__fcState = window.__fcState || { cur: null, i: 0, flipped: false });
   function render(root) {
     if (!root.__fcMine) {
@@ -1886,16 +1887,15 @@ window.INST_GLOSS = {
       [].forEach.call(tabs.children, function (c) { c.classList.toggle("active", c === b); });
       paint();
     });
-    root.addEventListener("click", function (e) {
-      if (e.target.closest("[data-flip]") || e.target.closest("[data-next]") || e.target.closest("[data-prev]")) e.stopPropagation();
-      if (e.target.closest("[data-flip]")) { ST.flipped = !ST.flipped; paint(); }
-      else if (e.target.closest("[data-prev]")) { ST.i = Math.max(0, ST.i - 1); ST.flipped = false; paint(); }
-      else if (e.target.closest("[data-next]")) {
+    CTRL = {
+      root: root,
+      flip: function () { ST.flipped = !ST.flipped; paint(); },
+      prev: function () { ST.i = Math.max(0, ST.i - 1); ST.flipped = false; paint(); },
+      next: function () {
         var list = (data[ST.cur] && data[ST.cur].cards) || [];
         ST.i = (ST.i + 1) % list.length; ST.flipped = false; paint();
       }
-    });
-    root.addEventListener("click", function (e) { if (e.target.closest("[data-id]")) e.stopPropagation(); }, true);
+    };
     root.addEventListener("keydown", function (e) {
       if ((e.key === " " || e.key === "Enter") && e.target.closest("[data-flip]")) { e.preventDefault(); ST.flipped = !ST.flipped; paint(); }
     });
@@ -1909,9 +1909,25 @@ window.INST_GLOSS = {
     }).observe(root, { childList: true });
 
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  function installDelegate() {
+    if (window.__fcDelegate) return;
+    window.__fcDelegate = true;
+    document.addEventListener("click", function (e) {
+      if (!CTRL || !CTRL.root || !CTRL.root.isConnected) return;
+      var t = e.target.closest ? e.target.closest("[data-flip],[data-next],[data-prev]") : null;
+      if (!t || !CTRL.root.contains(t)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (t.hasAttribute("data-flip")) CTRL.flip();
+      else if (t.hasAttribute("data-prev")) CTRL.prev();
+      else CTRL.next();
+    }, true);
+  }
+  function bootAll() { installDelegate(); boot(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootAll);
+  else bootAll();
 })();
+
 
 /* patch: جرس الكريسماس يشغّل صوت زياد (bell-audio.js) */
 (function () {
@@ -1990,7 +2006,51 @@ window.INST_GLOSS = {
     new MutationObserver(function () {
       if (!document.documentElement.classList.contains("xmas")) stop();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    if (localStorage.getItem("xmas-off") !== "1") load(function () {});
+    if (localStorage.getItem("inst_xmas_off") !== "1") load(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+/* patch: تحديث أسئلة وأجوبة الموقع بالأرقام الحقيقية */
+(function () {
+  "use strict";
+  var QA = [
+    ["الموقع ده إيه؟",
+     "بوابة قسم الطوارئ والرعاية الحرجة: المواد الستة، بنك أسئلة بوضع «اختبر نفسك»، امتحانات سابقة وملخصات، خطة مذاكرة، فلاش كار، قاموس مصطلحات، وشات بذكاء اصطناعي — ونتايجك محفوظة في حسابك."],
+    ["أسئلة البنك من فين؟",
+     "من بنوك أسئلة المواد ومفاتيح الإجابات بتاعتها: تقييم المرضى ٨٧٩ سؤال في ١٣ شابتر، أجهزة طبية ٥٢٢ في ٢٦ شابتر، تقنيات طوارئ ٥٠٨ في ١٠ شابتر، عناية مركزة ٣٧٧ في ٢٤ شابتر، توثيق ١١٢ في ٩ شابتر — يعني ٢٣٩٨ سؤال في ٥ مواد، وكل سؤال وراه إجابته. مادة إنجليزي ملهاش بنك أسئلة، عندها ملخص وفلاش كار بس."],
+    ["الفلاش كار إيه؟",
+     "٣٤٤ بطاقة في ٦ مواد: تقييم ٣٩، أجهزة ٤٦، تقنيات ٢٠، عناية ٤٠، توثيق ١٧، وإنجليزي ١٨٢ (مفردات القطع الثمانية + قواعد ch.1–8 + تدريباتها). تقرا الوش، تفكر، وتقلب البطاقة تشوف الإجابة."],
+    ["القاموس فيه إيه؟",
+     "٧٧ مصطلح إنجليزي–عربي بتعريفه في ٥ مواد: تقييم ١٨، أجهزة ١٧، تقنيات ١٤، عناية ١٣، توثيق ١٥. كل مصطلح متأكد إنه موجود في بنك مادته، وفيه خانة بحث بالعربي أو الإنجليزي."],
+    ["مكتبة الملفات فيها إيه؟",
+     "١٨ امتحان من سنين سابقة في ٥ مواد، و١٥ ملخص في ٦ مواد. بتفتح من صفحة «مكتبة الملفات» جوه الموقع. لو ملف مش راضي يفتح معاك، قول للمدير يظبط صلاحية المشاركة."],
+    ["خطة المذاكرة بتاعة إيه؟",
+     "أسبوعين، ١٢ يوم مذاكرة (٢٦–٣١ ديسمبر و٢–٧ يناير): ٣ أيام مذاكرة + ٣ أيام حل كل أسبوع، والجمعة راحة. المبادئ والأساسيات في الآخر عشان تثبت."],
+    ["الشات بيرد بالذكاء الاصطناعي؟",
+     "أيوه، متوصل بـGemini وبردود حقيقية مش جاهزة. لازم تكون مسجل دخول عشان تشغله، ومحادثتك بتتحفظ في حسابك، وفيه حد ٤٠ رسالة في الساعة."],
+    ["وضع الكريسماس إيه؟",
+     "زينة وتلج وجرس بصوت، وألوان الصفحة بتتغير. بيتقفل من زرار واحد وبيرجع الموقع زي ما كان بالظبط."],
+    ["إزاي أدخل الموقع؟",
+     "باسمك والباسورد اللي المدير عمله لك — من غير إيميل ومفيش تأكيد. لو نسيت الباسورد، كلم المدير."],
+    ["نتايجي بتتحفظ فين؟",
+     "في حسابك على السيرفر. تدخل من أي موبايل أو لاب توب وتلاقي كل نتايجك، ولو مسحت بيانات المتصفح النتايج بتفضل موجودة."],
+    ["مين اللي بيشوف الموقع؟",
+     "الموقع للحسابات اللي المدير بيعملها بس، والتصميم مظبوط على مواد السنة الثانية."],
+    ["الموقع محتاج نت؟",
+     "أيوه، الموقع بيفتح من لينك في المتصفح. الدخول والنتايج والشات على السيرفر."],
+    ["أقدر أضيف مادة أو أسئلة؟",
+     "أيوه — ابعت الملف أو الأسئلة وأنا أضيفها للمادة، وأعملها بنك أسئلة لو تحب."]
+  ];
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function boot() {
+    var box = document.querySelector('.page[data-page="faq"] .faq');
+    if (!box) return;
+    box.innerHTML = QA.map(function (p) {
+      return '<details class="faq-item"><summary>' + esc(p[0]) + '</summary>' +
+        '<div class="faq-body"><p>' + esc(p[1]) + '</p></div></details>';
+    }).join("");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
