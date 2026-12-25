@@ -1800,7 +1800,7 @@ window.INST_GLOSS = {
   else bootGloss();
 })();
 
-/* patch: تاب إنجليزي في الفلاش كار — البيانات في cards-data4.js */
+/* patch: تاب إنجليزي في الفلاش كار + شكل الكارت المنسّق */
 (function () {
   "use strict";
   function boot() {
@@ -1818,46 +1818,70 @@ window.INST_GLOSS = {
     }
     next();
   }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
   function render(root) {
     var data = Object.assign({}, window.INST_CARDS || {}, window.INST_CARDS2 || {}, window.INST_CARDS3 || {}, window.INST_CARDS4 || {});
     var order = ["pa", "tech", "cc", "ic", "doc", "en"];
     var ids = order.filter(function (id) { return data[id]; });
     Object.keys(data).forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); });
     if (!ids.length) return;
-    var cur = ids[0], idx = 0, flipped = false;
+
+    // شيل كارت «المصطلحات من فين؟» القديم
+    Array.prototype.forEach.call(document.querySelectorAll(".card"), function (c) {
+      if (/المصطلحات من فين/.test(c.textContent || "")) c.remove();
+    });
+
+    var cur = ids[0], i = 0, flipped = false;
 
     root.innerHTML =
-      '<div class="fc-wrap"><div class="qbank-subjects" id="fc-tabs"></div>' +
-      '<div class="fc-card" id="fc-card"><div class="fc-q" id="fc-q"></div><div class="fc-a" id="fc-a" hidden></div></div>' +
-      '<div class="fc-bar"><button type="button" class="btn btn-primary" id="fc-flip">اقلب الكارت</button>' +
-      '<button type="button" class="btn" id="fc-next">التالي</button>' +
-      '<span class="fc-count" id="fc-count"></span></div></div>';
+      '<div><div class="qbank-subjects" id="fc-tabs" style="margin-bottom:1rem"></div>' +
+      '<div class="flash" id="fc-flash">' +
+        '<div class="flash-top"><span class="chip" id="fc-count"></span>' +
+        '<button class="btn btn-outline btn-sm" type="button" data-flip>اقلب البطاقة</button></div>' +
+        '<div class="flash-card" data-flip role="button" tabindex="0" aria-label="اقلب البطاقة">' +
+          '<div class="flash-inner">' +
+            '<div class="face face-front"><span class="flash-term" id="fc-q"></span>' +
+            '<span class="flash-hint">دوس على البطاقة تشوف الإجابة</span></div>' +
+            '<div class="face face-back"><span class="flash-def" id="fc-a"></span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flash-actions"><button class="btn btn-outline" type="button" data-prev>السابق</button>' +
+        '<button class="btn btn-primary" type="button" data-next>التالي</button></div>' +
+      '</div></div>';
 
     var tabs = root.querySelector("#fc-tabs");
     tabs.innerHTML = ids.map(function (id) {
-      return '<button type="button" class="chip' + (id === cur ? " active" : "") + '" data-id="' + id + '">' + data[id].ar + "</button>";
+      return '<button type="button" class="chip' + (id === cur ? " active" : "") + '" data-id="' + id + '">' + esc(data[id].ar) + "</button>";
     }).join("");
-    tabs.addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-id]");
-      if (!b) return;
-      cur = b.getAttribute("data-id"); idx = 0; flipped = false;
-      [].forEach.call(tabs.children, function (c) { c.classList.toggle("active", c === b); });
-      paint();
-    });
 
     function paint() {
       var list = (data[cur] && data[cur].cards) || [];
-      var c = list[idx] || { q: "", a: "" };
+      var c = list[i] || { q: "", a: "" };
       root.querySelector("#fc-q").textContent = c.q;
-      var a = root.querySelector("#fc-a");
-      a.textContent = c.a; a.hidden = !flipped;
-      root.querySelector("#fc-count").textContent = (idx + 1) + " / " + list.length + " · " + data[cur].ar;
-      root.querySelector("#fc-flip").textContent = flipped ? "اقلب" : "اعرض الإجابة";
+      root.querySelector("#fc-a").textContent = c.a;
+      root.querySelector("#fc-flash").classList.toggle("flipped", flipped);
+      root.querySelector("#fc-count").textContent = "بطاقة " + ar(i + 1) + " من " + ar(list.length) + " · " + data[cur].ar;
     }
-    root.querySelector("#fc-flip").addEventListener("click", function () { flipped = !flipped; paint(); });
-    root.querySelector("#fc-next").addEventListener("click", function () {
-      var list = (data[cur] && data[cur].cards) || [];
-      idx = (idx + 1) % list.length; flipped = false; paint();
+
+    tabs.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-id]");
+      if (!b) return;
+      cur = b.getAttribute("data-id"); i = 0; flipped = false;
+      [].forEach.call(tabs.children, function (c) { c.classList.toggle("active", c === b); });
+      paint();
+    });
+    root.addEventListener("click", function (e) {
+      if (e.target.closest("[data-flip]")) { flipped = !flipped; paint(); }
+      else if (e.target.closest("[data-prev]")) { i = Math.max(0, i - 1); flipped = false; paint(); }
+      else if (e.target.closest("[data-next]")) {
+        var list = (data[cur] && data[cur].cards) || [];
+        i = (i + 1) % list.length; flipped = false; paint();
+      }
+    });
+    root.addEventListener("keydown", function (e) {
+      if ((e.key === " " || e.key === "Enter") && e.target.closest("[data-flip]")) { e.preventDefault(); flipped = !flipped; paint(); }
     });
     paint();
   }
