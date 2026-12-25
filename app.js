@@ -2279,3 +2279,36 @@ window.INST_GLOSS = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* patch: تنظيف نهائي للنصوص القديمة */
+(function () {
+  "use strict";
+  function clean() {
+    try {
+      [].forEach.call(document.querySelectorAll(".chip"), function (c) {
+        if ((c.textContent || "").trim() === "قريبًا") c.remove();
+      });
+    } catch (e) {}
+    try {
+      [].forEach.call(document.querySelectorAll('.page[data-page="past"] .grid, .page[data-page="past"] .card'), function (g) {
+        if (g.id === "library-past") return;
+        if (/\(قريبًا\)|قريبًا/.test(g.textContent || "")) g.remove();
+      });
+    } catch (e) {}
+    try {
+      [].forEach.call(document.querySelectorAll(".page-note"), function (p) {
+        if (/واجهة تجريبية|النسخة الكاملة/.test(p.textContent || "")) p.remove();
+      });
+    } catch (e) {}
+    try {
+      [].forEach.call(document.querySelectorAll('.page[data-page="chat"] p'), function (p) {
+        if (/في النسخة النهائية|واجهة تجريبية/.test(p.textContent || "")) {
+          p.textContent = "تسأل عن تعريف أو خطوات إجراء، والرد بييجي من Gemini من مواد القسم.";
+        }
+      });
+    } catch (e) {}
+  }
+  function boot() { clean(); setTimeout(clean, 1200); setTimeout(clean, 3000); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
