@@ -1,3 +1,43 @@
+/* patch: يشيل كارت «مفتوح للكل» وينسّق ردود الشات */
+(function () {
+  "use strict";
+  function strip() {
+    var all = document.querySelectorAll(".card, .feature-card, .subject-card");
+    for (var i = 0; i < all.length; i++) {
+      if (/مفتوح للكل|هيتشير لشخص واحد/.test(all[i].textContent || "")) all[i].remove();
+    }
+  }
+  function fmt(el) {
+    if (!el || el.dataset.fmt === "1") return;
+    var t = el.textContent || "";
+    if (!/[*`]/.test(t)) { el.dataset.fmt = "1"; return; }
+    el.dataset.fmt = "1";
+    el.innerHTML = t
+      .replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; })
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>")
+      .replace(/^\s*[-*•]\s+/gm, "• ")
+      .replace(/\n/g, "<br>");
+  }
+  function boot() {
+    strip();
+    setInterval(strip, 1500);
+    var log = document.getElementById("chat-log");
+    if (log) {
+      new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          Array.prototype.forEach.call(m.addedNodes, function (n) {
+            if (n.nodeType === 1 && n.classList.contains("bot")) fmt(n);
+          });
+        });
+      }).observe(log, { childList: true });
+      Array.prototype.forEach.call(log.querySelectorAll(".bot"), fmt);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
 /* =========================================================
    المعهد الفني الصحي — قسم الطوارئ والرعاية الحرجة
    الحسابات ونتايج الكويزات: Firebase Authentication + Realtime Database
