@@ -1395,3 +1395,407 @@ boot();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+window.INST_GLOSS = {
+ "tech": {
+  "ar": "أجهزة طبية",
+  "en": "Technology of Emergency Devices",
+  "terms": [
+   {
+    "en": "Pulse oximeter",
+    "ar": "جهاز قياس الأكسجين",
+    "def": "A test used to measure the oxygen level of the blood."
+   },
+   {
+    "en": "Oxygen saturation",
+    "ar": "تشبع الأكسجين",
+    "def": "The fraction of oxygen-saturated hemoglobin relative to total hemoglobin in the blood."
+   },
+   {
+    "en": "SaO2",
+    "ar": "تشبع الأكسجين الشرياني",
+    "def": "Arterial oxygen saturation measured directly from arterial blood."
+   },
+   {
+    "en": "SpO2",
+    "ar": "تشبع الأكسجين المحيطي",
+    "def": "Peripheral oxygen saturation estimated via pulse oximetry."
+   },
+   {
+    "en": "SvO2",
+    "ar": "تشبع الأكسجين الوريدي",
+    "def": "Venous blood oxygen saturation collected from the tissues."
+   },
+   {
+    "en": "HbO2",
+    "ar": "هيموجلوبين مؤكسج",
+    "def": "Oxygenated hemoglobin concentration."
+   },
+   {
+    "en": "Hb",
+    "ar": "هيموجلوبين (غير مؤكسج)",
+    "def": "Deoxygenated hemoglobin."
+   },
+   {
+    "en": "Transmission probe",
+    "ar": "مجس الإرسال",
+    "def": "A probe where light passes through the tissue from emitter to detector."
+   },
+   {
+    "en": "Reflectance probe",
+    "ar": "مجس الانعكاس",
+    "def": "A probe where light is reflected back to the detector from the tissue."
+   },
+   {
+    "en": "LED",
+    "ar": "صمام ثنائي مضيء",
+    "def": "Light emitting diodes which shine red and infrared light."
+   },
+   {
+    "en": "Photo-detector",
+    "ar": "كاشف ضوئي",
+    "def": "A sensor part used to detect transmitted or reflected light intensity."
+   },
+   {
+    "en": "Infrared Light",
+    "ar": "",
+    "def": "Light wavelength used by sensors to detect oxygenated hemoglobin."
+   },
+   {
+    "en": "Tidal Volume",
+    "ar": "",
+    "def": "The amount of air delivered with each breath cycle."
+   },
+   {
+    "en": "Defibrillator",
+    "ar": "",
+    "def": "Device that delivers an electric shock to restore normal heart rhythm."
+   },
+   {
+    "en": "Paddles",
+    "ar": "",
+    "def": "Electrodes placed on the chest to deliver electrical current."
+   },
+   {
+    "en": "Infusion Pump",
+    "ar": "",
+    "def": "Device that delivers fluids and medications into a patient's body in controlled amounts."
+   },
+   {
+    "en": "Flow Rate",
+    "ar": "",
+    "def": "The speed at which fluid or medication is infused per unit of time."
+   }
+  ]
+ },
+ "cc": {
+  "ar": "تقنيات طوارئ",
+  "en": "Critical Care and Emergency Techniques",
+  "terms": [
+   {
+    "en": "Medical emergency",
+    "ar": "حالة طوارئ طبية",
+    "def": "An acute injury or illness that poses an immediate risk to a person's life or long-term health."
+   },
+   {
+    "en": "Cardiac arrest",
+    "ar": "توقف القلب",
+    "def": "A sudden, unexpected loss of heart function, breathing, and consciousness."
+   },
+   {
+    "en": "Cardiopulmonary resuscitation (CPR)",
+    "ar": "إنعاش قلبي رئوي",
+    "def": "An emergency procedure that can help maintain the flow of oxygen to the brain and vital organs."
+   },
+   {
+    "en": "Defibrillator",
+    "ar": "جهاز مزيل الرجفان",
+    "def": "A device that consists of an electric supply unit and two metal electrodes called paddles to deliver an electric shock."
+   },
+   {
+    "en": "External infusion pump",
+    "ar": "مضخة إحقن خارجي",
+    "def": "A device used to infuse fluids into a patient's body in a controlled manner."
+   },
+   {
+    "en": "Enteral pump",
+    "ar": "مضخة تغذية معوية",
+    "def": "A medical device used to deliver liquid nutrition directly into the gastrointestinal tract."
+   },
+   {
+    "en": "Pocket monitor video laryngoscope",
+    "ar": "منظار حنجري بفيديو وشاشة",
+    "def": "A device that captures pictures and videos in real time to allow intubation."
+   },
+   {
+    "en": "Endotracheal tube",
+    "ar": "أنبوب رغامي",
+    "def": "A flexible plastic tube that is placed through the mouth into the trachea to help a patient breathe."
+   },
+   {
+    "en": "Ambu bag",
+    "ar": "كيس إنعاش يدوي",
+    "def": "A hand-held device commonly used to provide positive pressure ventilation to a patient who is not breathing or not breathing adequately."
+   },
+   {
+    "en": "Acute coronary syndrome",
+    "ar": "متلازمة الشريان التاجي الحادة",
+    "def": "A term used to describe a range of conditions associated with sudden, reduced blood flow to the heart."
+   },
+   {
+    "en": "Pulmonary embolism",
+    "ar": "انسداد رئوي",
+    "def": "A blockage in one of the pulmonary arteries in the lungs, usually caused by blood clots."
+   },
+   {
+    "en": "Cerebral stroke",
+    "ar": "سكتة دماغية",
+    "def": "A medical condition in which poor blood flow to the brain results in cell death."
+   },
+   {
+    "en": "Respiratory failure",
+    "ar": "فشل تنفسي",
+    "def": "A condition in which the respiratory system fails in one or both of its gas exchange functions."
+   },
+   {
+    "en": "Shock",
+    "ar": "صدمة",
+    "def": "A life-threatening medical condition of low blood perfusion to tissues resulting in cellular injury."
+   }
+  ]
+ },
+ "ic": {
+  "ar": "عناية مركزة",
+  "en": "Principles of Intensive Care",
+  "terms": [
+   {
+    "en": "Satellite ICU pharmacy",
+    "ar": "صيدلية فرعية",
+    "def": "A fully equipped satellite ICU pharmacy is necessary if pharmacy services are remote."
+   },
+   {
+    "en": "Infection prevention",
+    "ar": "منع العدوى",
+    "def": "Infection prevention requires careful hand hygiene and adequate isolation facilities."
+   },
+   {
+    "en": "Informed consent",
+    "ar": "موافقة مستنيرة",
+    "def": "All invasive procedures require informed consent."
+   },
+   {
+    "en": "Patient care technician",
+    "ar": "فني رعاية المرضى",
+    "def": "The role of the patient care technician includes assisting with activities of daily living and taking vital signs."
+   },
+   {
+    "en": "Occupational therapist",
+    "ar": "أخصائي علاج وظيفي",
+    "def": "The role of the occupational therapist includes improving upper extremity function and activities of daily living."
+   },
+   {
+    "en": "Speech pathologist",
+    "ar": "أخصائي تخاطب",
+    "def": "The role of the speech pathologist includes evaluating and treating swallowing and communication disorders."
+   },
+   {
+    "en": "Dietitian",
+    "ar": "أخصائي تغذية",
+    "def": "The role of the dietitian includes assessing nutritional status and planning nutritional support."
+   },
+   {
+    "en": "Simulation laboratory",
+    "ar": "معمل محاكاة",
+    "def": "New technologies should be tested in a simulation laboratory before purchase."
+   },
+   {
+    "en": "Intensive Care Unit",
+    "ar": "عناية مركزة",
+    "def": "Specialized hospital ward for critically ill patients requiring continuous monitoring."
+   },
+   {
+    "en": "Infection Control",
+    "ar": "منع العدوى",
+    "def": "Practices and procedures to prevent the spread of infections in healthcare settings."
+   },
+   {
+    "en": "End-of-life Care",
+    "ar": "رعاية الاحتضار",
+    "def": "Support and medical care given during the time surrounding death."
+   },
+   {
+    "en": "Mechanical Ventilation",
+    "ar": "تهوية ميكانيكية",
+    "def": "Use of a machine to support or replace spontaneous breathing."
+   },
+   {
+    "en": "Hemodynamic Monitoring",
+    "ar": "مراقبة الدورة الدموية",
+    "def": "Observation of cardiovascular function and blood flow parameters."
+   }
+  ]
+ },
+ "doc": {
+  "ar": "توثيق",
+  "en": "Documentation and Emergency Report Writing",
+  "terms": [
+   {
+    "en": "Documentation",
+    "ar": "التوثيق الطبي",
+    "def": "A written, legal record of all pertinent interactions with the patient."
+   },
+   {
+    "en": "Record",
+    "ar": "سجل المريض",
+    "def": "Accumulating a patient's health information."
+   },
+   {
+    "en": "Report",
+    "ar": "التقرير الطبي",
+    "def": "Oral or written exchange of information between caregivers."
+   },
+   {
+    "en": "Chart",
+    "ar": "ملف المريض",
+    "def": "Documentation that describes the patient's presenting complaint."
+   },
+   {
+    "en": "Electronic medical record (EMR)",
+    "ar": "السجل الإلكتروني",
+    "def": "A patient medical report from various sources related to the patient."
+   },
+   {
+    "en": "ED",
+    "ar": "قسم الطوارئ",
+    "def": "Emergency department."
+   },
+   {
+    "en": "PCR",
+    "ar": "تقرير حالة الإسعاف",
+    "def": "Pre-hospital care report."
+   },
+   {
+    "en": "ECG",
+    "ar": "رسم القلب",
+    "def": "Electrocardiogram."
+   },
+   {
+    "en": "CPR",
+    "ar": "الإنعاش القلبي",
+    "def": "Cardiopulmonary resuscitation."
+   },
+   {
+    "en": "SOAP method",
+    "ar": "طريقة صواب",
+    "def": "A charting method including Subjective, Objective, Assessment, and Plan."
+   },
+   {
+    "en": "Prefixes",
+    "ar": "بادئة الكلمة",
+    "def": "Word parts that appear at the beginning of a word."
+   },
+   {
+    "en": "Suffixes",
+    "ar": "لاحقة الكلمة",
+    "def": "Word parts placed at the end of words to change the original meaning."
+   },
+   {
+    "en": "Root words",
+    "ar": "جذر الكلمة",
+    "def": "The main part or stem of a word that conveys the essential meaning."
+   },
+   {
+    "en": "SOP",
+    "ar": "الإجراءات المعيارية",
+    "def": "Standard operating procedure."
+   },
+   {
+    "en": "Debriefing",
+    "ar": "جلسة استخلاص",
+    "def": "Reviewing an incident or call after completion."
+   }
+  ]
+ }
+};
+
+
+/* ---------- قاموس المصطلحات: كل المواد ---------- */
+(function () {
+  function bootGloss() {
+    var root = document.getElementById("glossary-root");
+    if (!root) return;
+    if (!window.INST_GLOSS) return;
+    var input = document.getElementById("gloss-q");
+    var countEl = document.getElementById("gloss-count");
+    var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); };
+
+    var subs = [];
+    if (window.TERMS && window.TERMS.length) {
+      subs.push({ id: "pa", label: "تقييم المرضى", terms: window.TERMS.map(function (t) { return { en: t.en, ar: t.ar, def: t.def, gloss: t.gloss || "" }; }) });
+    }
+    Object.keys(window.INST_GLOSS).forEach(function (k) {
+      var s = window.INST_GLOSS[k];
+      subs.push({ id: k, label: s.ar, terms: (s.terms || []).map(function (t) { return { en: t.en, ar: t.ar, def: t.def, gloss: "" }; }) });
+    });
+    if (!subs.length) return;
+
+    var total = subs.reduce(function (a, s) { return a + s.terms.length; }, 0);
+    var head = document.querySelector('.page[data-page="glossary"] .page-head p');
+    if (head) head.textContent = ar(total) + " مصطلح إنجليزي–عربي في " + ar(subs.length) + " مواد. اكتب أي جزء من الكلمة بالإنجليزي أو بالعربي.";
+
+    var cur = subs[0].id;
+
+    var tabs = document.createElement("div");
+    tabs.className = "subject-tabs";
+    tabs.style.cssText = "display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.9rem";
+    tabs.innerHTML = subs.map(function (s) {
+      return '<button type="button" class="btn btn-outline btn-sm" data-gsub="' + s.id + '"' + (s.id === cur ? ' style="background:var(--accent);color:#fff;border-color:var(--accent)"' : "") + ">" + esc(s.label) + " <span style=\"opacity:.7\">" + ar(s.terms.length) + "</span></button>";
+    }).join("");
+    root.parentNode.insertBefore(tabs, root);
+
+    function active() {
+      for (var i = 0; i < subs.length; i++) if (subs[i].id === cur) return subs[i];
+      return subs[0];
+    }
+
+    function render() {
+      var s = active();
+      var q = (input ? input.value : "").trim().toLowerCase();
+      var list = s.terms.filter(function (t) {
+        if (!q) return true;
+        return (t.en + " " + t.ar + " " + t.def + " " + t.gloss).toLowerCase().indexOf(q) !== -1;
+      });
+      if (countEl) countEl.textContent = ar(list.length) + " نتيجة";
+      if (!list.length) {
+        root.innerHTML = '<div class="card"><p style="color:#5C7276">مفيش مصطلح بالكلمة دي في المادة دي. جرّب كلمة تانية أو مادة تانية.</p></div>';
+        return;
+      }
+      root.innerHTML = list.map(function (t) {
+        return '<article class="term-row">' +
+          '<div class="term-head"><b>' + esc(t.en) + '</b><span class="term-ar">' + esc(t.ar) + "</span></div>" +
+          '<p class="term-def">' + esc(t.def) + "</p>" +
+          (t.gloss ? '<p class="term-gloss">' + esc(t.gloss) + "</p>" : "") +
+        "</article>";
+      }).join("");
+    }
+
+    tabs.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-gsub]");
+      if (!b) return;
+      cur = b.getAttribute("data-gsub");
+      Array.prototype.forEach.call(tabs.children, function (c) {
+        var on = c === b;
+        c.style.background = on ? "var(--accent)" : "";
+        c.style.color = on ? "#fff" : "";
+        c.style.borderColor = on ? "var(--accent)" : "";
+      });
+      render();
+    });
+
+    if (input) input.addEventListener("input", render);
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootGloss);
+  else bootGloss();
+})();
