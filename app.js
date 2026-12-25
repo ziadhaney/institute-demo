@@ -1912,3 +1912,86 @@ window.INST_GLOSS = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* patch: جرس الكريسماس يشغّل صوت زياد (bell-audio.js) */
+(function () {
+  "use strict";
+  var audio = null, loading = false, ready = false, failed = false;
+
+  function load(cb) {
+    if (ready) { cb(true); return; }
+    if (failed) { cb(false); return; }
+    if (loading) { setTimeout(function () { load(cb); }, 150); return; }
+    loading = true;
+    var s = document.createElement("script");
+    s.src = "bell-audio.js?v=1";
+    s.onload = function () { loading = false; ready = !!window.BELL_AUDIO; cb(ready); };
+    s.onerror = function () { loading = false; failed = true; cb(false); };
+    document.head.appendChild(s);
+  }
+
+  function oldTone() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ac = new AC();
+      var notes = [659.25, 783.99, 987.77, 1318.51];
+      notes.forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "triangle"; o.frequency.value = f;
+        g.gain.value = 0.0001;
+        o.connect(g); g.connect(ac.destination);
+        var t = ac.currentTime + i * 0.22;
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+        o.start(t); o.stop(t + 0.4);
+      });
+      setTimeout(function () { ac.close(); }, 2000);
+    } catch (e) {}
+  }
+
+  function stop() {
+    if (audio) { try { audio.pause(); audio.currentTime = 0; } catch (e) {} }
+  }
+
+  function play() {
+    if (audio && !audio.paused) { stop(); return; }
+    if (ready && window.BELL_AUDIO) {
+      if (!audio) { audio = new Audio(window.BELL_AUDIO); audio.preload = "auto"; }
+      try { audio.currentTime = 0; } catch (e) {}
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { oldTone(); });
+      return;
+    }
+    load(function (ok) {
+      if (ok && window.BELL_AUDIO) {
+        audio = audio || new Audio(window.BELL_AUDIO);
+        try { audio.currentTime = 0; } catch (e) {}
+        var q = audio.play();
+        if (q && q.catch) q.catch(function () { oldTone(); });
+      } else {
+        oldTone();
+      }
+    });
+  }
+
+  function bind() {
+    var b = document.getElementById("xmas-bell");
+    if (!b || b.dataset.bellBound === "1") return;
+    var fresh = b.cloneNode(true);
+    fresh.dataset.bellBound = "1";
+    b.parentNode.replaceChild(fresh, b);
+    fresh.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); play(); });
+  }
+
+  function boot() {
+    bind();
+    new MutationObserver(function () { bind(); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function () {
+      if (!document.documentElement.classList.contains("xmas")) stop();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    if (localStorage.getItem("xmas-off") !== "1") load(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
