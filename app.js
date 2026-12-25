@@ -1045,7 +1045,7 @@ boot();
   async function saveChatMsg(role, text) {
     try {
       if (!current) return;
-      var r = push(ref(db, "users/" + current.uid + "/chat"));
+      var r = push(ref(db, "users/" + current.uid + "/profile/chat"));
       await set(r, { role: role, text: String(text).slice(0, 2000), ts: Date.now() });
     } catch (e) {}
   }
@@ -1122,6 +1122,36 @@ boot();
         if (b) { e.preventDefault(); send(b.getAttribute("data-say")); }
       }, true);
     }
+
+    /* شيل سطر «واجهة تجريبية» القديم */
+    var page = document.querySelector('.page[data-page="chat"]');
+    if (page) {
+      [].forEach.call(page.querySelectorAll("p, .page-note"), function (p) {
+        if (/واجهة تجريبية|ردود جاهزة|مفيش اتصال بأي خدمة/.test(p.textContent)) {
+          p.textContent = "اسأل في أي حاجة في المنهج — الإجابة بتيجي من Gemini، والمحادثة بتتحفظ في حسابك.";
+        }
+      });
+    }
+
+    /* رجّع آخر الرسايل المحفوظة */
+    (async function () {
+      try {
+        if (!current) return;
+        var snap = await get(ref(db, "users/" + current.uid + "/profile/chat"));
+        var all = snap && snap.val ? snap.val() : null;
+        if (!all) return;
+        var list = Object.keys(all).map(function (k) { return all[k]; })
+          .filter(function (m) { return m && m.text; })
+          .sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); })
+          .slice(-20);
+        if (!list.length) return;
+        log.innerHTML = "";
+        list.forEach(function (m) {
+          bubble(m.role === "assistant" ? "bot" : "user", m.text);
+          history.push({ role: m.role === "assistant" ? "assistant" : "user", text: m.text });
+        });
+      } catch (e) {}
+    })();
 
     bubble("bot", "أهلاً " + ((current && current.name) || "") + "! اسألني في أي حاجة في المنهج — تقييم المريض، الأجهزة، التقنيات، العناية المركزة، التوثيق.");
   }
