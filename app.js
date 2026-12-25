@@ -813,7 +813,16 @@ boot();
     + ".lib-list a:hover{background:#E4EFEF}"
     + ".lib-name{font-size:.92rem;line-height:1.5}"
     + ".lib-meta{font-size:.72rem;color:#5C7276;white-space:nowrap}"
-    + ".lib-folder{margin-top:auto;font-size:.82rem;color:#0F766E;text-decoration:none}";
+    + ".lib-folder{margin-top:auto;font-size:.82rem;color:#0F766E;text-decoration:none}"
+    + ".plan-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}"
+    + ".plan-day{display:flex;gap:.75rem;align-items:flex-start;padding:.6rem .7rem;border-radius:12px;background:#F7FAFA}"
+    + ".plan-when{display:flex;flex-direction:column;align-items:center;min-width:3.2rem;color:#123B3F}"
+    + ".plan-when span{font-size:.72rem;color:#5C7276}"
+    + ".plan-what h4{margin:.25rem 0 .15rem;font-size:1rem}"
+    + ".plan-what p{margin:0;font-size:.82rem;color:#5C7276;line-height:1.6}"
+    + ".plan-links{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.35rem}"
+    + ".plan-link{font-size:.75rem;color:#0F766E;background:#fff;border:1px solid #CFE0E0;padding:.25rem .5rem;border-radius:8px;text-decoration:none}"
+    + ".grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}";
   function injectCss() {
     if (document.getElementById("inst-patch-css")) return;
     var st = document.createElement("style");
@@ -822,7 +831,66 @@ boot();
     document.head.appendChild(st);
   }
 
-  function start() { injectCss(); bootUpdate(); bootLibrary(); }
+
+  /* ٤) صفحة خطة المذاكرة — بتتحقن من غير ما index.html يتغير */
+  function planPage(plan) {
+    var rows = plan.weeks.map(function (w) {
+      var days = w.days.map(function (d) {
+        var links = [];
+        if (d.b) links.push('<a class="plan-link" href="?b=' + d.b + '#qbank">بنك ' + esc(d.subject) + "</a>");
+        links.push('<a class="plan-link" href="#past">امتحانات سابقة</a>');
+        return '<li class="plan-day">' +
+          '<div class="plan-when"><b>' + esc(d.dow) + "</b><span>" + esc(d.date.slice(5).replace("-", "/")) + "</span></div>" +
+          '<div class="plan-what"><span class="chip ' + (d.kind === "حل" ? "chip-ok" : "") + '">' + esc(d.kind) + "</span>" +
+          "<h4>" + esc(d.subject) + "</h4><p>" + esc(d.note || "") + "</p>" +
+          '<div class="plan-links">' + links.join("") + "</div></div></li>";
+      }).join("");
+      return '<article class="card plan-card"><div class="past-top"><div><h3>' + esc(w.label) + "</h3>" +
+        '<span class="en">' + w.days.length + " يوم</span></div></div><ul class=\"plan-list\">" + days + "</ul></article>";
+    }).join("");
+    return '<section class="wrap page-head"><span class="eyebrow">الخطة</span><h1>' + esc(plan.title) +
+      "</h1><p>" + esc(plan.intro) + "</p></section>" +
+      '<section class="section wrap"><div class="grid grid-2">' + rows + "</div></section>";
+  }
+
+  function bootPlan() {
+    var nav = document.querySelector('nav a[data-page-link="summaries"]');
+    if (nav && !document.querySelector('a[data-page-link="plan"]')) {
+      var a = document.createElement("a");
+      a.href = "#plan";
+      a.setAttribute("data-page-link", "plan");
+      a.textContent = "خطة المذاكرة";
+      nav.parentNode.insertBefore(a, nav.nextSibling);
+    }
+    var main = document.getElementById("main") || document.querySelector("main");
+    if (!main || document.querySelector('.page[data-page="plan"]')) return;
+    var page = document.createElement("div");
+    page.className = "page";
+    page.setAttribute("data-page", "plan");
+    page.hidden = true;
+    main.appendChild(page);
+
+    var sc = document.createElement("script");
+    sc.src = "plan.js?v=" + Date.now();
+    sc.onload = function () {
+      if (window.INST_PLAN) page.innerHTML = planPage(window.INST_PLAN);
+    };
+    document.head.appendChild(sc);
+
+    function sync() {
+      var on = location.hash === "#plan";
+      if (on) {
+        [].forEach.call(document.querySelectorAll(".page[data-page]"), function (p) { p.hidden = p !== page; });
+        window.scrollTo(0, 0);
+      } else {
+        page.hidden = true;
+      }
+    }
+    window.addEventListener("hashchange", sync);
+    sync();
+  }
+
+  function start() { injectCss(); bootUpdate(); bootLibrary(); bootPlan(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
