@@ -1821,6 +1821,7 @@ window.INST_GLOSS = {
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
 
+  var ST = { cur: null, i: 0, flipped: false };
   function render(root) {
     var data = Object.assign({}, window.INST_CARDS || {}, window.INST_CARDS2 || {}, window.INST_CARDS3 || {}, window.INST_CARDS4 || {});
     var order = ["pa", "tech", "cc", "ic", "doc", "en"];
@@ -1840,7 +1841,7 @@ window.INST_GLOSS = {
     var head = document.querySelector('.page[data-page="cards"] .page-head p');
     if (head) head.textContent = ar(total) + " بطاقة في " + ar(ids.length) + " مواد. اقرأ السؤال، فكّر، وبعدين اقلب البطاقة تتأكد.";
 
-    var cur = ids[0], i = 0, flipped = false;
+    if (!ST.cur || ids.indexOf(ST.cur) === -1) { ST.cur = ids[0]; ST.i = 0; ST.flipped = false; }
 
     root.innerHTML =
       '<div><div class="qbank-subjects" id="fc-tabs" style="margin-bottom:1rem"></div>' +
@@ -1860,35 +1861,35 @@ window.INST_GLOSS = {
 
     var tabs = root.querySelector("#fc-tabs");
     tabs.innerHTML = ids.map(function (id) {
-      return '<button type="button" class="chip' + (id === cur ? " active" : "") + '" data-id="' + id + '">' + esc(data[id].ar) + "</button>";
+      return '<button type="button" class="chip' + (id === ST.cur ? " active" : "") + '" data-id="' + id + '">' + esc(data[id].ar) + "</button>";
     }).join("");
 
     function paint() {
-      var list = (data[cur] && data[cur].cards) || [];
-      var c = list[i] || { q: "", a: "" };
+      var list = (data[ST.cur] && data[ST.cur].cards) || [];
+      var c = list[ST.i] || { q: "", a: "" };
       root.querySelector("#fc-q").textContent = c.q;
       root.querySelector("#fc-a").textContent = c.a;
-      root.querySelector("#fc-flash").classList.toggle("flipped", flipped);
-      root.querySelector("#fc-count").textContent = "بطاقة " + ar(i + 1) + " من " + ar(list.length) + " · " + data[cur].ar;
+      root.querySelector("#fc-flash").classList.toggle("flipped", ST.flipped);
+      root.querySelector("#fc-count").textContent = "بطاقة " + ar(ST.i + 1) + " من " + ar(list.length) + " · " + data[ST.cur].ar;
     }
 
     tabs.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-id]");
       if (!b) return;
-      cur = b.getAttribute("data-id"); i = 0; flipped = false;
+      ST.cur = b.getAttribute("data-id"); ST.i = 0; ST.flipped = false;
       [].forEach.call(tabs.children, function (c) { c.classList.toggle("active", c === b); });
       paint();
     });
     root.addEventListener("click", function (e) {
-      if (e.target.closest("[data-flip]")) { flipped = !flipped; paint(); }
-      else if (e.target.closest("[data-prev]")) { i = Math.max(0, i - 1); flipped = false; paint(); }
+      if (e.target.closest("[data-flip]")) { ST.flipped = !ST.flipped; paint(); }
+      else if (e.target.closest("[data-prev]")) { ST.i = Math.max(0, ST.i - 1); ST.flipped = false; paint(); }
       else if (e.target.closest("[data-next]")) {
-        var list = (data[cur] && data[cur].cards) || [];
-        i = (i + 1) % list.length; flipped = false; paint();
+        var list = (data[ST.cur] && data[ST.cur].cards) || [];
+        ST.i = (ST.i + 1) % list.length; ST.flipped = false; paint();
       }
     });
     root.addEventListener("keydown", function (e) {
-      if ((e.key === " " || e.key === "Enter") && e.target.closest("[data-flip]")) { e.preventDefault(); flipped = !flipped; paint(); }
+      if ((e.key === " " || e.key === "Enter") && e.target.closest("[data-flip]")) { e.preventDefault(); ST.flipped = !ST.flipped; paint(); }
     });
     paint();
     // لو حصل رسم تاني من السكريبت الأصلي، نرجّع نسختنا (اللي فيها كل المواد)
