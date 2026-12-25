@@ -1821,7 +1821,7 @@ window.INST_GLOSS = {
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
 
-  var ST = { cur: null, i: 0, flipped: false };
+  var ST = (window.__fcState = window.__fcState || { cur: null, i: 0, flipped: false });
   function render(root) {
     var data = Object.assign({}, window.INST_CARDS || {}, window.INST_CARDS2 || {}, window.INST_CARDS3 || {}, window.INST_CARDS4 || {});
     var order = ["pa", "tech", "cc", "ic", "doc", "en"];
