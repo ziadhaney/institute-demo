@@ -2233,3 +2233,49 @@ window.INST_GLOSS = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* patch: شيل آخر النصوص القديمة (قريبًا / واجهة تجريبية) */
+(function () {
+  "use strict";
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  var SUBJ = [
+    { re: /تقييم المريض/, q: 879, ch: 13, cards: 39, sums: 3, exams: 3 },
+    { re: /تقنيات الطوارئ/, q: 508, ch: 10, cards: 20, sums: 2, exams: 9 },
+    { re: /الرعاية المركزة/, q: 377, ch: 24, cards: 40, sums: 2, exams: 3 },
+    { re: /أجهزة الطوارئ/, q: 522, ch: 26, cards: 46, sums: 6, exams: 2 },
+    { re: /توثيق/, q: 112, ch: 9, cards: 17, sums: 1, exams: 1 },
+    { re: /إنجليزي/, q: 0, ch: 0, cards: 182, sums: 1, exams: 0 }
+  ];
+  function boot() {
+    // ١) كروت المواد في الرئيسية
+    [].forEach.call(document.querySelectorAll(".subject-card"), function (card) {
+      var chips = card.querySelector(".chips");
+      if (!chips || !/قريبًا/.test(chips.textContent || "")) return;
+      var h = card.querySelector("h3");
+      if (!h) return;
+      var s = null;
+      for (var i = 0; i < SUBJ.length; i++) if (SUBJ[i].re.test(h.textContent)) { s = SUBJ[i]; break; }
+      if (!s) { chips.remove(); return; }
+      chips.innerHTML = (s.q ? '<span class="chip chip-ok">' + ar(s.q) + " سؤال</span>" : '<span class="chip chip-muted">ملخص + فلاش كار</span>') +
+        '<span class="chip chip-muted">' + ar(s.sums) + " ملخص</span>" +
+        '<span class="chip chip-muted">' + ar(s.cards) + " بطاقة</span>";
+    });
+    // ٢) امتحانات سابقة: شيل الشبكة القديمة اللي فيها «(قريبًا)»
+    [].forEach.call(document.querySelectorAll('.page[data-page="past"] .grid'), function (g) {
+      if (g.id === "library-past") return;
+      if (/قريبًا/.test(g.textContent || "")) g.remove();
+    });
+    // ٣) ملاحظة الملخصات
+    [].forEach.call(document.querySelectorAll('.page[data-page="summaries"] .page-note'), function (p) {
+      if (/واجهة تجريبية|النسخة الكاملة/.test(p.textContent || "")) p.remove();
+    });
+    // ٤) الشات
+    [].forEach.call(document.querySelectorAll('.page[data-page="chat"] p'), function (p) {
+      if (/في النسخة النهائية|واجهة تجريبية/.test(p.textContent || "")) {
+        p.textContent = "تسأل عن تعريف أو خطوات إجراء، والرد بييجي من Gemini من مواد القسم.";
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
