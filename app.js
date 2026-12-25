@@ -1042,10 +1042,14 @@ boot();
     try { return auth.currentUser ? await auth.currentUser.getIdToken() : ""; }
     catch (e) { return ""; }
   }
+  function chatUid() {
+    return (auth && auth.currentUser && auth.currentUser.uid) || (current && current.uid) || "";
+  }
   async function saveChatMsg(role, text) {
     try {
-      if (!current) return;
-      var r = push(ref(db, "users/" + current.uid + "/profile/chat"));
+      var uid = chatUid();
+      if (!uid) return;
+      var r = push(ref(db, "users/" + uid + "/profile/chat"));
       await set(r, { role: role, text: String(text).slice(0, 2000), ts: Date.now() });
     } catch (e) {}
   }
@@ -1136,8 +1140,9 @@ boot();
     /* رجّع آخر الرسايل المحفوظة */
     (async function () {
       try {
-        if (!current) return;
-        var snap = await get(ref(db, "users/" + current.uid + "/profile/chat"));
+        var uid = chatUid();
+        if (!uid) return;
+        var snap = await get(ref(db, "users/" + uid + "/profile/chat"));
         var all = snap && snap.val ? snap.val() : null;
         if (!all) return;
         var list = Object.keys(all).map(function (k) { return all[k]; })
