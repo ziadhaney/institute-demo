@@ -2055,3 +2055,181 @@ window.INST_GLOSS = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* patch: تحديث المواد والنصوص القديمة + حاسبات الأدوات */
+(function () {
+  "use strict";
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstElementChild; }
+
+  var SUBJ = [
+    { re: /تقييم المريض/, q: 879, ch: 13, cards: 39, sums: 3, exams: 3 },
+    { re: /تقنيات الطوارئ/, q: 508, ch: 10, cards: 20, sums: 2, exams: 9 },
+    { re: /الرعاية المركزة/, q: 377, ch: 24, cards: 40, sums: 2, exams: 3 },
+    { re: /أجهزة الطوارئ/, q: 522, ch: 26, cards: 46, sums: 6, exams: 2 },
+    { re: /توثيق/, q: 112, ch: 9, cards: 17, sums: 1, exams: 1 },
+    { re: /إنجليزي/, q: 0, ch: 0, cards: 182, sums: 1, exams: 0 }
+  ];
+
+  function subjects() {
+    var page = document.querySelector('.page[data-page="subjects"]');
+    if (!page) return;
+    [].forEach.call(page.querySelectorAll(".subject-card"), function (card) {
+      var h = card.querySelector("h3");
+      if (!h) return;
+      var s = null;
+      for (var i = 0; i < SUBJ.length; i++) if (SUBJ[i].re.test(h.textContent)) { s = SUBJ[i]; break; }
+      if (!s) return;
+      var chips = card.querySelector(".chips");
+      if (chips) {
+        var out = "";
+        if (s.q) out += '<span class="chip chip-ok">' + ar(s.q) + " سؤال · " + ar(s.ch) + " شابتر</span>";
+        else out += '<span class="chip chip-muted">ملخص + فلاش كار</span>';
+        out += '<span class="chip chip-muted">' + ar(s.sums) + " ملخص</span>";
+        if (s.exams) out += '<span class="chip chip-muted">' + ar(s.exams) + " امتحان سابق</span>";
+        out += '<span class="chip chip-muted">' + ar(s.cards) + " بطاقة</span>";
+        chips.innerHTML = out;
+      }
+      if (!card.querySelector("a.btn")) {
+        var a = el('<a class="btn ' + (s.q ? "btn-primary" : "btn-outline") + '" href="' + (s.q ? "#qbank" : "#cards") + '" style="margin-top:.4rem">' + (s.q ? "افتح بنك الأسئلة" : "افتح فلاش كار إنجليزي") + "</a>");
+        card.appendChild(a);
+      }
+    });
+    var cta = page.querySelector(".cta");
+    if (cta) {
+      var h2 = cta.querySelector("h2"), p = cta.querySelector("p");
+      if (h2) h2.textContent = "بنك الأسئلة جاهز في ٥ مواد";
+      if (p) p.textContent = "٢٣٩٨ سؤال في ٥ مواد، بوضع «اختبر نفسك» — وإنجليزي عندها ملخص وفلاش كار.";
+    }
+  }
+
+  function cleanOld() {
+    // صفحة الملخصات: شيل كروت «قريبًا» القديمة اللي جنب ملفات المكتبة
+    var sp = document.querySelector('.page[data-page="summaries"]');
+    if (sp) {
+      [].forEach.call(sp.querySelectorAll(".grid"), function (g) {
+        if (g.id === "library-sums") return;
+        if (/قريبًا/.test(g.textContent || "")) g.remove();
+      });
+      var p = sp.querySelector(".page-head p");
+      if (p) p.textContent = "ملخصات المعهد لكل المواد (١٥ ملف في ٦ مواد) — بتفتح من هنا على طول.";
+    }
+    var pp = document.querySelector('.page[data-page="past"]');
+    if (pp) {
+      var p2 = pp.querySelector(".page-head p");
+      if (p2) p2.textContent = "١٨ امتحان من سنين سابقة في ٥ مواد، مرتبة مادة مادة — بتفتح من هنا على طول.";
+    }
+    // عن المعهد: شيل وعود «اللي لسه»
+    var ap = document.querySelector('.page[data-page="about"]');
+    if (ap) {
+      [].forEach.call(ap.querySelectorAll("p"), function (p) {
+        var t = p.textContent || "";
+        if (/اللي لسه/.test(t)) p.textContent = "الموقع فيه دلوقتي: بنوك أسئلة ٥ مواد (٢٣٩٨ سؤال)، امتحانات سابقة وملخصات، خطة مذاكرة، فلاش كار، قاموس مصطلحات، وشات بيفهم المنهج.";
+        else if (/بوابة القسم/.test(t)) p.textContent = "الموقع ده بوابة مذاكرة لقسم الطوارئ والرعاية الحرجة: بيجمع المواد وبنك الأسئلة والأدوات في مكان واحد، ونتايجك بتتحفظ في حسابك وتفتحها من أي جهاز.";
+      });
+    }
+    // الشات
+    var cp = document.querySelector('.page[data-page="chat"]');
+    if (cp) {
+      var hp = cp.querySelector(".page-head p");
+      if (hp) hp.textContent = "اسأل عن المنهج والامتحانات، والرد بييجي من Gemini. لازم تكون مسجل دخول، ومحادثتك بتتحفظ في حسابك.";
+      [].forEach.call(cp.querySelectorAll("p"), function (p) {
+        var t = p.textContent || "";
+        if (/واجهة تجريبية|ردود جاهزة|مفيش اتصال بأي خدمة/.test(t)) {
+          p.textContent = "الشات متوصل بـGemini فعلاً وبيحفظ المحادثة في حسابك، وفيه حد ٤٠ رسالة في الساعة.";
+        }
+      });
+    }
+    // كارت الشات في الرئيسية
+    [].forEach.call(document.querySelectorAll(".feature-card"), function (c) {
+      if (c.getAttribute("href") !== "#chat") return;
+      var p = c.querySelector("p");
+      if (p) p.textContent = "تسأل عن المنهج وتاخد رد حقيقي من Gemini — بشرط تسجيل الدخول.";
+    });
+    // الفوتر + العنوان
+    var fn = document.querySelector(".footer-note");
+    if (fn) fn.textContent = "بوابة مذاكرة لطلاب قسم الطوارئ والرعاية الحرجة — السنة الثانية، الترم الأول.";
+    document.title = "المعهد الفني الصحي — قسم الطوارئ والرعاية الحرجة";
+  }
+
+  function calculators() {
+    var page = document.querySelector('.page[data-page="tools"]');
+    if (!page || document.getElementById("calc-wrap")) return;
+    var wrap = el('<div class="section wrap" id="calc-wrap"><h2 style="font-size:1.15rem;margin-bottom:.6rem">حاسبات سريعة</h2><div class="grid grid-3" id="calc-grid"></div></div>');
+    var grid = wrap.querySelector("#calc-grid");
+
+    var box = function (title, inner, fn) {
+      var c = el('<article class="card"><h3 style="font-size:1rem;margin-bottom:.6rem">' + title + "</h3>" + inner + '<div class="calc-out" style="margin-top:.6rem;font-weight:800;color:#0F766E"></div></article>');
+      grid.appendChild(c);
+      fn(c);
+      return c;
+    };
+
+    var sel = function (id, opts) {
+      return '<select id="' + id + '" style="width:100%;padding:.45rem;border:1px solid #CFE0E0;border-radius:10px;margin-bottom:.4rem;font:inherit">' +
+        opts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("") + "</select>";
+    };
+
+    // GCS
+    box("GCS — مقياس جلاسكو للوعي",
+      sel("gcs-e", [[4, "فتح العين تلقائي (4)"], [3, "على الصوت (3)"], [2, "على الألم/الضغط (2)"], [1, "مفيش (1)"]]) +
+      sel("gcs-v", [[5, "متجاوب ومدرك (5)"], [4, "مشوش (4)"], [3, "كلام غير مناسب (3)"], [2, "أصوات غير مفهومة (2)"], [1, "مفيش (1)"]]) +
+      sel("gcs-m", [[6, "بينفذ الأوامر (6)"], [5, "بيتحرك ناحية الألم (5)"], [4, "بيسحب طرفه (4)"], [3, "انثناء غير طبيعي (3)"], [2, "بسط (2)"], [1, "مفيش (1)"]]),
+      function (c) {
+        var out = c.querySelector(".calc-out");
+        function go() {
+          var t = +c.querySelector("#gcs-e").value + +c.querySelector("#gcs-v").value + +c.querySelector("#gcs-m").value;
+          var band = t >= 13 ? "إصابة بسيطة" : (t >= 9 ? "متوسطة" : "شديدة (≤٨)");
+          out.textContent = "المجموع: " + t + " من ١٥ — " + band;
+        }
+        c.addEventListener("change", go); go();
+      });
+
+    // Dose
+    box("حساب الجرعة",
+      '<input id="dose-w" type="number" inputmode="decimal" placeholder="الوزن (كجم)" style="width:100%;padding:.45rem;border:1px solid #CFE0E0;border-radius:10px;margin-bottom:.4rem;font:inherit">' +
+      '<input id="dose-d" type="number" inputmode="decimal" placeholder="الجرعة (مجم/كجم)" style="width:100%;padding:.45rem;border:1px solid #CFE0E0;border-radius:10px;margin-bottom:.4rem;font:inherit">' +
+      '<input id="dose-c" type="number" inputmode="decimal" placeholder="تركيز الأمبول (مجم/مل) — اختياري" style="width:100%;padding:.45rem;border:1px solid #CFE0E0;border-radius:10px;font:inherit">',
+      function (c) {
+        var out = c.querySelector(".calc-out");
+        function go() {
+          var w = parseFloat(c.querySelector("#dose-w").value), d = parseFloat(c.querySelector("#dose-d").value), cc = parseFloat(c.querySelector("#dose-c").value);
+          if (!w || !d) { out.textContent = "اكتب الوزن والجرعة."; return; }
+          var total = w * d;
+          var txt = "الجرعة الكلية: " + (Math.round(total * 100) / 100) + " مجم";
+          if (cc) txt += " = " + (Math.round((total / cc) * 100) / 100) + " مل";
+          out.textContent = txt;
+        }
+        c.addEventListener("input", go); go();
+      });
+
+    // Vitals / MAP
+    box("العلامات الحيوية — MAP",
+      '<input id="vit-s" type="number" inputmode="decimal" placeholder="الضغط الانقباضي (SBP)" style="width:100%;padding:.45rem;border:1px solid #CFE0E0;border-radius:10px;margin-bottom:.4rem;font:inherit">' +
+      '<input id="vit-d" type="number" inputmode="decimal" placeholder="الضغط الانبساطي (DBP)" style="width:100%;padding:.45rem;border:1px solid #CFE0E0;border-radius:10px;font:inherit">' +
+      '<p style="font-size:.78rem;color:#5C7276;margin-top:.5rem">قيم مرجعية للبالغ: نبض ٦٠–١٠٠ · تنفس ١٢–٢٠ · ضغط ٩٠/٦٠–١٢٠/٨٠ · SpO₂ ٩٥–١٠٠٪ · حرارة ٣٦.٥–٣٧.٥°م · MAP ٧٠–١٠٠</p>',
+      function (c) {
+        var out = c.querySelector(".calc-out");
+        function go() {
+          var s = parseFloat(c.querySelector("#vit-s").value), d = parseFloat(c.querySelector("#vit-d").value);
+          if (!s || !d) { out.textContent = "اكتب الضغط الانقباضي والانبساطي."; return; }
+          var map = (s + 2 * d) / 3;
+          var band = map < 65 ? "منخفض (أقل من ٦٥)" : (map <= 100 ? "في المدى الطبيعي" : "مرتفع");
+          out.textContent = "MAP = " + (Math.round(map * 10) / 10) + " مم زئبق — " + band;
+        }
+        c.addEventListener("input", go); go();
+      });
+
+    var host = page.querySelectorAll(".section");
+    if (host.length) host[host.length - 1].parentNode.insertBefore(wrap, host[host.length - 1]);
+    else page.appendChild(wrap);
+  }
+
+  function boot() {
+    try { subjects(); } catch (e) {}
+    try { cleanOld(); } catch (e) {}
+    try { calculators(); } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
