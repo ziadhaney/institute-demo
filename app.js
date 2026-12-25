@@ -1887,6 +1887,7 @@ window.INST_GLOSS = {
       paint();
     });
     root.addEventListener("click", function (e) {
+      if (e.target.closest("[data-flip]") || e.target.closest("[data-next]") || e.target.closest("[data-prev]")) e.stopPropagation();
       if (e.target.closest("[data-flip]")) { ST.flipped = !ST.flipped; paint(); }
       else if (e.target.closest("[data-prev]")) { ST.i = Math.max(0, ST.i - 1); ST.flipped = false; paint(); }
       else if (e.target.closest("[data-next]")) {
@@ -1894,6 +1895,7 @@ window.INST_GLOSS = {
         ST.i = (ST.i + 1) % list.length; ST.flipped = false; paint();
       }
     });
+    root.addEventListener("click", function (e) { if (e.target.closest("[data-id]")) e.stopPropagation(); }, true);
     root.addEventListener("keydown", function (e) {
       if ((e.key === " " || e.key === "Enter") && e.target.closest("[data-flip]")) { e.preventDefault(); ST.flipped = !ST.flipped; paint(); }
     });
