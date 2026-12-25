@@ -1891,6 +1891,14 @@ window.INST_GLOSS = {
       if ((e.key === " " || e.key === "Enter") && e.target.closest("[data-flip]")) { e.preventDefault(); flipped = !flipped; paint(); }
     });
     paint();
+    // لو حصل رسم تاني من السكريبت الأصلي، نرجّع نسختنا (اللي فيها كل المواد)
+    var rerender = null;
+    new MutationObserver(function () {
+      if (root.querySelector("#fc-tabs")) return;
+      if (rerender) return;
+      rerender = setTimeout(function () { rerender = null; render(root); }, 120);
+    }).observe(root, { childList: true });
+
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
