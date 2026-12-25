@@ -1142,7 +1142,11 @@ boot();
     /* رجّع آخر الرسايل المحفوظة */
     (async function () {
       try {
-        var uid = chatUid();
+        var uid = "";
+        for (var i = 0; i < 20 && !uid; i++) {
+          uid = chatUid();
+          if (!uid) await new Promise(function (r) { setTimeout(r, 600); });
+        }
         if (!uid) return;
         var snap = await get(ref(db, "users/" + uid + "/profile/chat"));
         var all = snap && snap.val ? snap.val() : null;
