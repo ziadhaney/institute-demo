@@ -1034,7 +1034,99 @@ boot();
     if (localStorage.getItem(OFF) !== "1") start();
   }
 
-  function start() { injectCss(); bootUpdate(); bootLibrary(); bootPlan(); bootXmas(); }
+
+  /* ٦) الشات: Gemini عبر Cloudflare Worker */
+  var WORKER_URL = "https://institute-chat.zyadabwalhars.workers.dev/";
+
+  async function chatToken() {
+    try { return auth.currentUser ? await auth.currentUser.getIdToken() : ""; }
+    catch (e) { return ""; }
+  }
+  async function saveChatMsg(role, text) {
+    try {
+      if (!current) return;
+      var r = push(ref(db, "users/" + current.uid + "/chat"));
+      await set(r, { role: role, text: String(text).slice(0, 2000), ts: Date.now() });
+    } catch (e) {}
+  }
+
+  function bootChat() {
+    var form = document.getElementById("chat-form");
+    var log = document.getElementById("chat-log");
+    var input = document.getElementById("chat-input");
+    if (!form || !log || !input) return;
+    if (form.dataset.wired === "1") return;
+
+    var fresh = form.cloneNode(true);
+    form.parentNode.replaceChild(fresh, form);
+    form = fresh;
+    form.dataset.wired = "1";
+    input = document.getElementById("chat-input");
+    log.innerHTML = "";
+
+    var history = [];
+
+    function bubble(cls, text) {
+      var d = document.createElement("div");
+      d.className = "msg " + cls;
+      d.textContent = text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+
+    async function send(q) {
+      q = String(q || "").trim();
+      if (!q) return;
+      bubble("user", q);
+      history.push({ role: "user", text: q });
+      saveChatMsg("user", q);
+      var pending = bubble("typing", "بيكتب…");
+      try {
+        var token = await chatToken();
+        if (!token) { pending.className = "msg bot"; pending.textContent = "لازم تسجّل دخول الأول عشان تستخدم الشات."; return; }
+        var res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ idToken: token, messages: history.slice(-12) })
+        });
+        var data = await res.json().catch(function () { return {}; });
+        if (data.reply) {
+          pending.className = "msg bot";
+          pending.textContent = data.reply;
+          history.push({ role: "assistant", text: data.reply });
+          saveChatMsg("assistant", data.reply);
+        } else {
+          pending.className = "msg bot";
+          pending.textContent = data.message || "مش قادر أرد دلوقتي — جرّب تاني بعد شوية.";
+        }
+      } catch (e) {
+        pending.className = "msg bot";
+        pending.textContent = "النت قطع — جرّب تاني.";
+      }
+      log.scrollTop = log.scrollHeight;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var q = input.value;
+      input.value = "";
+      send(q);
+    }, true);
+
+    var sug = document.getElementById("chat-suggest");
+    if (sug) {
+      sug.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-say]");
+        if (b) { e.preventDefault(); send(b.getAttribute("data-say")); }
+      }, true);
+    }
+
+    bubble("bot", "أهلاً " + ((current && current.name) || "") + "! اسألني في أي حاجة في المنهج — تقييم المريض، الأجهزة، التقنيات، العناية المركزة، التوثيق.");
+  }
+
+  function start() { injectCss(); bootUpdate(); bootLibrary(); bootPlan(); bootXmas(); bootChat(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
