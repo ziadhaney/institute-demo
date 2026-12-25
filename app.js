@@ -1130,6 +1130,9 @@ boot();
     /* شيل سطر «واجهة تجريبية» القديم */
     var page = document.querySelector('.page[data-page="chat"]');
     if (page) {
+      [].forEach.call(page.querySelectorAll(".card, .feature-card, .subject-card"), function (c) {
+        if (/مفتوح للكل|هيتشير لشخص واحد/.test(c.textContent || "")) c.remove();
+      });
       [].forEach.call(page.querySelectorAll("span, p, .page-note"), function (p) {
         var t = p.textContent || "";
         if (/تجريبي\s*[·•]\s*ردود جاهزة/.test(t)) { p.textContent = "متصل بـ Gemini"; p.className = "chip chip-ok"; }
