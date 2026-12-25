@@ -1823,6 +1823,12 @@ window.INST_GLOSS = {
 
   var ST = (window.__fcState = window.__fcState || { cur: null, i: 0, flipped: false });
   function render(root) {
+    if (!root.__fcMine) {
+      var fresh = root.cloneNode(false);
+      fresh.__fcMine = true;
+      root.parentNode.replaceChild(fresh, root);
+      root = fresh;
+    }
     var data = Object.assign({}, window.INST_CARDS || {}, window.INST_CARDS2 || {}, window.INST_CARDS3 || {}, window.INST_CARDS4 || {});
     var order = ["pa", "tech", "cc", "ic", "doc", "en"];
     var ids = order.filter(function (id) { return data[id]; });
