@@ -2359,3 +2359,45 @@ window.INST_GLOSS = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* patch: تنسيق ردود الشات (عريض/نقط) بدل النجوم الخام */
+(function () {
+  "use strict";
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function md(t) {
+    var out = esc(t);
+    out = out.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+    out = out.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>");
+    out = out.replace(/^\s*[-*•]\s+/gm, "• ");
+    out = out.replace(/\n/g, "<br>");
+    return out;
+  }
+  function fmt(el) {
+    if (!el || el.nodeType !== 1 || el.dataset.md === "1") return;
+    var cls = (el.className || "").toString();
+    if (cls.indexOf("msg") === -1 || cls.indexOf("user") > -1) return;
+    var t = el.textContent || "";
+    if (!/[*`]/.test(t)) { el.dataset.md = "1"; return; }
+    el.dataset.md = "1";
+    el.innerHTML = md(t);
+  }
+  function boot() {
+    var log = document.getElementById("chat-log");
+    if (!log) { setTimeout(boot, 600); return; }
+    [].forEach.call(log.children, fmt);
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          fmt(n);
+          [].forEach.call(n.children || [], fmt);
+        });
+        if (m.type === "characterData" && m.target && m.target.parentElement) fmt(m.target.parentElement);
+      });
+      [].forEach.call(log.children, fmt);
+    }).observe(log, { childList: true, subtree: true, characterData: true });
+    setInterval(function () { [].forEach.call(log.children, fmt); }, 1500);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
