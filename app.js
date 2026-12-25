@@ -1130,8 +1130,10 @@ boot();
     /* شيل سطر «واجهة تجريبية» القديم */
     var page = document.querySelector('.page[data-page="chat"]');
     if (page) {
-      [].forEach.call(page.querySelectorAll("p, .page-note"), function (p) {
-        if (/واجهة تجريبية|ردود جاهزة|مفيش اتصال بأي خدمة/.test(p.textContent)) {
+      [].forEach.call(page.querySelectorAll("span, p, .page-note"), function (p) {
+        var t = p.textContent || "";
+        if (/تجريبي\s*[·•]\s*ردود جاهزة/.test(t)) { p.textContent = "متصل بـ Gemini"; p.className = "chip chip-ok"; }
+        else if (/واجهة تجريبية|ردود جاهزة|مفيش اتصال بأي خدمة/.test(t)) {
           p.textContent = "اسأل في أي حاجة في المنهج — الإجابة بتيجي من Gemini، والمحادثة بتتحفظ في حسابك.";
         }
       });
