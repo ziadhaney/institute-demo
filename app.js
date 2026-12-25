@@ -822,7 +822,12 @@ boot();
     + ".plan-what p{margin:0;font-size:.82rem;color:#5C7276;line-height:1.6}"
     + ".plan-links{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.35rem}"
     + ".plan-link{font-size:.75rem;color:#0F766E;background:#fff;border:1px solid #CFE0E0;padding:.25rem .5rem;border-radius:8px;text-decoration:none}"
-    + ".grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}";
+    + ".grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}"
+    + "#xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:3}"
+    + ".xmas-hat{margin-inline-start:.35rem;font-size:1.1rem}"
+    + ".xmas-ribbon{position:fixed;top:0;left:0;right:0;text-align:center;font-size:.78rem;padding:.15rem;background:linear-gradient(90deg,#0f766e,#b91c1c);color:#fff;z-index:5}"
+    + ".xmas-bell{position:fixed;bottom:1rem;left:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#0f766e;color:#fff;font-size:1.2rem;cursor:pointer;z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.18)}"
+    + ".xmas-toggle{font:.78rem/1 inherit;color:#0F766E;background:#fff;border:1px solid #CFE0E0;padding:.35rem .6rem;border-radius:8px;cursor:pointer}";
   function injectCss() {
     if (document.getElementById("inst-patch-css")) return;
     var st = document.createElement("style");
@@ -890,7 +895,131 @@ boot();
     sync();
   }
 
-  function start() { injectCss(); bootUpdate(); bootLibrary(); bootPlan(); }
+
+  /* ٥) وضع الكريسماس: تلج + زينة + زرار صوت + إيقاف بزرار واحد */
+  function bootXmas() {
+    var OFF = "inst_xmas_off";
+    var nodes = [];
+    var raf = null;
+
+    function stopAll() {
+      nodes.forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+      nodes = [];
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+    }
+
+    function addToggle() {
+      var footer = document.querySelector(".site-footer .footer-inner") || document.querySelector(".site-footer");
+      if (!footer || document.getElementById("xmas-toggle")) return;
+      var on = localStorage.getItem(OFF) !== "1";
+      var b = document.createElement("button");
+      b.type = "button";
+      b.id = "xmas-toggle";
+      b.className = "xmas-toggle";
+      b.textContent = on ? "إيقاف وضع الكريسماس" : "تشغيل وضع الكريسماس";
+      b.addEventListener("click", function () {
+        if (localStorage.getItem(OFF) === "1") {
+          localStorage.removeItem(OFF);
+          b.textContent = "إيقاف وضع الكريسماس";
+          start();
+        } else {
+          localStorage.setItem(OFF, "1");
+          b.textContent = "تشغيل وضع الكريسماس";
+          stopAll();
+        }
+      });
+      footer.appendChild(b);
+      nodes.push(b);
+    }
+
+    function snow() {
+      var c = document.createElement("canvas");
+      c.id = "xmas-snow";
+      c.setAttribute("aria-hidden", "true");
+      document.body.appendChild(c);
+      nodes.push(c);
+      var ctx = c.getContext("2d");
+      var flakes = [];
+      function size() { c.width = innerWidth; c.height = innerHeight; }
+      size();
+      window.addEventListener("resize", size);
+      for (var i = 0; i < 45; i++) {
+        flakes.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+          r: 1 + Math.random() * 2.4, s: 0.35 + Math.random() * 0.9, d: Math.random() * 6.28 });
+      }
+      function frame() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "rgba(255,255,255,.85)";
+        flakes.forEach(function (f) {
+          f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.4;
+          if (f.y > c.height + 4) { f.y = -4; f.x = Math.random() * c.width; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+        });
+        raf = requestAnimationFrame(frame);
+      }
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) frame();
+    }
+
+    function decor() {
+      var brand = document.querySelector(".site-header .brand, header .brand, .brand");
+      if (brand && !document.getElementById("xmas-hat")) {
+        var s = document.createElement("span");
+        s.id = "xmas-hat";
+        s.className = "xmas-hat";
+        s.textContent = "🎄";
+        brand.appendChild(s);
+        nodes.push(s);
+      }
+      var ribbon = document.createElement("div");
+      ribbon.id = "xmas-ribbon";
+      ribbon.className = "xmas-ribbon";
+      ribbon.textContent = "كل سنة وانت طيب 🎁";
+      document.body.appendChild(ribbon);
+      nodes.push(ribbon);
+    }
+
+    function sound() {
+      if (document.getElementById("xmas-bell")) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.id = "xmas-bell";
+      b.className = "xmas-bell";
+      b.title = "دقّ الجرس";
+      b.setAttribute("aria-label", "دقّ الجرس");
+      b.textContent = "🔔";
+      b.addEventListener("click", function () {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          var ac = new AC();
+          var notes = [659.25, 783.99, 987.77, 1318.51];
+          notes.forEach(function (f, i) {
+            var o = ac.createOscillator(), g = ac.createGain();
+            o.type = "triangle"; o.frequency.value = f;
+            g.gain.value = 0.0001;
+            o.connect(g); g.connect(ac.destination);
+            var t = ac.currentTime + i * 0.22;
+            g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+            o.start(t); o.stop(t + 0.4);
+          });
+          setTimeout(function () { ac.close(); }, 2000);
+        } catch (e) {}
+      });
+      document.body.appendChild(b);
+      nodes.push(b);
+    }
+
+    function start() {
+      if (document.getElementById("xmas-snow")) return;
+      snow(); decor(); sound();
+    }
+
+    addToggle();
+    if (localStorage.getItem(OFF) !== "1") start();
+  }
+
+  function start() { injectCss(); bootUpdate(); bootLibrary(); bootPlan(); bootXmas(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
