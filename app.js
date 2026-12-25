@@ -827,7 +827,14 @@ boot();
     + ".xmas-hat{margin-inline-start:.35rem;font-size:1.1rem}"
     + ".xmas-ribbon{position:fixed;top:0;left:0;right:0;text-align:center;font-size:.78rem;padding:.15rem;background:linear-gradient(90deg,#0f766e,#b91c1c);color:#fff;z-index:5}"
     + ".xmas-bell{position:fixed;bottom:1rem;left:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#0f766e;color:#fff;font-size:1.2rem;cursor:pointer;z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.18)}"
-    + ".xmas-toggle{font:.78rem/1 inherit;color:#0F766E;background:#fff;border:1px solid #CFE0E0;padding:.35rem .6rem;border-radius:8px;cursor:pointer}";
+    + ".xmas-toggle{font:.78rem/1 inherit;color:#0F766E;background:#fff;border:1px solid #CFE0E0;padding:.35rem .6rem;border-radius:8px;cursor:pointer}"
+    + "html.xmas{--bg:#FBF4EF;--muted:#6B5A55;--line:#EFDCD5;--brand:#0F5132;--brand-2:#B91C1C;--brand-soft:#EAF5EE;--accent:#C9A227;--accent-soft:#FBF1D6;--accent-ink:#6B4E00;--ok:#0F5132;--ok-soft:#E7F4EC;--shadow:0 14px 34px -22px rgba(15,81,50,.5)}"
+    + "html.xmas .hero{background-image:linear-gradient(135deg,#0F5132,#B91C1C 70%,#C9A227)}"
+    + "html.xmas .hero h1,html.xmas .hero .lead{color:#FFF8EE}"
+    + "html.xmas .eyebrow{color:#B91C1C}"
+    + "html.xmas .btn-primary{background:#0F5132;border-color:#0F5132}"
+    + "html.xmas .card{border-color:#EFDCD5}"
+    + "html.xmas .site-header{border-bottom:1px solid #EFDCD5}";
   function injectCss() {
     if (document.getElementById("inst-patch-css")) return;
     var st = document.createElement("style");
@@ -903,6 +910,7 @@ boot();
     var raf = null;
 
     function stopAll() {
+      document.documentElement.classList.remove("xmas");
       nodes.forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
       nodes = [];
       if (raf) { cancelAnimationFrame(raf); raf = null; }
@@ -1011,6 +1019,7 @@ boot();
     }
 
     function start() {
+      document.documentElement.classList.add("xmas");
       if (document.getElementById("xmas-snow")) return;
       snow(); decor(); sound();
     }
