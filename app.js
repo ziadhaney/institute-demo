@@ -1,3 +1,58 @@
+/* patch: فلاش كار لكل مادة — البيانات في cards-data.js */
+(function () {
+  "use strict";
+  function boot() {
+    var root = document.getElementById("cards-root");
+    if (!root) return;
+    var sc = document.createElement("script");
+    sc.src = "cards-data.js?v=" + Date.now();
+    sc.onload = function () { render(root); };
+    document.head.appendChild(sc);
+  }
+  function render(root) {
+    var data = window.INST_CARDS || {};
+    var ids = Object.keys(data);
+    if (!ids.length) return;
+    var cur = ids[0], i = 0, flipped = false;
+
+    root.innerHTML =
+      '<div class="fc-wrap"><div class="qbank-subjects" id="fc-tabs"></div>' +
+      '<div class="fc-card" id="fc-card"><div class="fc-q" id="fc-q"></div><div class="fc-a" id="fc-a" hidden></div></div>' +
+      '<div class="fc-bar"><button type="button" class="btn btn-primary" id="fc-flip">اقلب الكارت</button>' +
+      '<button type="button" class="btn" id="fc-next">التالي</button>' +
+      '<span class="fc-count" id="fc-count"></span></div></div>';
+
+    var tabs = root.querySelector("#fc-tabs");
+    tabs.innerHTML = ids.map(function (id) {
+      return '<button type="button" class="chip' + (id === cur ? " active" : "") + '" data-id="' + id + '">' + data[id].ar + "</button>";
+    }).join("");
+    tabs.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-id]");
+      if (!b) return;
+      cur = b.getAttribute("data-id"); i = 0; flipped = false;
+      [].forEach.call(tabs.children, function (c) { c.classList.toggle("active", c === b); });
+      paint();
+    });
+
+    function paint() {
+      var list = data[cur].cards || [];
+      var c = list[i] || { q: "", a: "" };
+      root.querySelector("#fc-q").textContent = c.q;
+      var a = root.querySelector("#fc-a");
+      a.textContent = c.a; a.hidden = !flipped;
+      root.querySelector("#fc-count").textContent = (i + 1) + " / " + list.length + " · " + data[cur].ar;
+      root.querySelector("#fc-flip").textContent = flipped ? "اقلب" : "اعرض الإجابة";
+    }
+    root.querySelector("#fc-flip").addEventListener("click", function () { flipped = !flipped; paint(); });
+    root.querySelector("#fc-next").addEventListener("click", function () {
+      var list = data[cur].cards || [];
+      i = (i + 1) % list.length; flipped = false; paint();
+    });
+    paint();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
 /* patch: يشيل كارت «مفتوح للكل» وينسّق ردود الشات */
 (function () {
   "use strict";
