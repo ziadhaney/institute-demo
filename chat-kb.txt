@@ -1,0 +1,565 @@
+@pa|1|التقييم الصحي وأخذ التاريخ المرضي|Overview about health assessment and history taking
+- Define Assessment. => A dynamic, continuous process of collecting, verifying and organizing information about a person in a particular context.
+- Define Ongoing or partial/shift assessment. => A repeat assessment taken at the start of each shift, used to develop the care plan.
+- Define initial health assessment. => A comprehensive admission assessment that establishes baseline data.
+- Define Emergency Assessment. => A very rapid assessment in a life-threatening situation, prioritizing preservation of life.
+- Define Focused or problem oriented assessment. => A detailed assessment of the body systems related to the presenting problem.
+- Define Time-lapsed Reassessment. => A reassessment after the initial assessment to evaluate changes, often compared with baseline after a substantial interval.
+- Define Objective data. => Signs or overt data that can be observed, measured or verified.
+- Define Data collection. => Systematically and continuously gathering information about a client's health status.
+@pa|2|الفحص البدني|Physical examination
+- Define Physical examination. => Systematic head-to-toe collection of objective data to complete assessment and detect problems.
+- Define Inspection. => Systematic visual examination of the patient, using sight to gather data.
+- Define Palpation. => Examination by touch with the hands.
+- Define Percussion. => Striking or tapping the body surface to elicit a characteristic sound.
+- Define Auscultation. => Listening to sounds produced inside the body to assess their presence and quality.
+- Define Olfaction. => Using smell to gather information about the patient's health.
+- Define General survey. => An overall head-to-toe review and visual observation of the patient.
+- Guidelines of physical examination…………………………………………………,……… ……………………………………………………………………… …………………………………………,………………… => Approach calmly, provide privacy, use appropriate infection precautions, position and drape the patient, work gently and systematically, prioritize at-risk systems if ser
+@pa|3|تقييم الجلد ومشتقاته|Integumentary system assessment
+- Define Primary lesions. => Lesions appearing in response to an internal or external change, not altered by trauma.
+- Define Cyanosis. => A bluish discolouration. The respiratory chapter distinguishes central cyanosis from peripheral cyanosis.
+- Define Secondary lesions. => Lesions developing from changes in primary lesions or external causes, such as trauma, infection or scratching.
+- Define Ecchymosis. => A round or irregular flat purplish bruise beneath the skin, larger than 1 cm.
+- Define Scar. => Formation of dense connective tissue in a healed wound or surgical incision.
+- Define Jaundice. => No confirmed answer found in the supplied textbook.
+- Define Alopecia. => No confirmed answer found in the supplied textbook.
+- Types of lesions…………………,…………………. => Primary and secondary lesions.
+@pa|4|تقييم الرأس والرقبة|Head and neck assessment
+- Define Ptosis. => Paralytic drooping of the upper eyelid.
+- Define Exophthalmos. => Bulging of the eyeball.
+- Define Candidiasis. => An oral fungal infection indicated by white patches.
+- Define Battle's sign. => Ecchymosis behind the ear.
+- Causes of Alopecia may be …………,………..,……….. => Scarring: injury such as burns or radiation. Non-scarring: hormonal changes, medications, infectious diseases or thyroid disease.
+- The ear consisted…………,………..,……….. => External ear, middle ear, inner ear.
+- A fall with unequal pupils may indicate: => Brain herniation
+- Yellow sclera indicates: => Jaundice
+@pa|5|تقييم الجهاز العصبي|Nervous system assessment
+- Nervous System examination includes: …………,……….., ……….. => Mental status exam, cranial nerve assessment, motor assessment, sensory assessment and reflex testing.
+- A complete neurologic assessment consists of (five steps) ………………. => Mental status exam, cranial nerve assessment, motor assessment, sensory assessment and reflex testing.
+- Level of consciousness is measured by…………… => Glasgow Coma Scale (GCS).
+- Glasgow Coma Scale (GCS) consists of _____, _____ and _____. => Eye opening, verbal responsiveness and motor responsiveness.
+- Normal Glasgow Coma Scale grade is _____. => Normal conscious range in the textbook: 14–15. The scale’s maximum score is 15.
+- Hemiplegia is…………………………………………… => Paralysis on one side of the body.
+- Abnormal tone is described as: ………,.………,…….. => Hypotonia (flaccidity), hypertonia (spasticity), and dystonia.
+- Ataxia………………………………………………… => Lack of coordination of movement.
+@pa|6|تقييم الجهاز التنفسي|Respiratory system assessment
+- Define Sleep apnea. => Sleep Apnea is the cessation of airflow for more than 10 seconds more than 10 times a night during sleep. It is caused by airway obstruction (e.g. obesity with upper narr
+- Define Hemoptysis. => sputum with blood (seen on TB, PE and lung cancer)
+- Define Dyspnea. => ‫بنك أسيوط‬: Difficulty in breathing.
+- Define Tachypnea. => Tachypnea is rapid, shallow breathing and is seen in patients with restrictive lung disease such as kyphosis, and in situations where pleuritic chest pain prohibits full 
+- Define Hyperpnea. => Hyperpnea is a rapid deep breathing, occurs as a result of physical exercise, anxiety, and metabolic acidosis.
+- Define Hyperventilation. => Hyperpnea or hyperventilation is a rapid deep breathing, occurs as a result of physical exercise, anxiety, and metabolic acidosis.
+- Define Kussmal respiration. => It is characterized by deep breathing, occurs in patients with diabetic acidosis and coma.
+- Define Bradypnea. => Bradypnea is a slow respiratory rate than normal, and is seen in patients with drug-induced respiratory depression, and increased intracranial pressure.
+@pa|7|تقييم جهاز القلب والأوعية الدموية|Cardiovascular system assessment
+- Define Tachycardia. => Tachycardia is abnormal increase in HR greater than 100 b/m.
+- Define Bradycardia. => Bradycardia is abnormal decrease in HR less than 60 b/m.
+- Define Pulse pressure. => Pulse pressure is the difference between the systolic and the diastolic pressures = 30 to 40 mm Hg. It is a reflection of stroke volume, ejection velocity, and systemic v
+- Define Pulse deficit. => Pulse deficit is a difference between the apical rate and the peripheral rate.
+- Lubricant used for………………………………… => the rectal examination (a gloved, lubricated index finger is inserted into the rectum)
+- Common clinical manifestations of cardiovascular………,……………,…………,.......... => Dyspnea, chest pain, edema/ascites, palpitation, fatigue, syncope and fainting, cyanosis, clubbing of fingers
+- Common clinical manifestations of cardiovascular disorders include ………. , ……… , ………and………… => Dyspnea, chest pain, edema/ascites, palpitation (and fatigue, syncope and fainting, cyanosis, clubbing of fingers)
+- Duration of pain in angina pectoris is…………..while in myocardial infarction is…………… => Angina pectoris: 5–15 min. Myocardial infarction: <15 min (as printed in the book)
+@pa|8|تقييم الجهاز الهضمي|Gastrointestinal system assessment
+- Define Diarrhea. => Diarrhea: an abnormal increase in the frequency and liquidity of the stool.
+- Define Constipation. => Constipation: a decrease in the frequency of stool, or stools that is hard and dry.
+- Define Belching. => Belching: the expulsion of gas from the stomach through the mouth.
+- Define Flatulence. => Flatulence: the expulsion of gas from the rectum.
+- Define Hematemesis. => Hematemesis: vomiting with blood, fresh or coffee-ground if retained.
+- Define Melena. => Melena: stool with blood, a tarry-black color in case of upper GIT bleeding.
+- Define Bruit. => Bruit: a swishing or buzzing sound that indicates turbulent blood flow.
+- Define Murphy's sign. => Murphy's sign is positive in cholecystitis: pain is present on deep inspiration when an inflamed gallbladder is palpated by pressing the fingers under the rib cage.
+@pa|9|تقييم الجهاز البولي|Urinary system assessment
+- Define Frequency. => Frequency means increased incidence of urination. It is a sign of acutely inflamed bladder, excess fluid intake, and intake of bladder irritants.
+- Define Anuria. => Anuria means no urination or urine output <100 ml in 24-hr. It occurs in acute kidney injury, end-stage kidney disease and bilateral ureteral obstruction.
+- Define Dysuria. => Dysuria means painful or difficult urination. It is a sign of urinary tract infection and cystitis.
+- Define Enuresis. => Enuresis means involuntary nocturnal urination. It is a symptom of lower urinary tract disorder.
+- Define Urgency. => Urgency is a sudden, compelling urge to urinate. It may occur with irritation and/or inflammation of the bladder wall and in cystitis.
+- Define Hematuria. => Hematuria means blood in the urine. It is a sign of cancer of genitourinary tract, blood incompatibility, urinary tract infection, stones in kidney or ureter and occurs w
+- Define Hesitancy. => Hesitancy means delay or difficulty in initiating urination. It occurs with partial urethral obstruction and benign prostatic hyperplasia.
+- Define Nocturia. => Nocturia means frequency of urination at night. It is a sign of heart failure, diabetes mellitus, finding after renal transplant, excessive evening and nighttime fluid in
+@pa|10|تقييم الجهاز العضلي الهيكلي|Musculoskeletal system assessment
+- Define Contracture. => Contracture is a resistance of movement of muscle or joint as a result of fibrosis of supporting soft tissues. It is a sign of shortening of muscle or incorrect positioni
+- Define Crepitation. => Crepitation (crepitus) is a frequent, audible crackling sound with palpable grating that accompanies movement. It is a sign of fracture or dislocation.
+- Define Ankylosis. => Ankylosis is stiffness and fixation of a joint. It is a sign of chronic joint inflammation and destruction (e.g., rheumatoid arthritis).
+- Define Dislocation. => Dislocation is a separation of two bones from their normal position within a joint.
+- Define Atrophy. => Atrophy is a flabby appearance of muscle leading to decreased function and tone. It is a sign of muscle denervation, contracture, and prolonged disuse as a result of immo
+- Define Myalgia. => Myalgia is a general muscle tenderness and pain as a result of chronic rheumatic syndromes, overuse, injury, or strain.
+- Define Subluxation. => Subluxation is partial dislocation of joint as a result of instability of joint capsule and supporting ligaments due to trauma.
+- Define Paresthesia. => Paresthesia is numbness and tingling, often described as a “pins sensation as a result of compromised sensory nerves, often due to edema in a closed space such as a cast 
+@pa|11|تقييم الثدي والجهاز الليمفاوي|Breast and lymphatic system assessment
+- Define Galactorrhea. => Galactorrhea is persistent milk secretion whether or not the woman is breast-feeding or not.
+- Define Gynecomastia. => Gynecomastia is noncancerous increase in the size of male breast tissue in which a smooth, firm, movable disc of glandular tissue may be seen in one breast during puberty
+- List: Four Diagnostic Studies For Breast Assessment => Mamogram, breast ultrasound, breast biopsy, PET scan
+- Give an account of: Diagnostic Studies for Breast Assessment => Mamogram; breast ultrasound; breast biopsy; PET scan.
+- Differentiate between: Malignant and benign breast tumors => Malignant tumors are usually unilateral, with irregular, poorly delineated borders, hard, non tender and fixed to underlying tissues. Benign breast tumors are usually 1- 
+@pa|12|تقييم مريض الرضوح|Trauma patient assessment
+- Define Impalpable pulse. => A pulse that cannot be felt: if the radial pulse is absent, a more proximal artery (femoral, carotid) is checked
+- Define Glasgow coma scale. => The Glasgow Coma Scale (GCS) is an objective and universally comparable way of quantifying the conscious level of a patient. It combines scores assigned to three physiolo
+- Define Primary survey. => The primary survey is the initial assessment of a major trauma patient, designed to identify immediate life threatening problems.
+- Define Secondary survey. => The secondary survey is a head-to-toe examination of the patient looking for other injuries, which are not life threatening.
+- Define Tertiary survey. => The tertiary survey is a repetition of the secondary survey that again aims to pick up ‘missed’ injuries. This may occur on multiple occasions over the days following inj
+- Pre-hospital report in-trauma patient assessment include…………..,………….., …………….., …………………., ………….., …………., …………. => MIST AMPLE: Mechanism of injury, Injuries sustained, Signs, Treatment and trends in the vital signs, Allergies, Medications, Past medical history, Last ate / LMP, Events
+- AVPU assess level of consciousness; what is the AVPU? A…………., V……………., P…………., U…………………. => A: Alert; V: responds to Voice; P: responds to Painful stimulus; U: Unresponsive even to painful stimulus
+- Assessment of circulation include …………., ……………………., …………., ……………,, ………………. => looking for external hemorrhage and applying manual pressure; observing skin color, temperature and capillary refill; feeling and measuring the pulse; taking the blood pr
+@pa|13|التقييم قبل وبعد الجراحة|Preoperative and postoperative assessment
+- Preoperative patient assessment include ………….,…………… => psychological assessment; subjective data (health history); objective data (physical examination)
+- Subjective data in preoperative assessment include…………., ………………, ……………………, ………………………… => past health history; medications; allergies; review of systems
+- Cardiovascular System examination includes …………,……….,………… => edema (including dependent areas); neck veins for distention; bilateral baseline blood pressures; pulses (apical, radial and pedal) for rate, rhythm and quality
+- Surgical Site assessment include…………………………, …………………………. => The condition of any dressings, and the type and amount of any drainage.
+- List: Common preoperative laboratory and diagnostic tests? => No confirmed answer found in the supplied textbook.
+- Central nervous system manifestations include all except: => hypotension
+- Respiratory system manifestations include all except : => delayed capillary refill
+- Absent dorsalis pedis pulse indicates: => PE
+@tech|1|Pulse Oximeter|Pulse Oximeter
+- Pulse oximeter => A test used to measure the oxygen level (oxygen saturation) of the blood. It is an easy, painless measure of how well oxygen is being sent to parts of the body furthest f
+- Oxygen saturation => The percentage of the hemoglobin binding sites that are carrying oxygen; when all the binding sites are carrying oxygen the hemoglobin is said to have a saturation of 100
+- SaO2 => Percent oxygen saturation of hemoglobin in arterial blood: the percentage of hemoglobin in arterial blood that is bound with oxygen. (bank answer)
+- SvO2 => Percent oxygen saturation of hemoglobin in venous blood. (bank answer)
+- SpO2 => The oxygen saturation of hemoglobin in arterial blood as determined by a pulse oximeter. (bank answer)
+- HbO2 => The concentration of oxygenated hemoglobin. (bank answer)
+- Hb (deoxygenated hemoglobin) => The concentration of deoxygenated hemoglobin. (bank answer)
+- Transmission probe => A probe in which the light emitter and the sensor are placed opposite each other on pulsatile tissue, such as a digit or an ear. (bank answer)
+@tech|2|Blood/Fluid Warmer|Blood/Fluid Warmer
+- Blood/fluid warmer => A device that heats blood or fluids prior to transfusion into a patient. It is used at the risk of hypothermia, or for transfusion of a large volume of cold fluids. (bank
+- Warming cabinet => A device designed for use in hospitals in operating theatres, accident and emergency departments and maternity delivery suites, suitable for warming bottles, bags of flui
+- In-line warming => A device that holds an infusion bag of blood, fluids or solutions and heats it to a set point that will be safe for the patient before running it through an infusion pump
+- Blood warmer => A device designed to prevent heat loss, and to protect patients who need blood transfusion from the risk of shock. (bank answer)
+- Warming basket => The container in the blood warmer, made of polypropylene, that holds the blood bag. (bank answer)
+- What are the methods of heating that are used to warm blood and IV solutions? => 1. Dry heat: blood/fluid warming takes place through conduction between heated plates and the fluid. 2. Counter current warmer: a circulating fluid is heated to the requi
+- What are the factors that control the temperature of the fluid entering the patient in an in-line warming mach => 1. The initial temperature of the fluid. 2. The temperature setting of the heat source. 3. The duration of time the fluid spent in the heat exchanger, which depends on th
+- Compare between warming cabinets and in-line warming according to the indication of use. => Warming cabinet: designed for use in hospitals in operating theatres, accident and emergency departments and maternity delivery suites, suitable for warming bottles, bags
+@tech|3|Electrocardiograph|Electrocardiograph
+- Electrocardiogram (ECG or EKG) => A diagnostic tool that is routinely used to assess the electrical and muscular functions of the heart. It is the record of the electrical cardiac potential as a function 
+- Where will lead placement be in three and five lead ECG? => Three lead: RA - RED: under the right clavicle near the right shoulder, within the rib cage frame. LA - YELLOW: under the left clavicle near the left shoulder, within the
+- Enumerate 4 building blocks of ECG and explain their importance. => 1. Defibrillator protection: to prevent the high-voltage defibrillation discharge from damaging sensitive electronic components. 2. Lead-off detector: detects when an ele
+- What are the functions of the signal processor of ECG? => Some common features of signal processing are: 1. Heart rate detection and alarm 2. Pacemaker pulse detection 3. Waveform measurement: PR interval, QRS duration, etc. 4. 
+- What are the types of surface ECG electrodes? => 1. Metal-plate electrode, used for application to the limbs. 2. Suction cup electrodes, often used for precordial (chest) ECG and for short periods only. 3. Long-term use
+- Compare between Holter and event ECG monitor. => Holter monitor: a small, wearable device that records a continuous ECG, usually for 24 to 48 hours. Event monitor: a portable device like a Holter monitor, but it records
+- Discuss normal ECG waves in relation to the cardiac cycle. => 1. The P wave precedes the depolarization of the atria. 2. The PQ (or PR) interval is a measure of the elapsed time from the onset of atrial depolarization to the beginni
+- What can be detected by using ECG? => 1. The underlying rate and rhythm mechanism of the heart. 2. Arrhythmias. 3. Evidence of damage to the various parts of the heart muscle. 4. Hypertrophy of the heart musc
+@tech|4|Traction|Traction
+- Traction => The act of drawing or pulling, and relates to forces applied to the body to stretch a given part or to separate two or more parts. It is often done using ropes, pulleys a
+- Skin traction => Far less invasive than skeletal traction. It involves applying splints, bandages or adhesive tapes to the skin below the fracture to stabilize it. (bank answer)
+- Skeletal traction => Involves the insertion of pins, wires or screws into a bone below the fracture site. In the case of cervical traction, tongs or halos are applied directly to the skull. (
+- What are the purposes of traction? => Traction is used to: 1. Stabilize and realign bone fractures, such as a broken arm or leg. 2. Help reduce the pain of a fracture before surgery. 3. Treat bone deformities
+- What are the types of traction? => 1. Skeletal traction 2. Skin traction (bank answer)
+- What are the types of traction systems? => 1. Mechanical traction 2. Autotraction 3. Manual traction (bank answer)
+- What are the safety precautions when you apply traction? => 1. Skin traction cannot be applied over an open wound. 2. Skin traction may be contraindicated in patients with abrasions, lacerations or superficial infections in the im
+- Traction ______. => is the act of drawing or pulling, and relates to forces applied to the body to stretch a given part or to separate two or more parts (bank answer)
+@tech|5|Nasogastric Tube|Nasogastric Tube
+- A nasogastric (NG) tube => A common procedure that provides access to the stomach for diagnostic and therapeutic purposes. The tube is passed through the nasal passages, via the esophagus, into the
+- Suction => A necessary process to decompress the gastrointestinal tract: the process of moving fluid from an area of high pressure to an area of low pressure. (bank answer)
+- Miller-Abbott tube => A long, double-lumen rubber tube. One lumen leads to a rubber bag that can be filled with air or fluid to provide a larger object at the end, so that peristalsis can adva
+- Levin tube => A rubber or plastic tube that has a single lumen. It can be used for suction or feeding, and causes some irritation to the nares and to the throat. (bank answer)
+- Cantor tube => A long, single-lumen rubber tube with a rubber bag attached to its distal tip. It is usually inserted by a physician. (bank answer)
+- Ewald tube => A special purpose nasogastric tube that has a large lumen. (bank answer)
+- What are the types of nasogastric tube according to duration of use, diameter and characteristics? => According to duration of use: short term use tubes (designed to be used for a period of up to 7 days) and long term use tubes. According to diameter: wide-bore nasogastri
+- Enumerate the special purpose nasogastric tubes. => 1. Ewald tube: has a large lumen. 2. Miller-Abbott tube: a long, double-lumen rubber tube. 3. Cantor tube: a long, single-lumen rubber tube with a rubber bag. (bank answe
+@tech|6|Tonometer|Tonometer
+- A tonometer => A tool used to measure the pressure inside the eye (intraocular pressure, IOP), to examine the health of the eyes and the optic nerve. (bank answer)
+- Intraocular pressure (IOP) => Describes the tension exerted by the aqueous humor in the intraocular tissue, and reflects the balance between its production and drainage. (bank answer)
+- What are the contraindications of tonometry? => 1. Ruptured globe: avoid tonometry in the setting of a ruptured globe, or suspicion of one. 2. Infection (relative): when an infection such as keratoconjunctivitis is sus
+- Enumerate the types of tonometers. => Goldmann applanation, ocular response analyzer (ORA), non-contact, pneumotonometer, rebound (I-care), dynamic contour (DCT), pressure phosphene, Tono-Pen, Perkins and Sch
+- Intraocular pressure describes the tension exerted by the ______ in the intraocular tissue. => aqueous humor (bank answer)
+- IOP is considered to range from ______ to ______ mmHg. => 10; 22 (bank answer)
+@tech|7|Automated Medication Dispensing Systems|Automated Medication Dispensing Systems
+- What are the types of drawers of automated dispensing cabinets? => Locked-lidded drawers, which provide a high level of security by allowing access to only one pre-selected medication at a time; and high-capacity, low-security matrix dra
+@tech|8|Ultrasound|Ultrasound
+- Ultrasound => One technique for collecting anatomical and physiological information from within the human body. (bank answer)
+- Explain axial resolution. => Axial resolution refers to the ability of the ultrasound machine to distinguish two separate structures that lie on top of one another and in a parallel plane to the ultr
+@tech|9|Vascular Doppler|Vascular Doppler
+- Vascular Doppler ultrasound => A noninvasive diagnostic test used to determine the amount of blood flow moving through blood vessels. (bank answer)
+- What does the size of the Doppler signal depend on? => 1. Blood velocity 2. Ultrasound frequency 3. Sensitivity to flow, or better penetration 4. The angle of insonation (bank answer)
+- Doppler ultrasound is: => an ultrasound technique used to evaluate the blood flow through the vessel
+@tech|10|Defibrillators|Defibrillators
+- Defibrillator => A device used in the treatment of cardiac arrhythmias, especially ventricular fibrillation (VF) and pulseless ventricular tachycardia (VT). It restores a normal heartbeat
+- What are the indications of defibrillation? => 1. Pulseless ventricular tachycardia (VT) 2. Ventricular fibrillation (VF) 3. Cardiac arrest due to, or resulting in, VF (bank answer)
+- What are the indications of synchronized cardioversion? => 1. Supraventricular tachycardia (atrioventricular nodal reentrant tachycardia and atrioventricular reentrant tachycardia) 2. Atrial fibrillation 3. Atrial flutter (types 
+- Explain the theory of operation of a defibrillator. => Defibrillators deliver a brief electric shock to the heart, suddenly causing depolarization of all muscle cells. This allows them to enter their refractory period togethe
+- What are the types of defibrillators? => 1. Manual defibrillator: external manual defibrillator and internal manual defibrillator. 2. Automated external defibrillator (AED). Defibrillators can be external, weara
+- What are the three basic modes of operation of a manual defibrillator? => 1. Synchronized cardioversion 2. External defibrillation (unsynchronized cardioversion) 3. Internal defibrillation (open-heart) (bank answer)
+- Defibrillators deliver a ______ to the heart. => brief electric shock (bank answer)
+- From the types of defibrillators: ______ and ______. => manual defibrillator; automated external defibrillator (AED) (bank answer)
+@tech|11|Incubator|Incubator
+- Incubator => A medical device necessary for premature newborns and ill infants, to provide them with a suitable nourishing, protective and controlled environment. (bank answer)
+- What are the indications of incubation? => 1. All premature babies 2. For prevention of body temperature drop shortly after delivery 3. Pre-operative and post-operative intensive care in neonatal surgery 4. Babies
+- What are the functional components of infant incubators? => 1. Skin or air temperature sensors 2. Proportional heating control 3. Oxygen sensor, regulator and supply 4. Humidity sensor and water reservoir 5. Alarms 6. Independent 
+- What are the modes of control in infant incubators? => 1. Skin temperature (servo / automatic) control, in which a skin temperature sensor is placed on the abdominal wall between the umbilicus and the xiphisternum. 2. Air tem
+- What are the safety precautions during the use of infant incubators? => 1. Preheat the incubator before use, until temperature and humidity are stabilized. 2. Position the incubator away from bright lights or direct sunlight. 3. Babies are ke
+- Where are incubator settings found? => In neonatal intensive care units (NICU), birthing centers and pediatric hospitals. (bank answer)
+- In the closed type, the infant is kept inside the box, so the risk of infection is ______. => minimum (bank answer)
+- The default air temperature in the incubator is ______. => 35 degrees C (bank answer)
+@tech|12|Infant Radiant Warmer|Infant Radiant Warmer
+- Infant radiant warmer => A warmer used for critically ill newborns who require resuscitation or procedures, and who need accessibility. (bank answer)
+- What are the safety precautions of the infant radiant warmer? => 1. Radiant warmers should be employed only when there is a simultaneous need for open access and supplemental heat. 2. Infants should be closely monitored with frequent t
+@tech|13|Ventilator|Ventilator
+- Ventilator => A device that aids patients who cannot breathe on their own, or who require assistance to maintain a sufficient level of ventilation. (bank answer)
+- What are the indications of mechanical ventilation? => Laboratory criteria: Blood gases: PaO2 less than 55 mmHg, PaCO2 more than 50 mmHg and pH less than 7.32. Pulmonary function tests: vital capacity less than 10 mL/kg, nega
+- What are the parameters that control ventilation? => Ventilation is controlled by four parameters: pressure, flow, volume and time. (bank answer)
+- What are the modes of operation of a ventilator? => 1. Mandatory (controlled) ventilation mode: used for patients who are incapable of breathing on their own. 2. Assisted and spontaneous modes: used for patients who are on
+- What are the emergency modes of a ventilator? => 1. Apnea ventilation emergency mode: delivers preset ventilation when apnea (temporary cessation of breathing) is detected. 2. Backup ventilation emergency mode: should t
+- What is the patient-ventilator connection? => A positive pressure ventilator uses a mask, an endotracheal tube or a tracheostomy tube to connect the machine to the patient's airway. (book p. 104)
+- The laboratory criteria for mechanical ventilation are, in blood gases: PaO2 ______ mmHg, PaCO2 ______ mmHg an => less than 55; more than 50; less than 7.32 (bank answer)
+- In pulmonary function tests, mechanical ventilation is indicated when vital capacity is less than ______, nega => 10 mL/kg; 25 cm water; 10 mL/kg (bank answer)
+@tech|14|Pacemaker|Pacemaker
+- Pacemaker => A small device that is placed in the chest or abdomen to help control abnormal heart rhythms. The device uses electrical pulses to prompt the heart to beat at a normal ra
+- Twiddler's syndrome => An often overlooked cause of pacemaker malfunction. (bank answer)
+- Sick sinus syndrome => Damage to the heart's natural pacemaker that can also cause the heart to switch between slow and fast rhythms. (bank answer)
+- Tachycardia => A heartbeat that is too fast. (bank answer)
+- What are the two main types of programming for pacemakers? => 1. Demand pacing 2. Rate-responsive pacing (bank answer)
+- Where does the heart's electrical signal begin, and how does it travel? => Each electrical signal normally begins in a group of cells called the sinus node, or sinoatrial (SA) node. The signal then spreads from the top of the heart to the bottom
+- What arrhythmias is a pacemaker used to treat? => Tachycardia, bradycardia and heart block. (bank answer)
+- When are temporary pacemakers used? => Temporary pacemakers are used in emergency heart problems, and also until the doctor can implant a permanent pacemaker, or until a temporary condition goes away. (bank an
+@tech|15|Infusion Pump|Infusion Pump
+- Infusion pump (infusion system) => A device used to deliver fluids or drugs in solution to the patient. (bank answer)
+- Intravenous infusion => Fluids are sent directly into the vein using a needle or a tube. (bank answer)
+- Subcutaneous infusion => Fluids are given under the skin. (bank answer)
+- What are the uses of infusion pumps in the ICU? => 1. Intravenous infusion 2. Delivering fluids in large amounts 3. Delivering nutrients or medications (bank answer)
+- What are the types of intravenous infusion? => 1. Continuous IV infusion: an IV medication or fluid is given continuously, all the time. 2. Intermittent IV infusion: an IV fluid or medication is given only at specific
+- What are the types of IV infusion pumps? => 1. Basic IV infusion pump 2. Advanced IV infusion pump (bank answer)
+- What are the common routes of infusion, and the veins that can be used? => The common routes are intravenous or subcutaneous. For intravenous infusion, the veins that can be used for the placement of the cannula are a peripheral vein or a centra
+- Draw a diagram to illustrate the components of an infusion set. => No answer given in the banks.
+@tech|16|Syringe Pump|Syringe Pump
+- Syringe pump => A pump used for infusion, withdrawal and continuous flow applications. Fluid is held in the reservoir of a syringe, and a movable piston controls fluid delivery. (bank an
+- What are the types of syringe pumps? => 1. Infusion only pumps 2. Infusion / withdrawal pumps 3. Push / pull pumps 4. High pressure pumps 5. Low flow rate pumps (bank answer)
+- What are the working procedures that should be considered before using a syringe pump? => 1. Inspect the syringe to identify the model and size. 2. Press a number key to select the syringe model being used. 3. Load the syringe. (bank answer)
+- What are the safety precautions of syringe pumps? => 1. This equipment is intended for use by healthcare professionals only. 2. Always ensure that the fluids are compatible with each other. 3. Avoid using the pump in combin
+- What are the indications of a syringe pump? => 1. A person who has difficulties ingesting or digesting medications may receive them subcutaneously (under the skin) using a syringe driver. 2. To administer a continuous
+- Syringe pumps must be ______, ______, relatively ______ and relatively ______. => portable, battery powered, small and lightweight (bank answer)
+- Syringe pumps are also useful for delivering IV medications over ______. => several minutes (bank answer)
+- In a syringe pump, fluid is held in the ______ of a syringe and a ______ controls fluid delivery. => reservoir; movable piston (bank answer)
+@tech|17|Nebulizer|Nebulizer
+- Nebulizer => A device used to deliver a drug to the patient's air passages in the form of an aerosol. (bank answer)
+- Aerosol therapy => A term used to describe a variety of treatment techniques, including the delivery of a variety of drugs that may be administered by inhalation, targeting lung tissues and
+- Dead volume => The amount of medication remaining in the jet nebulizer at the end of a treatment. (bank answer)
+- What are the types of nebulizers? => Small-volume nebulizers (SVN): jet nebulizer, ultrasonic nebulizer, variable (vibrating) mesh nebulizer. Large-volume nebulizers (LVN). (bank answer)
+- What are the types of jet nebulizers? => 1. Conventional jet nebulizers 2. Jet nebulizers with a reservoir tube 3. Jet nebulizers with a collection bag 4. Breath-enhanced jet nebulizers 5. Breath-actuated jet ne
+- What are the types of nebulizer nozzles? => 1. Internal mixing 2. External mixing (bank answer)
+- What are the components of an ultrasonic nebulizer, and what does each do? => An ultrasonic nebulizer consists of a power unit, a piezoelectric transducer and a fan. The power unit controls the frequency and the amplitude of the ultrasonic wave. Th
+- What are the factors affecting jet nebulizer performance and drug delivery? => 1. Gas flow and pressure 2. Fill and dead volumes 3. Gas density 4. Humidity and temperature 5. Breathing pattern 6. Device interface (bank answer)
+@tech|18|Dialysis Machines|Dialysis Machines
+- Dialysis machine => Artificial kidneys that perform most, but not all, kidney functions, for permanent or temporary renal failure. (book p. 146)
+- What are the types of dialysis? => 1. Hemodialysis 2. Peritoneal dialysis (bank answer)
+- Where is the blood filtered in hemodialysis? => Outside the body: in hemodialysis the blood is filtered outside the body, not inside it. (bank answer)
+- In hemodialysis, the direct access to the patient's blood is: => all of the above
+@tech|19|Intracranial Pressure Monitor (ICP Monitor)|Intracranial Pressure Monitor (ICP Monitor)
+- ICP monitoring => A diagnostic test that helps the doctors determine if high or low cerebrospinal fluid (CSF) pressure is causing the patient's symptoms. (bank answer)
+- How is the intraparenchymal pressure microsensor placed? => 1. The pressure microsensor is placed by the neurosurgeon in the operating room, under general anesthesia. 2. The scalp is prepped with an antiseptic solution and a small
+- What are the symptoms of increased intracranial pressure? => 1. Headache 2. Feeling sleepy 3. Decrease in appetite 4. Vomiting 5. Blurred or double vision 6. Irritability 7. "Sunset eyes" (eyes which only look down) (bank answer)
+- What are the risks in intracranial pressure monitoring? => 1. Infection 2. Bleeding 3. Brain herniation or injury from the increased pressure 4. Damage to the brain tissue 5. Inability to find the ventricle and place the catheter
+- What are the reasons for the test? => This test is most often done to measure intracranial pressure. It may be done when there is a severe head injury or brain/nervous system disease. It may also be done afte
+@tech|20|Phototherapy Units|Phototherapy Units
+- Phototherapy => The use of light waves as a treatment. (bank answer)
+- What are the indications of phototherapy? => 1. To treat chronic skin conditions such as psoriasis and vitiligo. 2. To treat neonatal jaundice (a yellowish discoloration of the skin and eyes). (bank answer)
+- What are the causes of jaundice in the newborn? => 1. Physiological jaundice: the most common cause of newborn jaundice, at 2 to 3 days of age, when the levels of bilirubin are still rising. 2. Breastfeeding jaundice, whe
+- What are the precautions during phototherapy? => 1. Monitor the temperature every 4 hours and the weight every 24 hours. 2. Measure plasma or serum bilirubin regularly to assess the progress of jaundice. 3. Encourage fr
+- What are the types of phototherapy units? => 1. Halogen-based phototherapy lamps 2. Fluorescent tubes 3. Fiberoptic phototherapy 4. LED phototherapy systems (bank answer)
+- Light in the range of about 400 to 500 nm (blue) has been shown to be the most effective for phototherapy. => 400 to 500 nm (blue) (bank answer)
+- Phototherapy is: => the use of light waves as a treatment
+@tech|21|Hyperbaric Chamber|Hyperbaric Chamber
+- Hyperbaric chamber => A chamber in which the ambient pressure is raised above atmospheric pressure, and in which the patient breathes 100% oxygen. (bank answer)
+- What are the types of hyperbaric chambers? => 1. Monoplace hyperbaric chambers 2. Multiplace hyperbaric chambers (bank answer)
+- What are the indications for hyperbaric oxygen treatment? => Air or gas embolism; carbon monoxide poisoning; clostridial myositis (gas gangrene); crush injury, compartment syndrome and other acute traumatic ischemias; decompression
+- In multiplace chambers, the ambient pressurized atmosphere is ______, and patients receive 100% oxygen through => normal air; hood, mask or endotracheal tube (bank answer)
+- Henry's law states that ______. => the amount of gas dissolved in a liquid is equal to the partial pressure of the gas exerted on the surface of the liquid (bank answer)
+- Air embolism refers to ______. => bubbles in the arterial or venous circulation (bank answer)
+@tech|22|Portable X-Ray (Mobile Radiography)|Portable X-Ray (Mobile Radiography)
+- What are the problems of portable radiography? => ERs, ORs and ICUs are not equipped to shield patients and medical staff from radiation exposure, and personnel and nearby patients can be only somewhat protected by prote
+- ______ are produced by the X-ray tube. => X-rays (bank answer)
+@cc|1|Medical emergencies and emergency|Medical emergencies and emergency
+- Medical emergency => Any medical problem that could cause death or permanent injury if it is not treated quickly.
+- Medical emergencies care => Medical emergencies care is a comprehensive system which provides the arrangements of personnel, facilities and equipment for the effective, coordinated and timely delive
+- Cardiac arrest => The heart stops or goes into a dangerously abnormal rhythm; blood stops flowing. (book p. 22)
+- Cardiopulmonary resuscitation (CPR) => It maintains the flow of oxygen to the brain after cardiac arrest; getting the heart restarted and working normally often requires defibrillation with an electric shock. 
+- Defibrillator => Stops fibrillation, the useless trembling of the heart muscle in cardiac arrest, by passing 200-1000 volts through the heart. (book p. 23)
+- External infusion pump => A medical device used to deliver fluids, nutrients or drugs into the patient's body in a controlled manner.
+- Enteral pump => A pump used to deliver liquid nutrients and medications to a patient's digestive tract. ESSAY AND SHORT-ANSWER QUESTIONS
+- Give examples of medical emergencies. => Chest pain with sweating, nausea, vomiting, shortness of breath or radiating pain, choking, severe bleeding that does not stop after 15 minutes of direct pressure, fainti
+@cc|2|Medical emergency monitors|Medical emergency monitors
+- Pulse oximetry => Pulse oximetry is a noninvasive technology used to estimate oxyhemoglobin saturation, used for continuous noninvasive measurement of arterial oxygen saturation. (book p. 
+- Arterial blood gases (ABG) => An ABG is a blood test that measures the acidity, or pH, and the levels of oxygen (O2) and carbon dioxide (CO2) from an artery. (book p. 32)
+- Capnography and end-tidal CO2 (EtCO2) => Continuous measurement of exhaled CO2 as a 4-phase waveform; normal 35-45 mmHg. (book p. 35)
+- Cardiac output (CO) => The volume of blood ejected by each ventricle per minute, which is the heart rate multiplied by the stroke volume.
+- Arterial blood pressure (ABP) => The force exerted by the blood per unit area on the arterial wall, the sum of haemodynamic, kinetic and hydrostatic pressure, recorded as the systolic and diastolic press
+- Pulse pressure => The difference between the systolic and the diastolic pressure.
+- Systemic mean arterial pressure (MAP) => The mean perfusion pressure throughout the cardiac cycle, about one third of the pulse pressure plus the diastolic pressure. ESSAY AND SHORT-ANSWER QUESTIONS
+- Define arterial blood gas (ABG) and list the reasons for drawing it. => Concern for lung failure, kidney failure, shock, trauma, uncontrolled diabetes, asthma, COPD, haemorrhage, drug overdose, metabolic disease, and chemical poisoning. (book
+@cc|4|Acute coronary syndromes|Acute coronary syndromes
+- Acute coronary syndrome (ACS) => The term for the three conditions caused by a sudden reduction in the blood flow to the heart muscle: unstable angina, non-ST-elevation myocardial infarction and ST-eleva
+- Electrocardiogram (ECG) => A recording of the electrical activity of the heart, used to see the rhythm and the signs of ischaemia or infarction. ESSAY AND SHORT-ANSWER QUESTIONS
+- What are the common symptoms of acute coronary syndromes? => Chest pain or discomfort, pain or discomfort in one or both arms, the back, jaw, neck or stomach, shortness of breath, dizziness or feeling lightheaded, indigestion, naus
+- What are the risk factors for acute coronary syndromes? => Older age (men of 45 years or older, women aged 55 years or older), high blood pressure or cholesterol, smoking, lack of physical activity, unhealthy diet, obesity or ove
+- How is a quick and accurate diagnosis of acute coronary syndrome made? => By the symptoms and previous medical history, an electrocardiogram, blood tests, a cardiac perfusion scan, and sometimes a Holter monitor. (book p. 68)
+- Enumerate the pharmacological management of acute coronary syndromes. => Pain relief (glyceryl trinitrate, and opioids for nitrate-refractory pain), oxygen only if hypoxic or in heart failure, dual antiplatelet therapy, anticoagulation, glycop
+- What is the SOCRATES mnemonic for assessing chest pain? => Site, Onset, Character, Radiation, Associated symptoms, Timing, Exacerbating and relieving factors, and Severity. COMPLETE THE FOLLOWING
+- The criteria of acute coronary syndromes are ______, ______, ______, and ______. => A rise in troponin above the 99th percentile and/or a fall in troponin, alongside one or more of: symptoms suggestive of cardiac ischaemia, new ECG changes of ischaemia, 
+@cc|5|Pulmonary embolism|Pulmonary embolism
+- Pulmonary embolism (PE) => The blocking of an artery of the lung by a collection of solid material, usually a blood clot, brought there in the bloodstream.
+- Pulmonary infarction => Death of a piece of lung tissue because its blood supply is blocked, which is what a pulmonary embolism causes.
+- Inferior vena cava filter => A small umbrella-like filter placed in the inferior vena cava to catch clots coming from the legs before they reach the lungs. ESSAY AND SHORT-ANSWER QUESTIONS
+- What are the high risk factors for pulmonary embolism? => Advanced age (particularly older than 60 years), a blood clotting disorder, cancer, catheters in a large vein, heart failure, immobility, injury to the pelvis, hip or leg
+- What are the symptoms of pulmonary embolism? => Symptoms vary but usually include shortness of breath. (book p. 72)
+- Enumerate the physical measures that prevent pulmonary embolism. => Using intermittent air compression devices or wearing compression elastic stockings, doing leg exercises, and getting out of bed and becoming active as soon as possible. 
+- Enumerate the treatment of pulmonary embolism. => Oxygen and supportive care, anticoagulation (heparin then a longer-acting anticoagulant), thrombolytic drugs for a massive embolus, an inferior vena cava filter where ant
+- Enumerate the tests that suggest pulmonary embolism. => Pulse oximetry and chest x-ray, CT angiography, ultrasonography of the legs, a lung perfusion scan, ECG, and D-dimer. (book p. 74-75)
+@cc|6|Cerebral stroke and coma|Cerebral stroke and coma
+- Discuss the stroke management algorithm. => Recognize the signs and act at once (FAST); assess the airway, breathing and circulation; check the glucose; take the history and examine neurologically; image the brain 
+- Discuss the management of ischaemic stroke. => Within 10 minutes: CABD/ABCD, rhythm and ACLS treatment, exclusion of other causes, and specialist neurological assessment. Within 25 minutes: onset under 3 hours, neurol
+- Discuss the management of haemorrhagic stroke. => Control the blood pressure, reverse any anticoagulation, protect the airway, treat raised intracranial pressure, and consider neurosurgery; stop any drug that increases b
+- What is the critical EMS assessment and action for acute stroke? => Recognize the signs, note the time the symptoms started, check the airway, breathing, circulation and glucose, keep the patient nil by mouth, and take them to a stroke ce
+- What is the immediate general assessment and stabilization for stroke? => Airway, breathing and oxygen if needed; circulation with blood pressure and intravenous access; check the glucose; take bloods; attach monitoring; keep the patient nil by
+- What is the immediate neurological assessment by the stroke team? => Neurological assessment and tests by a specialist, continued neurological exams with a non-contrast CT scan, and monitoring of haemodynamics. (book p. 79) COMPLETE THE FO
+- Critical EMS assessment and actions for acute stroke include ______, ______, and ______. => Recognizing the stroke and the time of onset, the airway, breathing and circulation with the glucose, and rapid transport to a stroke centre.
+- Immediate general assessment and stabilization for stroke includes ______, ______, and ______. => Airway and oxygen, circulation and blood pressure with intravenous access, and blood glucose with blood tests and monitoring.
+@cc|7|Respiratory failure|Respiratory failure
+- Respiratory failure => Respiratory failure occurs when the breathing system fails to keep adequate blood oxygen levels, and there may also be difficulties in removing waste gases, mainly blood 
+- Type I respiratory failure => Low arterial oxygen with a normal or low carbon dioxide: failure of oxygenation.
+- Type II respiratory failure => Low arterial oxygen with a high carbon dioxide: failure of ventilation. ESSAY AND SHORT-ANSWER QUESTIONS
+- What are the causes of respiratory failure? => The lung disorders that lead to respiratory failure are COPD, asthma and pneumonia, and heart disease such as heart failure, which may or may not be accompanied by a hear
+- What are the complications of respiratory failure? => Lung complications (pulmonary embolism, pulmonary fibrosis, pneumothorax, chronic respiratory failure and ventilator dependence), heart complications (heart failure, flui
+- What are the symptoms of respiratory failure? => Shortness of breath, tiredness, cyanosis, and confusion or reduced consciousness; the clinical picture adds a high respiratory rate, restlessness, anxiety, confusion, fit
+- How is the diagnosis of respiratory failure made? => By a chest X-ray, blood tests (full blood count, kidney and liver function), troponin, thyroid function tests, spirometry, and a heart ultrasound scan. (book p. 83-84)
+- Give a short account of the types of respiratory failure. => Type I is hypoxaemic, with low oxygen and normal or low CO2, from lung disease. Type II is hypercapnic, with low oxygen and high CO2, from failure of ventilation. Either 
+@cc|9|Shock|Shock
+- Shock => Acute circulatory failure leading to inadequate tissue perfusion which, if prolonged, results in irreversible organ failure. (book p. 92)
+- Absolute hypovolaemia => Loss of intravascular volume, from bleeding, dehydration or plasma loss, so that the circulation is under-filled.
+- Relative hypovolaemia => A fall in the effective circulating volume from vasodilatation, without any actual loss of fluid from the body.
+- Cardiac tamponade => Compression of the heart by fluid in the pericardial sac, so that the heart cannot fill and cardiac output falls.
+- Pneumothorax => Air in the pleural space, which separates the lung from the chest wall and partly or wholly collapses it.
+- Tension pneumothorax => Air in the pleural space that cannot escape, so the pressure rises and the lung collapses until the circulation fails. (book p. 100) ESSAY AND SHORT-ANSWER QUESTIONS
+- List the aetiology and common signs of shock. => Causes: hypovolaemia (haemorrhage, dehydration), pump failure (infarction, arrhythmia, tamponade), and relative hypovolaemia (anaphylaxis, acute haemolysis, sepsis). Sign
+- Discuss the aetiology of hypovolaemic shock. => Loss of blood internally or externally, loss of plasma from burns, and loss of water and electrolytes from vomiting, diarrhoea or dehydration.
+@cc|10|Advanced trauma life support (ATLS)|Advanced trauma life support (ATLS)
+- Trauma => A consequence of harmful behaviour that is planned or unplanned; injury prevention starts with addressing these behaviours. (book p. 102)
+- Diagnostic peritoneal lavage (DPL) => Washing out the peritoneal cavity with fluid and examining what comes back, to find out whether there is blood or bowel contents in the abdomen.
+- Crush syndrome => Direct muscle injury plus ischaemia, causing rhabdomyolysis with electrolyte abnormalities and DIC; treat with saline expansion to diuresis at 100 cc/hour. (book p. 115)
+- Compartment syndrome => A rise in pressure within a closed fascial compartment that compromises the blood supply to the muscle and nerves inside it. ESSAY AND SHORT-ANSWER QUESTIONS
+- What are the goals of trauma patient management? => Identify and treat threats to life, then limb, and then eyesight; prevent exacerbation of existing injuries or the occurrence of additional injuries; and return the patie
+- Give a short account of the general management principles of trauma. => Treat the greatest threat to life first, definitive diagnosis is not immediately important, time matters (the "golden hour"), do no further harm, and assess, intervene, r
+- Goals of trauma patient management are ______, ______, and ______. => Identify and treat threats to life, then limb, and then eyesight; prevent exacerbation of existing injuries or the occurrence of additional injuries; and return the patie
+- Steps of field triage to a trauma centre are ______, ______, and ______. => Four steps: assess basic physiology, assess the anatomy of the injury, assess the mechanism of injury and evidence of high-energy impact, and assess special patient or sy
+@cc|11|Burn ICU medical emergencies|Burn ICU medical emergencies
+- First-degree burn => A burn of the epidermis only: pain and reddening of the outer layer of the skin, with no blistering.
+- Second-degree burn => A burn that affects the epidermis and the dermis: pain, redness, swelling and blistering.
+- Third-degree burn => A burn that goes through the dermis into deeper tissue: white or blackened, charred skin that may be painless because the nerve endings are destroyed.
+- Inhalational injury (airway burn) => Damage to the airway from the aspiration of toxic products of combustion, or more generally any pulmonary insult associated with a burn injury. ESSAY AND SHORT-ANSWER QUE
+- Explain the degrees of burn. => First degree: pain and reddening of the epidermis. Second degree: the epidermis and the dermis, with pain, redness, swelling and blistering. Third degree: goes through th
+- What are the golden rules in the management of lower airway burns? => Intubate before oedema forms; give 100% oxygen until carbon monoxide toxicity is excluded; expect a much higher fluid requirement; do aggressive airway toilet; consider d
+- What are the end points to guide fluid administration in a burn? => Vital signs (blood pressure, heart rate, capillary refill), urine output, peripheral perfusion (temperature gradient), gastric mucosal pH, serum lactate or base deficit, 
+- What are the advantages and adverse effects of topical antimicrobials in burns? => Broad spectrum; silver sulfadiazine and silver nitrate are painless and of low toxicity, cerium nitrate-silver sulfadiazine may reduce or reverse immunosuppression, and m
+@cc|12|Mechanical ventilation|Mechanical ventilation
+- Mechanical ventilation => The use of a machine to move air in and out of the lungs when the patient cannot breathe adequately themselves. Not in the book: the book covers ventilation but gives no 
+@ic|1|Design of the intensive care unit|Design of the intensive care unit
+- The ICU design process is complex and time consuming, and needs to balance ______. => Innovation with practicality, space availability, physical limitations and cost. (book p. 10)
+- The ICU design process begins with ______. => A shared critical care medicine (CCM) and hospital vision for the new ICU. (lecture)
+- The ICU is an autonomous ______, whose design and functionality must be ______. => Mini-hospital; synchronized with the hospital. (lecture)
+- The ICU patient room is at the core of ______. => The ICU patient, visitor and staff experience. (lecture)
+- Core equipment in the ICU room includes ______, ______, ______, and ______. => An ICU bed, a physiological monitor, a mechanical ventilator, an infusion pump, a feeding pump, pneumatic compression devices, a webcam and a specimen label printer. (lec
+- ICU doors may be controlled ______ or ______. => Manually or electronically. (lecture)
+- A fully equipped satellite ICU pharmacy is necessary if ______. => The hospital has a decentralized medication system. (lecture)
+- On-call suites, conference facilities and respiratory therapy offices should be located ______. => Within or near the ICU. (lecture)
+@ic|2|Staffing in the intensive care unit|Staffing in the intensive care unit
+- The team of professionals caring for patients in critical care units can be divided into three large groups: _ => Nurses; providers, including physicians; and allied health personnel, including physician assistants. (lecture)
+- Members of the ICU team include ______, ______, ______, and ______. => Intensivists, registered nurses, advanced practice nurses, patient-care technicians, physical therapists, occupational therapists, speech pathologists, dietitians, social
+- Professionals caring for patients in critical care include ______, ______, and ______. => Physicians (intensivists), nurses, and allied health professionals. (lecture)
+- The staff of the ICU is divided into three large groups: ______, ______, and ______. => Nurses, physicians, and allied health personnel. (lecture)
+- The role of the patient care technician includes ______, ______, ______, and ______. => Provides direct patient care to critically ill patients; bathes patients; obtains vital signs; assists with transportation of patients for testing. (book p. 14)
+- The role of the occupational therapist includes ______ and ______. => Assesses a patient's activities of daily living; teaches the patient and his family methods for completing these tasks and achieving the discharge plan. (book p. 14)
+- The role of the speech pathologist includes ______, ______, ______, and ______. => Assesses ability to swallow; assesses for speech and language disorders; teaches techniques for dealing with swallowing impairment; works with health care providers to re
+- The role of the dietitian includes ______, ______, ______, and ______. => Monitors a critically ill patient's dietary intake; assesses the patient's daily caloric intake and reports deviations; devises meal plans to meet the practitioner recomm
+@ic|3|ICU levels|ICU levels
+- Immediate care after major surgery needs care level ______. => Level 2, high dependency care. (lecture)
+- A patient on mechanical ventilation needs care level ______. => Level 3 if the ventilation is advanced respiratory support; level 2 if it is basic respiratory support. (lecture)
+- ICU patient level (0) is ______, for example ______. => Needs that can be met through normal ward care. (lecture)
+- ICU patient level (1) includes ______, ______, and ______. => Recently discharged from a higher level of care, needing closer observation than the ward gives, and needing critical care outreach support. (book p. 15-16)
+- ICU patient level (2) includes ______, ______, and ______. => Patients needing pre-operative optimisation, post-operative care after major surgery, and patients needing basic respiratory or basic cardiovascular support. (lecture)
+- ICU patient level (3) includes ______ and ______. => Patients receiving advanced respiratory support alone, and patients needing support of two or more organ systems. (lecture) TRUE OR FALSE
+@ic|4|Guidelines for ICU admission and discharge|Guidelines for ICU admission and discharge
+- The decision to admit or discharge a patient is the responsibility of ______. => The intensive care specialist. (lecture)
+- Admission or discharge decisions are based on ______, ______, ______, and ______. => Decisions are based on the severity of the illness, chronic health and physiological reserve, and therapeutic susceptibility, and are informed by the patient's wishes. (b
+- The outcome of ICU care is affected by ______ and ______. => The timing of admission and discharge, and the quality of care outside the ICU. (book p. 19)
+- Guidelines for ICU admission include ______, ______, and ______. => Patients requiring or likely to require advanced respiratory support alone; patients requiring support of two or more organ systems; patients with chronic impairment of o
+- High dependency care is appropriate for ______, ______, ______, and ______. => Patients needing support of a single organ system other than the respiratory system, patients needing post-operative care after major surgery, patients needing step-down 
+- The UK guidelines on admission to and discharge from ICUs and HDUs were developed in response to ______. => Adverse publicity surrounding the lack of intensive care beds. (lecture)
+- The working party chose simple criteria based on dependence on organ system support linked to ______ and _____ => linked ... Intensive care (level 3) and high dependency care (level 2). (lecture) TRUE OR FALSE
+@ic|5|Scoring systems|Scoring systems
+- The APACHE scoring system refers to ______. => Acute Physiology and Chronic Health Evaluation: a score built from the acute physiological derangement, the age and the chronic health of the patient.
+- The APACHE scoring system is defined as ______. => A tool that characterises a patient's severity of illness as a number, so that patients can be compared and the risk of death estimated.
+- The severity of illness is a composite of ______, ______, and ______. => The magnitude of the acute disease, the patient's physiological reserve, and the concurrent level of treatment and organ system support. (book p. 19)
+- Admission and discharge decision support includes ______ and ______. => The severity-of-illness score, and the guidelines for admission and discharge agreed by the unit.
+@ic|6|Determinants of admission and discharge|Determinants of admission and discharge
+- Determinants of admission and discharge decisions include ______, ______, and ______. => Context, patient factors (diagnosis and prognosis), and patient preferences. (lecture)
+- Patient admission or discharge decisions are based on ______, ______, ______, and ______. => The diagnosis, the prognosis, the patient's wishes, and the resources and context of the unit. (lecture) TRUE OR FALSE
+@ic|7|Indications for in-hospital transfer|Indications for in-hospital transfer
+- Give a short account of the indications for in-hospital transfer. => Transfer is indicated when the patient needs something the present unit cannot give: a diagnostic procedure or imaging that cannot be brought to the bedside, a specialist
+- Indications for in-hospital transfer include ______, ______, ______, ______, and ______. => Escalation of care, investigation, therapeutic care, planned or emergency evacuation, and de-escalation of care. (book p. 22)
+- Patients who need pre- and inter-hospital transfer include ______, ______, and ______. => Patients who need a service their hospital does not have, patients who need a higher level of care than their hospital can give, and patients being moved between hospital
+- Indications of patient transfer from ICU include ______, ______, ______, and ______. => The same four reasons: a procedure or investigation the ICU cannot provide, specialist or surgical care elsewhere, a higher level of care, and the patient's own need to b
+@ic|8|Key elements of stabilization prior to transfer|Key elements of stabilization prior to transfer
+- Basic respiratory support includes ______, ______, ______, ______, and ______. => Mask / hood CPAP or mask / hood bilevel positive airway pressure (noninvasive ventilation); patients who are intubated to protect the airway but needing no ventilatory su
+- Basic cardiovascular support includes ______, ______, ______, and ______. => Use of a CVP line for monitoring of CVP and to deliver titrated fluids to treat hypovolaemia; use of an arterial line for monitoring the arterial pressure and/or sampling
+- Advanced cardiovascular support includes ______, ______, ______, and ______. => Multiple intravenous vasoactive and/or rhythm controlling drugs (e.g. inotropes, amiodarone, nitrates); continuous observation of cardiac output; intra-aortic balloon pum
+- The key elements of stabilization before transfer are ______, ______, ______, ______, and ______. => Airway; Breathing; Circulation; Disability (assessment of the individual patient's ability to tolerate the proposed transfer); Exposure (warm, appropriately wrapped, expo
+@ic|9|Emergency equipment and drugs for use during|Emergency equipment and drugs for use during
+- What emergency equipment is needed to protect the ICU patient's airway during transfer? => A self-inflating bag with masks, a range of oral and nasal airways, a laryngoscope with working batteries and blades, a range of endotracheal tubes and a stylet, suction 
+- Minimum standards of monitoring required during in-hospital transfer include ______, ______, ______, and _____ => These are: Electrocardiogram (ECG). Non-invasive blood pressure. Oxygen saturation. Capnography (end tidal CO2 (ETCO2)) in ventilated patients. Temperature (book p. 23)
+- Equipment required for in-hospital transfer includes ______, ______, ______, and ______. => Basic care; Life support; Treatment; Emergency equipment and drugs. (book p. 24-25)
+- During in-hospital transfer the nurse should be sure that the portable ventilator is ______, ______, and _____ => Robust, battery powered, and economical with oxygen; high pressure and disconnection alarms; and able to supply positive end expiratory pressure (PEEP). (book p. 24)
+- In case of portable ventilator failure the following equipment should be available for use: ______, ______, an => A self-inflating bag-valve-mask, oxygen with a flow meter, and airway adjuncts with a mask that fits.
+@ic|10|Common pitfalls in in- and inter-hospital|Common pitfalls in in- and inter-hospital
+- Common pitfalls during the transfer of a critically ill patient include ______, ______, ______, and ______. => Common pitfalls include: Dislodgement or obstruction of endotracheal tube; Accumulation of airway secretions; Incorrect setting of ventilation parameters; Oxygen supply f
+- Risks and hazards associated with in-hospital transfer include ______, ______, and ______. => It might include: 1. Serious adverse outcomes such as equipment problems (e.g. battery failure), 2. Problem related to poor staff communication, 3. inadequate monitoring,
+- Causes of the risks and hazards of in-hospital transfer include ______, ______, and ______. => Inadequate preparation and stabilization before the move, equipment that is not checked or not charged, and a team that is not trained or not enough for the patient's nee
+- Poor training and performance of the staff can contribute to ______, ______, and ______. => Poor training and performance of staff contributes to the risk of errors of judgement, delay in problem recognition, and inadequate preparation of equipment as significan
+- Common critical incidents during transfer result from ______, ______, and ______. => critical incidents resulting from communication failures, poor knowledge and training of staff, (particularly in relation to familiarity with equipment), and equipment fa
+- Issues that may happen during pre- and inter-hospital transfer include ______, ______, and ______. => Critical care transport systems have special challenges, including logistics, weather conditions, traffic, geography, and strict governmental regulations (book p. 27) TRU
+@ic|11|Guidelines for protection of the transport team|Guidelines for protection of the transport team
+- Give a short account of the guidelines for protection of the transport team. => Agitated patients; Rapid sequence induction and intubation prior to flight with continued sedation as required (if safe for the patient's condition). Family members; Depe
+- The transport team should be trained in the following procedures: ______, ______, and ______. => All applicable levels of: Tracheal intubation; Surgical airway establishment; Needle/pigtail decompression; Intracranial pressure (ICP) monitoring; Left ventricular assis
+- Pre- and inter-hospital transfer challenges include ______, ______, ______, ______, and ______. => Critical care transport systems have special challenges, including logistics, weather conditions, traffic, geography, and strict governmental regulations (book p. 27)
+- Alternative strategies to avoid unsafe patient transfer include ______, ______, and ______. => Alternative strategies, including the use of bedside investigations such as ultrasound, should be considered (book p. 22)
+- The decision to transfer a patient should be based on the balance between ______ and ______. SECTION 3 COMMUNI => The benefit the patient gains from the move, and the risk of the transfer itself. SECTION 3 COMMUNICATION AND DOCUMENTATION
+@ic|12|Communication with patients and families in|Communication with patients and families in
+- Debriefing => Summarizing the information exchanged during a meeting, processing the reactions to it, and identifying strategies for improving communication with that family or in gene
+- Shared mental model => A common understanding among the team of the patient's situation, the plan and each member's part in it, so that care holds together without everyone being told separatel
+- Implicit coordination => Team members adjusting what they do to each other without being told, because they share the same picture of the patient and the plan.
+- Nurse care conference => A meeting of nurses to discuss some aspect of a patient's care. (lecture)
+- Nursing clinical rounds => A procedure in which a group of nurses visit selected patients at each bedside, so that the nurses see the patient as the care is reported and the patient can take part i
+- Conferring => Consulting with someone to exchange ideas, or to seek information, advice or instructions. (lecture)
+- Reporting care => The oral, written or computer-based communication of patient data to others. (lecture) ESSAY AND SHORT-ANSWER QUESTIONS
+- Give a short account of family illness narratives. => The family's own account of how the illness happened and what it means to them. Hearing it tells the team what the family already understands, what they fear and what the
+@ic|13|Documentation guideline|Documentation guideline
+- Documentation => The written, legal record of all pertinent interactions with the patient. (lecture)
+- Kardex and patient care summary => The care plan sheet used to communicate conveniently and concisely the plan of nursing care for each patient. (lecture)
+- Plan of nursing care => The traditional plan in which nursing diagnoses, goals and expected outcomes, and nursing interventions are written for each patient. (lecture)
+- Critical and collaborative pathways => The plan that sets out the expected outcomes, the list of interventions to be performed, and the sequence and timing of those interventions. (lecture)
+- Progress notes => The notes whose purpose is to inform caregivers of the progress the patient is making towards the expected outcomes. (lecture)
+- Flow sheets => Documentation tools used to record routine aspects of care, such as a vital sign record, a 24-hour fluid balance record and a medication record. (lecture)
+- Incident report => Records of unusual or unexpected incidents that occur in the course of an action. (lecture) ESSAY AND SHORT-ANSWER QUESTIONS
+- Give a short account of documentation in the ICU. => The record must be written at the time, dated and signed, objective and complete, in accepted abbreviations, corrected properly and kept confidential. It is used for comm
+@ic|14|Ethics|Ethics
+- Ethics => The branch of philosophy that clarifies what is right and wrong, which may differ according to the individual and society. (lecture)
+- Bioethics => Applied ethics focused on health care, medical research and medical technology. (lecture)
+- Morality => The judgement that actions are morally right or wrong and that persons are morally good or bad. (lecture)
+- Autonomy => Freedom from external control. (lecture)
+- Non-maleficence => If one cannot do good, at least do no harm. (lecture)
+- Justice => The obligation to decide how benefits and burdens should be fairly distributed. (lecture)
+- Fidelity => The obligation to remain faithful to one's commitments and promises, to provide safe care and to maintain competence in practice. (lecture)
+- Utility => What is best for the common good, and what is best for the individual. (lecture)
+@ic|15|Patient rights in the ICU|Patient rights in the ICU
+- Informed consent => A signed document stating that the patient understands the medical procedure and its risks; the granting of permission for health care after being given the information n
+- Implied consent => The granting of permission for health care without a formal agreement between the patient and the health care provider, as when a patient holds out an arm for an injectio
+- Surrogate decision making => Deciding for a patient who cannot decide, by the person the patient appointed, or failing that by family members or friends who know the patient well. (lecture) ESSAY AND
+- Give a short account of the patient's rights in the ICU. => Informed consent, treatment refusal, non-discrimination, pain management, and non-abandonment. (book p. 42)
+- What are the criteria for a legal and ethically valid consent? => The patient must have decision-making capacity, be given the information needed (the nature of the procedure, its benefits, risks and alternatives), understand it, and de
+- What are the criteria of legal consent? => Capacity, adequate information, understanding, and a voluntary decision, recorded and signed. (lecture)
+- What is the mechanism of decision making when the patient lacks decision-making capacity? => capacity? Turn to the person the patient appointed (durable power of attorney), then to the family or a friend who knows the patient well as surrogate, and decide as the 
+- Critically ill patients may have a diminished capacity to make decisions due to ______ and ______. => Patients with acute illnesses may have limitations in their decision making capabilities due to: presence of delirium, underlying illness, or use of sedatives and analges
+@ic|16|Strategies that may help prevent a lawsuit|Strategies that may help prevent a lawsuit
+- What strategies may help prevent a lawsuit? => Be the patient's advocate at all times; know and follow the institution's policies and procedures; recognize the limits of your knowledge and skills; keep improving them;
+- What is the clinician's responsibility for privacy and confidentiality? => Protecting the patient's confidentiality and privacy is an essential component of practice and a key element in maintaining the integrity of the health professions. (lect
+@ic|17|Do Not Resuscitate orders|Do Not Resuscitate orders
+- Do Not Resuscitate order => A directive indicating that the patient should not receive CPR in the event of a cardiac arrest. (lecture)
+- Advanced directives => Written instructions regarding the desired end-of-life care. (lecture)
+- Living will => An advance directive that specifies the types of care a person does or does not want to receive in the event of becoming mentally incompetent during a terminal illness, o
+- Durable power of attorney => An advance directive document that allows the patient to appoint a surrogate decision maker to implement their preferences for continued support in the event of incapacit
+- Medical directives => A specific and comprehensive advance care document, developed or signed by the patient, which addresses and tries to anticipate the patient's health care needs at the end
+- Give a short account of Do Not Resuscitate orders. => A DNR order records that the patient is not to be resuscitated if the heart stops. It is made with the patient, or the surrogate when the patient cannot decide, after the
+- Advanced directives that specify the type of care a person does or does not want: => Living will
+- Advanced directives that allow the patient to appoint a surrogate decision maker: => Durable power of attorney
+@ic|18|Switching off a life support machine|Switching off a life support machine
+- Treatment withholding => Deciding not to start a treatment that would not benefit the patient.
+- Treatment withdrawing => Stopping a treatment that is already running because it is no longer of benefit or the patient has asked for it to stop.
+- Euthanasia => Painlessly putting to death a person suffering from disease; voluntary euthanasia is where the person has some control over the time and manner of death. (lecture) COMPLE
+- When can a clinician switch off a life support machine? ______ and ______. => A. The unconscious dying patient; The machine can be switched off if the patient is brain dead; B. The chronically dependent patient; If a mentally competent patient refu
+- The lecture divides the patients in whom switching off life support arises into ______, ______, and ______. => The unconscious dying patient, the chronically dependent patient, and the temporarily dependent emergency patient. (lecture) TRUE OR FALSE
+@ic|19|Hemodynamic monitoring|Hemodynamic monitoring
+- The importance of hemodynamic monitoring is ______ and ______. => Anthropometric measurements, biochemical (laboratory) data, clinical signs on physical examination, and diet and health history. (lecture)
+- Indications of hemodynamic monitoring include ______, ______, ______, ______, ______, and ______. => Anthropometric measurements, laboratory data, the clinical examination, and the diet and health history. (lecture)
+- Common indications for hemodynamic monitoring include ______, ______, ______, and ______. => Body mass index: the weight in kilograms divided by the height in metres squared.
+- The gold standard method for cardiac output monitoring is ______. => The goal of nutrition support therapy is to support body requirements, to minimize complications, and to promote rapid recovery (book p. 65)
+- A hemodynamic monitoring system contains two compartments: ______ and ______. => The goal of nutrition support therapy is to support body requirements, to minimize complications, and to promote rapid recovery (book p. 65)
+- The cardiovascular system has three types of pressures: ______, ______, and ______. => Lower cost, better maintenance of gut integrity, and decreased infection and hospital length of stay. (book p. 65)
+@ic|20|Variations in blood pressure and methods of|Variations in blood pressure and methods of
+@ic|21|Patients who are at risk for malnutrition, and|Patients who are at risk for malnutrition, and
+@ic|22|Fluid volume deficit and fluid volume excess|Fluid volume deficit and fluid volume excess
+- Fluid volume deficit => Following the rights of medication means that you will give the (1) right medication to the……. (2) right patient in the ……. (3) right dose using the……. (4) right route at
+- Dehydration => You do not recap a needle by hand. If recapping cannot be avoided, use the one-handed technique: lay the cap on a firm surface, and with one hand guide the needle into th
+- Fluid volume excess => Place the cap on a flat surface, hold the syringe in one hand only, and scoop the cap up with the needle, then secure the cap, so that the other hand is never in front of
+- Crystalloids => Sitting up, or high Fowler's position. (bank, the MCQ gives the same answer)
+- Colloids => Upwards and backwards.
+- Total parenteral nutrition (TPN) => The inner surface of the forearm, the upper chest, and the upper back below the scapula.
+- Causes of fluid volume deficit include ______, ______, ______, ______, ______, and ______. => The outer upper arm, the abdomen (away from the umbilicus), and the front of the thigh.
+- The most sensitive indices of changes in body water are ______ and ______. => The ventrogluteal site.
+@ic|23|Sedation, delirium, agitation and sleep|Sedation, delirium, agitation and sleep
+@ic|24|Medication administration and injection|Medication administration and injection
+@doc|1|Documentation, records and reports|Documentation, records and reports
+- Documentation => Documentation is any written or electronically generated information about a client that describes the care or service provided to the client. (book p. 11)
+- Record => A permanent written or electronic account of information about a patient, kept so that it can be referred to later.
+- Report => The oral, written or computer-based passing of patient information from one person or team to another.
+- Chart => Chart is a documentation that describes the patient’s presenting complaint including paramedical subjective, objective, assessment and plans. (book p. 14)
+- Patient record => The complete, permanent, legal record of everything that happens to a patient during an episode of care, in one file.
+- Patient clinical records => The written or electronic documents that record a patient's clinical history, examination, care and progress, kept by the hospital as the legal record of the episode.
+- Electronic medical record (EMR) => A patient's medical record kept in a computer system instead of on paper, so that it can be stored, shared and searched electronically.
+- Debriefing => A short review held after an event or a meeting in which the team summarises what happened, what was exchanged and what should change. ESSAY AND SHORT-ANSWER QUESTIONS
+@doc|2|Purposes of documentation and the patient|Purposes of documentation and the patient
+- What are the purposes of patient clinical records? => Communication between carers, a permanent legal record of the care given, a basis for planning and continuity of care, evidence of the standard of care, a source of data 
+- Mention the medical records contents. => Identify the patient; support the diagnosis; justify the treatment; document the course and results of treatment; and facilitate continuity of care. (book pp. 42, 43)
+- What is meant by SOAP method? => A way of writing a progress or patient care note in four parts: Subjective (what the patient tells you), Objective (what you find), Assessment (what you think it means), 
+- Purposes of emergency department documentation ______. => To serve as a detailed data base for planning patient care by all involved practitioners, nurses and ancillary personnel. 2. To document the patient’s medical evaluation,
+- The purpose of patient records includes ______, ______, ______, ______, and ______. => Communication, legal record, planning and continuity of care, quality review and audit, and teaching and research (billing and administration also count).
+- The importance of using an electronic medical record includes ______, ______, ______, and ______. => 1. Ability for electronic data to be shared between the facilities and personnel involved in a patient's care. 2. Improving continuity and efficiency. 3. Improve national
+- Documentation should be ______, ______, ______, ______, and ______. => Accurate, complete, legible, timely, and objective. TRUE OR FALSE
+@doc|3|Methods of charting and charting formats|Methods of charting and charting formats
+- Enumerate methods of charting. => Handwritten, dictation, scribe, template, and electronic medical record (EMR). (book p. 14) COMPLETE THE FOLLOWING
+- Methods of charting include ______, ______, ______, ______, and ______. => Handwritten, dictation, scribe, template, and EMR. (book p. 14)
+- Advantages of handwriting charting include ______. => Cheap, essentially no cost up front; quick (even faster when incomplete); only limited by thought and artistic ability. (book p. 15)
+- Disadvantages of handwriting charting include ______. => It is slow, the handwriting may be illegible, it is easily incomplete, and it is hard to read or audit later.
+- Advantages of dictation include ______. => Legible transcription; accepted by medical staff; preference by patient safety organizations. (book p. 15)
+- Disadvantages of dictation include ______. => High cost; often unavailable; requires transcription, which delays availability and creates potential poor continuity of care and risk management issues; very slow, poor 
+- Advantages of templates include ______. => Variable costs, some are low; substantial increased productivity; rapid attention to billing requirements; can incorporate risk management coaching; can incorporate quali
+- Disadvantages of templates include ______. => Variable cost, some present significant cost considerations; often poorly accepted by medical staff as cluttered appearance makes key information hard to see; steep learn
+@doc|4|Medical terminology: prefixes, suffixes and root|Medical terminology: prefixes, suffixes and root
+- Prefixes => A prefix appears at the beginning of a word and generally indicates location or intensity. (book p. 18)
+- Suffixes => Word parts placed at the end of a word to change its meaning.
+- Root words => The main part or stem of a word, which carries its essential meaning. COMPLETE THE FOLLOWING
+- Components of a word include ______, ______, and ______. => Prefix, root (stem), and suffix.
+- The main part or stem of a word is called ______. => The root word.
+- Aorta means ______. => The large artery that carries blood from the left ventricle to the body (from the Greek for the great vessel).
+- Asphyxia means ______. => Lack of oxygen or excess of carbon dioxide in the body that results in unconsciousness. (book p. 20)
+- Cyano means ______. => Blue (cyanosis: blueness of the skin and mucous membranes).
+@doc|5|Report writing: approaches, elements and rules|Report writing: approaches, elements and rules
+- Enumerate approaches of report writing. => The narrative approach, the system-by-system approach, and the body-region approach (with the SOAP and CHART formats used to structure the note).
+- Enumerate elements of a properly written report. => Time and means of arrival; history, findings, vital signs and care before arrival; observations and response to treatment; diagnostic impressions; status on transfer or d
+- What are the rules for writing effective documentation? => 1. All information must be provided: times, narrative information and check boxes, and it must be comprehensive and precise. 2. All sections should show that you have com
+- Types of information include ______, and ______. => Subjective information and objective information.
+- Different approaches of report writing include ______, ______, and ______. => The narrative approach, the system-by-system approach, and the body-region approach.
+- SOAP method is ______. => A structured way of writing a patient note in four parts: Subjective, Objective, Assessment, Plan.
+- SOAP is ______. => Subjective, Objective, Assessment, Plan.
+- SOAP means "S" ______, "O" ______, "A" ______, and "P" ______. => S = subjective data (what the patient tells you); O = objective data (what you find); A = assessment (your interpretation); P = plan (what you will do).
+@doc|6|Pre-hospital documentation and the patient|Pre-hospital documentation and the patient
+- Define and mention the purposes of pre-hospital documentation. => The prehospital care report is a written or electronic report completed by prehospital provider that contains demographic and medical information as well as a record of t
+- Mention the contents of a pre-hospital report. => Patient data: essential data (patient demographics: name, address, date of birth, age, gender; dispatch data: location of the call, times, rescuers and first responders; 
+- When to complete a patient care record ______. => 1. A PCR must be filled out on all patient contacts, during clinical and practicum time. 2. Complete a PCR on all patients with whom you have contact and whom you assess.
+- How to complete a patient care record ______. => 1. Record at the time of occurrence 2. Record only what you saw, did or heard. 3. Record in chronological order. 4. Record in a concise, factual and clear manner. 5. Reco
+@doc|7|Emergency department reports and forms|Emergency department reports and forms
+- Enumerate types of emergency department reports. => ED handoff, incident report, operative or procedure reports, and refusal of care report. (book p. 36)
+- What are the forms of records in the emergency department? => Admitting note, assessment and plan, procedure notes, orders, test results, progress notes, consent, consultation, transfer and discharge summaries, and death documentati
+- Compare emergency department documentation with documentation in other hospital departments. => departments. 1. ED notes are written under time and space constraints, with an emphasis on brevity but all pertinent information; other departments communicate with the t
+- The step-by-step completion guide of the ambulatory care report includes ______, ______, ______, ______, and _ => Incident information, patient information, clinical information, care management, medication treatment, vital observations, and declined treatment. (book p. 48)
+- Incident information includes ______, ______, ______, and ______. => Venue, post number, location or address, event type, call date and time, time at patient, incident number, and responders' names. (book p. 48-50)
+- The vital observations sheet includes ______, ______, ______, ______, and ______. => Temperature, pulse, respiration, blood pressure, and oxygen saturation (with the time of each set of observations).
+@doc|8|Paper records and electronic medical records|Paper records and electronic medical records
+- What are the differences between paper and electronic medical records? => Paper: the dispatcher handwrites the information; the ambulance is dispatched by radio and the information may be reconfirmed two or three times; the crew fills a short p
+- The causes of shifting from paper reports to electronic records include ______, ______, and ______. => 1. Paper reporting is becoming a thing of the past because it is a duplication of work in the health care system. 2. Paper systems require space to store the records, pos
+- Barriers to using an EMR system include ______, ______, ______, and ______. => The cost of purchasing computers and software and yearly maintenance for the electronic PCR; it relies on technology, which is not always reliable; systems need to be int
+@doc|9|Standards, common mistakes and the legal side|Standards, common mistakes and the legal side
+- Standards for documentation include ______, ______, ______, ______, and ______. => Accurate, complete, legible, timely, and objective (and dated, signed and confidential).
+- Common mistakes in EMS documentation include ______, ______, ______, and ______. => 1. Facts surrounding the dispatch undocumented. 2. Insufficient narrative of the patient's condition at the time of transport. 3. Vague explanation of specific interventi
+- Errors in the EMR include ______, ______, and ______. => Copying forward an earlier entry as if it were today's, entering data in the wrong patient's record, and leaving required fields blank.
+- The effects of poor documentation include ______, ______, and ______. => Reduced quality of patient care; adverse legal consequences; damage to the paramedic's professional reputation. (book p. 63)
+- HIPAA refers to ______. => The Health Insurance Portability and Accountability Act, the United States law that protects the privacy and security of patients' health information.
+- The HIPAA was an attempt to ______. => HIPAA was an attempt to protect a patient’s privacy, but it also attempts to permit disclosure of patient care information and other processes for the purposes of treatme
+- HIPAA was not created to stop the flow and continuity of patient health care information, but to ______, to en => Set rules for how that information is shared and with whom. TRUE OR FALSE
