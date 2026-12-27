@@ -1291,6 +1291,14 @@ boot();
 
     var history = [];
 
+    function fmt(text) {
+      var out = String(text == null ? "" : text)
+        .replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; })
+        .replace(/\*\*([^*\n]{1,90})\*\*/g, "<strong>$1</strong>")
+        .replace(/\r/g, "");
+      return out.split("\n").join("<br>");
+    }
+
     function bubble(cls, text) {
       var d = document.createElement("div");
       d.className = "msg " + cls;
@@ -1300,6 +1308,17 @@ boot();
       return d;
     }
 
+    var CHAT_TIMEOUT = 90000;
+
+    function askWorker(token, msgs, ctl) {
+      return fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idToken: token, messages: msgs, stream: true }),
+        signal: ctl.signal
+      });
+    }
+
     async function send(q) {
       q = String(q || "").trim();
       if (!q) return;
@@ -1307,25 +1326,70 @@ boot();
       history.push({ role: "user", text: q });
       saveChatMsg("user", q);
       var pending = bubble("typing", "بيكتب…");
+      var slow = setTimeout(function () {
+        if (pending.className.indexOf("typing") >= 0) pending.textContent = "بيجهز الإجابة…";
+      }, 2500);
+      var reply = "";
       try {
         var token = await chatToken();
-        if (!token) { pending.className = "msg bot"; pending.textContent = "لازم تسجّل دخول الأول عشان تستخدم الشات."; return; }
-        var res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ idToken: token, messages: history.slice(-12) })
-        });
-        var data = await res.json().catch(function () { return {}; });
-        if (data.reply) {
+        if (!token) {
+          clearTimeout(slow);
           pending.className = "msg bot";
-          pending.textContent = data.reply;
-          history.push({ role: "assistant", text: data.reply });
-          saveChatMsg("assistant", data.reply);
-        } else {
-          pending.className = "msg bot";
-          pending.textContent = data.message || "مش قادر أرد دلوقتي — جرّب تاني بعد شوية.";
+          pending.textContent = "لازم تسجّل دخول الأول عشان تستخدم الشات.";
+          return;
         }
+        var msgs = history.slice(-8).map(function (m) {
+          return { role: m.role, text: String(m.text || "").slice(0, 2500) };
+        });
+
+        var res = null, ctl = new AbortController();
+        var killer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, CHAT_TIMEOUT);
+        try {
+          res = await askWorker(token, msgs, ctl);
+        } catch (e1) {
+          clearTimeout(killer);
+          ctl = new AbortController();
+          killer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, CHAT_TIMEOUT);
+          res = await askWorker(token, msgs, ctl);
+        }
+
+        var ctype = (res.headers.get("Content-Type") || "");
+        if (ctype.indexOf("text/plain") >= 0 && res.body && res.body.getReader) {
+          pending.className = "msg bot";
+          pending.innerHTML = "";
+          var reader = res.body.getReader();
+          var dec = new TextDecoder();
+          while (true) {
+            var chunk = await reader.read();
+            if (chunk.done) break;
+            reply += dec.decode(chunk.value, { stream: true });
+            pending.innerHTML = fmt(reply);
+            log.scrollTop = log.scrollHeight;
+          }
+          clearTimeout(killer);
+          if (!reply.trim()) {
+            pending.className = "msg bot";
+            pending.textContent = "مش قادر أرد دلوقتي — جرّب تاني بعد شوية.";
+            return;
+          }
+        } else {
+          var data = await res.json().catch(function () { return {}; });
+          clearTimeout(killer);
+          if (data && data.reply) {
+            reply = data.reply;
+            pending.className = "msg bot";
+            pending.innerHTML = fmt(reply);
+          } else {
+            pending.className = "msg bot";
+            pending.textContent = (data && data.message) || "مش قادر أرد دلوقتي — جرّب تاني بعد شوية.";
+            return;
+          }
+        }
+        clearTimeout(slow);
+        history.push({ role: "assistant", text: reply });
+        saveChatMsg("assistant", reply);
       } catch (e) {
+        clearTimeout(slow);
         pending.className = "msg bot";
         pending.textContent = "النت قطع — جرّب تاني.";
       }
