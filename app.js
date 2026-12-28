@@ -1942,6 +1942,20 @@ window.INST_GLOSS = {
       root.querySelector("#fc-a").textContent = c.a;
       root.querySelector("#fc-flash").classList.toggle("flipped", ST.flipped);
       root.querySelector("#fc-count").textContent = "بطاقة " + ar(ST.i + 1) + " من " + ar(list.length) + " · " + data[ST.cur].ar;
+      fitCard();
+    }
+
+    // ارتفاع البطاقة على قد المحتوى: مفيش قص ولا سكرول جوه الكارت
+    function fitCard() {
+      var card = root.querySelector(".flash-card");
+      if (!card) return;
+      card.style.height = "";
+      var f = root.querySelector(".face-front");
+      var b = root.querySelector(".face-back");
+      var h = 280;
+      if (f && f.scrollHeight > h) h = f.scrollHeight;
+      if (b && b.scrollHeight > h) h = b.scrollHeight;
+      card.style.height = h + "px";
     }
 
     tabs.addEventListener("click", function (e) {

@@ -672,6 +672,8 @@ html.gate-locked, html.gate-locked body{overflow:hidden}
   gap:.45rem;padding:1.2rem;text-align:center;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto;
 }
+.face > *{max-width:100%;min-width:0}
+.flash-term,.flash-def,.flash-ar,.flash-hint{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 .face-front{background:linear-gradient(160deg,#fff,#F0F9F8)}
 .face-back{transform:rotateY(180deg);gap:.6rem}
 .flash-term{font-size:clamp(1.3rem,6vw,1.85rem);font-weight:800;color:var(--brand);direction:ltr;unicode-bidi:isolate}
@@ -2320,7 +2322,7 @@ window.QUIZ = {
 <script src="qbank.js?v=20261228-1" defer></script>
 
 <!-- Firebase Auth + Realtime Database: الحسابات والنتايج -->
-<script type="module" src="app.js?v=20261227-1"></script>
+<script type="module" src="app.js?v=20261228-2"></script>
 <script>
 /* لو الموديول ما حملش (نت مقطوع مثلًا) نقول للمستخدم بدل ما يقف يتفرج */
 window.setTimeout(function () {
