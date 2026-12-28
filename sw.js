@@ -1,7 +1,7 @@
 /* Service worker: network-first for the site's pages and scripts.
    بيجيب النسخة الجديدة من الشبكة الأول، ولو مفيش نت يرجّع آخر نسخة من الكاش.
    كل بناء جديد بيمسح كاش النسخ القديمة. */
-var BUILD = "20261228-2";
+var BUILD = "20261228-3";
 var CACHE = "institute-" + BUILD;
 
 self.addEventListener("install", function () {
