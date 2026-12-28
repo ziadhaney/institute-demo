@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var V = "20261225-4";
+  var V = "20261228-1";
   var SUBJECTS = [
     { id: "pa", ar: "تقييم المريض", en: "Patient Assessment", file: "bank-patient-assessment.js", ready: true },
     { id: "tech", ar: "أجهزة طبية", en: "Technology of Emergency Devices", file: "bank-tech-devices.js", ready: true },
@@ -16,6 +16,7 @@
   var DATA_FILES = SUBJECTS.filter(function (x) { return x.ready; }).map(function (x) { return x.file + "?v=" + V; });
   var filesLoaded = false;
   var root = null;
+  var readyAt = 0;
 
   var state = {
     bank: null,
@@ -236,6 +237,13 @@
           '<button class="btn btn-outline" type="button" data-act="quit">خروج</button>' +
         "</div>" +
       "</div>";
+    if (t.qh) {
+      var qe = root.querySelector(".q-text");
+      if (qe) qe.style.height = t.qh + "px";
+    } else {
+      fixQuestionHeight();
+    }
+    readyAt = Date.now() + 250;
   }
 
   function renderTestResult() {
@@ -243,7 +251,7 @@
     var score = 0;
     var wrong = [];
     t.pool.forEach(function (q, i) {
-      if (t.picks[i] === q.a) score++;
+      if (typeof t.picks[i] !== "undefined" && Number(t.picks[i]) === Number(q.a)) score++;
       else wrong.push({ q: q, pick: t.picks[i], i: i });
     });
     var total = t.pool.length;
@@ -291,6 +299,36 @@
     }
     state.test = { pool: shuffled.slice(0, n), i: 0, picks: {}, done: false, saved: false };
     renderTest();
+  }
+
+  function markPick(i) {
+    var btns = root.querySelectorAll(".option");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].setAttribute("aria-pressed", Number(btns[k].getAttribute("data-pick")) === i ? "true" : "false");
+    }
+    var nx = root.querySelector('[data-act="next"]');
+    if (nx) nx.disabled = false;
+  }
+
+  // ارتفاع ثابت لسؤال الاختبار: الأزرار متتحركش بين سؤال وسؤال
+  function fixQuestionHeight() {
+    var t = state.test;
+    if (!t || t.qh) return;
+    var el = root.querySelector(".q-text");
+    if (!el || !el.clientWidth) return;
+    var probe = document.createElement("p");
+    probe.className = "q-text";
+    probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;margin:0;width:" + el.clientWidth + "px;";
+    document.body.appendChild(probe);
+    var max = 0;
+    for (var i = 0; i < t.pool.length; i++) {
+      probe.textContent = t.pool[i].q;
+      if (probe.offsetHeight > max) max = probe.offsetHeight;
+    }
+    document.body.removeChild(probe);
+    if (!max) return;
+    t.qh = max;
+    el.style.height = max + "px";
   }
 
   function askCount() {
@@ -349,8 +387,10 @@
       return;
     }
     if (el.hasAttribute("data-pick") && state.test) {
-      state.test.picks[state.test.i] = Number(el.getAttribute("data-pick"));
-      renderTest();
+      if (Date.now() < readyAt) return;
+      var picked = Number(el.getAttribute("data-pick"));
+      state.test.picks[state.test.i] = picked;
+      markPick(picked);
       return;
     }
     if (el.hasAttribute("data-act") && state.test) {
@@ -360,7 +400,7 @@
         if (t.i === t.pool.length - 1) {
           t.done = true;
           var score = 0;
-          t.pool.forEach(function (q, i) { if (t.picks[i] === q.a) score++; });
+          t.pool.forEach(function (q, i) { if (typeof t.picks[i] !== "undefined" && Number(t.picks[i]) === Number(q.a)) score++; });
           renderTestResult();
           saveResult(score, t.pool.length);
         } else {
