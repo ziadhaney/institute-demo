@@ -1764,16 +1764,34 @@ window.INST_GLOSS = {
       fitCard();
     }
 
-    // ارتفاع البطاقة على قد المحتوى: مفيش قص ولا سكرول جوه الكارت
+    // ارتفاع البطاقة على قد المحتوى: مفيش قص ولا سكرول جوه الكارت.
+    // بنقيس أولاد الوش نفسه (مش scrollHeight) لأن الوش متوسّط بـ justify-content:center
+    // وساعتها overflow فوق بيبقى مقصوص ومش بيتحسب في scrollHeight.
+    function faceNeeded(face) {
+      if (!face) return 0;
+      var cs = getComputedStyle(face);
+      var padT = parseFloat(cs.paddingTop) || 0;
+      var padB = parseFloat(cs.paddingBottom) || 0;
+      var gap = parseFloat(cs.rowGap || cs.gap) || 0;
+      var h = padT + padB;
+      var kids = face.children;
+      var n = 0;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].hidden) continue;
+        if (n) h += gap;
+        h += kids[i].offsetHeight;
+        n++;
+      }
+      return Math.ceil(h);
+    }
+
     function fitCard() {
       var card = root.querySelector(".flash-card");
       if (!card) return;
       card.style.height = "";
-      var f = root.querySelector(".face-front");
-      var b = root.querySelector(".face-back");
-      var h = 280;
-      if (f && f.scrollHeight > h) h = f.scrollHeight;
-      if (b && b.scrollHeight > h) h = b.scrollHeight;
+      var f = faceNeeded(root.querySelector(".face-front"));
+      var b = faceNeeded(root.querySelector(".face-back"));
+      var h = Math.max(280, f, b) + 8;
       card.style.height = h + "px";
     }
 
